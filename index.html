@@ -1,0 +1,2452 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الأسلحة النووية — مشروع تعليمي</title>
+    <meta
+      name="description"
+      content="موضوع تعليمي لطلاب المرحلة الثانوية عن الأسلحة النووية: التاريخ، آلية العمل، التأثيرات، الترسانات، ومعاهدات نزع السلاح."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0e1a;
+        --bg2: #0d1117;
+        --card: #121a2c;
+        --card2: #162038;
+        --orange: #ff4d00;
+        --orange2: #ff6b35;
+        --cyan: #00d4ff;
+        --blue: #0099ff;
+        --text: #e8ecf4;
+        --muted: #a3adc2;
+        --line: rgba(255, 255, 255, 0.08);
+        --grad-fire: linear-gradient(135deg, #ff4d00, #ff6b35 55%, #ffb347);
+        --grad-sci: linear-gradient(135deg, #0099ff, #00d4ff);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.95;
+        overflow-x: hidden;
+        font-size: 17px;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background:
+          radial-gradient(
+            900px 500px at 85% 10%,
+            rgba(255, 77, 0, 0.07),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 600px at 10% 60%,
+            rgba(0, 153, 255, 0.07),
+            transparent 60%
+          ),
+          var(--bg);
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .container {
+        width: min(1140px, 92%);
+        margin-inline: auto;
+      }
+
+      /* NAV */
+      nav {
+        position: fixed;
+        top: 0;
+        inset-inline: 0;
+        z-index: 100;
+        background: rgba(10, 14, 26, 0.78);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--line);
+        transition: 0.3s;
+      }
+      nav.scrolled {
+        background: rgba(10, 14, 26, 0.95);
+        box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
+      }
+      .nav-in {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 66px;
+      }
+      .logo {
+        font-weight: 900;
+        font-size: 1.15rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo svg {
+        width: 30px;
+        height: 30px;
+        animation: spin 14s linear infinite;
+      }
+      .logo span {
+        background: var(--grad-fire);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .nav-links {
+        display: flex;
+        gap: 4px;
+        list-style: none;
+      }
+      .nav-links a {
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 0.92rem;
+        color: var(--muted);
+        transition: 0.25s;
+        font-weight: 600;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: #fff;
+        background: rgba(255, 107, 53, 0.14);
+      }
+      .menu-btn {
+        display: none;
+        background: none;
+        border: 1px solid var(--line);
+        color: #fff;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        font-size: 1.3rem;
+        cursor: pointer;
+      }
+      @media (max-width: 980px) {
+        .menu-btn {
+          display: block;
+        }
+        .nav-links {
+          position: absolute;
+          top: 66px;
+          inset-inline: 0;
+          background: rgba(10, 14, 26, 0.97);
+          flex-direction: column;
+          padding: 12px 4%;
+          max-height: 0;
+          overflow: hidden;
+          opacity: 0;
+          transition: 0.35s;
+          gap: 0;
+        }
+        .nav-links.open {
+          max-height: 520px;
+          opacity: 1;
+          border-bottom: 1px solid var(--line);
+        }
+        .nav-links a {
+          display: block;
+          padding: 12px;
+        }
+      }
+
+      /* HERO */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        overflow: hidden;
+        padding: 120px 0 80px;
+      }
+      #heroCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 30%,
+          var(--bg) 95%
+        );
+        pointer-events: none;
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 880px;
+        padding: 0 4%;
+      }
+      .badge {
+        display: inline-block;
+        padding: 6px 18px;
+        border: 1px solid rgba(0, 212, 255, 0.4);
+        color: var(--cyan);
+        border-radius: 30px;
+        font-size: 0.88rem;
+        margin-bottom: 22px;
+        background: rgba(0, 212, 255, 0.07);
+        letter-spacing: 0.5px;
+      }
+      .hero h1 {
+        font-size: clamp(2.6rem, 8vw, 5.4rem);
+        font-weight: 900;
+        line-height: 1.2;
+        margin-bottom: 18px;
+      }
+      .glow-text {
+        background: var(--grad-fire);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 22px rgba(255, 77, 0, 0.45));
+        animation: pulseGlow 3.5s ease-in-out infinite;
+      }
+      .hero p {
+        color: var(--muted);
+        font-size: clamp(1rem, 2.4vw, 1.25rem);
+        max-width: 700px;
+        margin: 0 auto 34px;
+      }
+      .btns {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 13px 30px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-family: inherit;
+        font-size: 1rem;
+        cursor: pointer;
+        border: none;
+        transition: 0.3s;
+      }
+      .btn-fire {
+        background: var(--grad-fire);
+        color: #fff;
+        box-shadow: 0 8px 30px rgba(255, 77, 0, 0.35);
+      }
+      .btn-fire:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(255, 77, 0, 0.55);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--cyan);
+        border: 1.5px solid rgba(0, 212, 255, 0.5);
+      }
+      .btn-ghost:hover {
+        background: rgba(0, 212, 255, 0.1);
+        transform: translateY(-3px);
+      }
+      .scroll-hint {
+        position: absolute;
+        bottom: 26px;
+        inset-inline: 0;
+        text-align: center;
+        z-index: 2;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .scroll-hint i {
+        display: block;
+        width: 22px;
+        height: 36px;
+        border: 2px solid var(--muted);
+        border-radius: 14px;
+        margin: 0 auto 6px;
+        position: relative;
+      }
+      .scroll-hint i::after {
+        content: "";
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        width: 4px;
+        height: 7px;
+        margin-left: -2px;
+        background: var(--orange2);
+        border-radius: 3px;
+        animation: wheel 1.8s infinite;
+      }
+
+      /* SECTIONS */
+      section {
+        padding: 96px 0;
+        position: relative;
+      }
+      .sec-head {
+        text-align: center;
+        margin-bottom: 54px;
+      }
+      .sec-head .num {
+        display: inline-block;
+        font-weight: 900;
+        font-size: 0.9rem;
+        color: var(--cyan);
+        letter-spacing: 2px;
+        margin-bottom: 6px;
+      }
+      .sec-head h2 {
+        font-size: clamp(1.9rem, 4.5vw, 3rem);
+        font-weight: 900;
+        line-height: 1.4;
+      }
+      .sec-head h2 em {
+        font-style: normal;
+        background: var(--grad-fire);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sec-head .bar {
+        width: 90px;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--grad-fire);
+        margin: 14px auto 0;
+        box-shadow: 0 0 16px rgba(255, 77, 0, 0.6);
+      }
+      .lead {
+        color: var(--muted);
+        max-width: 760px;
+        margin: 16px auto 0;
+      }
+      .alt {
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(13, 17, 23, 0.85),
+          transparent
+        );
+      }
+
+      /* cards */
+      .grid {
+        display: grid;
+        gap: 24px;
+      }
+      .g2 {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+      .g3 {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      }
+      .card {
+        background: linear-gradient(160deg, var(--card), var(--bg2));
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 28px;
+        transition: 0.35s;
+        position: relative;
+        overflow: hidden;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        inset-inline: 0;
+        height: 3px;
+        background: var(--grad-fire);
+        transform: scaleX(0);
+        transition: 0.4s;
+        transform-origin: right;
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(255, 107, 53, 0.4);
+        box-shadow:
+          0 18px 50px rgba(0, 0, 0, 0.5),
+          0 0 30px rgba(255, 77, 0, 0.12);
+      }
+      .card:hover::before {
+        transform: scaleX(1);
+      }
+      .card h3 {
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 0.98rem;
+      }
+      .ico {
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+        margin-bottom: 16px;
+        background: rgba(255, 107, 53, 0.12);
+        border: 1px solid rgba(255, 107, 53, 0.3);
+      }
+      .ico.blue {
+        background: rgba(0, 212, 255, 0.1);
+        border-color: rgba(0, 212, 255, 0.3);
+      }
+
+      /* intro */
+      .intro-wrap {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 44px;
+        align-items: center;
+      }
+      @media (max-width: 860px) {
+        .intro-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .intro-wrap p {
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .intro-wrap strong {
+        color: #fff;
+      }
+      .photo {
+        position: relative;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        aspect-ratio: 4/3;
+        background: linear-gradient(135deg, #1a2540, #0d1117);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.85;
+        transition: 0.6s;
+      }
+      .photo:hover img {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+      .photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          rgba(10, 14, 26, 0.75),
+          transparent 55%
+        );
+        pointer-events: none;
+      }
+      .photo figcaption {
+        position: absolute;
+        bottom: 14px;
+        inset-inline: 16px;
+        z-index: 2;
+        font-size: 0.85rem;
+        color: #dfe6f3;
+      }
+      .photo .ph-fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-size: 4rem;
+        opacity: 0.25;
+      }
+      .big-stat {
+        margin-top: 22px;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        background: rgba(0, 212, 255, 0.08);
+        border: 1px solid rgba(0, 212, 255, 0.3);
+        border-radius: 16px;
+        padding: 12px 20px;
+      }
+      .pill b {
+        display: block;
+        font-size: 1.8rem;
+        color: var(--cyan);
+        text-shadow: 0 0 18px rgba(0, 212, 255, 0.55);
+        line-height: 1.3;
+      }
+      .pill span {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      /* timeline */
+      .timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 50%;
+        width: 3px;
+        background: linear-gradient(var(--orange), var(--cyan));
+        transform: translateX(50%);
+        border-radius: 3px;
+        opacity: 0.7;
+      }
+      .tl-item {
+        position: relative;
+        width: 50%;
+        padding: 0 0 38px 38px;
+        margin-right: 50%;
+        padding-right: 0;
+      }
+      .tl-item:nth-child(even) {
+        margin-right: 0;
+        margin-left: 50%;
+        padding: 0 38px 38px 0;
+      }
+      .tl-item::after {
+        content: "";
+        position: absolute;
+        top: 18px;
+        right: -9px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--orange);
+        box-shadow:
+          0 0 0 5px rgba(255, 77, 0, 0.2),
+          0 0 18px var(--orange);
+      }
+      .tl-item:nth-child(even)::after {
+        right: auto;
+        left: -9px;
+        background: var(--cyan);
+        box-shadow:
+          0 0 0 5px rgba(0, 212, 255, 0.2),
+          0 0 18px var(--cyan);
+      }
+      .tl-box {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 22px;
+        transition: 0.3s;
+      }
+      .tl-box:hover {
+        border-color: rgba(255, 107, 53, 0.5);
+        transform: scale(1.03);
+      }
+      .tl-year {
+        font-weight: 900;
+        font-size: 1.5rem;
+        color: var(--orange2);
+        text-shadow: 0 0 14px rgba(255, 77, 0, 0.5);
+        line-height: 1.4;
+      }
+      .tl-item:nth-child(even) .tl-year {
+        color: var(--cyan);
+        text-shadow: 0 0 14px rgba(0, 212, 255, 0.5);
+      }
+      .tl-box h4 {
+        font-size: 1.08rem;
+        margin: 2px 0 4px;
+      }
+      .tl-box p {
+        color: var(--muted);
+        font-size: 0.93rem;
+        line-height: 1.8;
+      }
+      @media (max-width: 760px) {
+        .timeline::before {
+          right: 14px;
+          transform: none;
+        }
+        .tl-item,
+        .tl-item:nth-child(even) {
+          width: 100%;
+          margin: 0;
+          padding: 0 44px 28px 0;
+        }
+        .tl-item::after,
+        .tl-item:nth-child(even)::after {
+          right: 5px;
+          left: auto;
+        }
+      }
+
+      /* physics */
+      .sim-card {
+        background: linear-gradient(160deg, var(--card), var(--bg2));
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 22px;
+        text-align: center;
+      }
+      .sim-card h3 {
+        font-size: 1.35rem;
+        margin-bottom: 6px;
+      }
+      .sim-card p.cap {
+        color: var(--muted);
+        font-size: 0.93rem;
+        margin: 10px 0 0;
+      }
+      .sim-card canvas {
+        width: 100%;
+        height: auto;
+        border-radius: 14px;
+        background: radial-gradient(circle at center, #0f1a33, #070a14);
+        border: 1px solid var(--line);
+      }
+      .steps {
+        margin-top: 40px;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        counter-reset: s;
+      }
+      .step {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 22px 20px 18px;
+        position: relative;
+        counter-increment: s;
+        transition: 0.3s;
+      }
+      .step:hover {
+        border-color: rgba(0, 212, 255, 0.45);
+        transform: translateY(-5px);
+      }
+      .step::before {
+        content: counter(s);
+        position: absolute;
+        top: -16px;
+        right: 18px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--grad-sci);
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #06101f;
+      }
+      .step p {
+        color: var(--muted);
+        font-size: 0.93rem;
+        line-height: 1.8;
+      }
+      .formula {
+        margin: 34px auto 0;
+        max-width: 640px;
+        text-align: center;
+        direction: ltr;
+        font-size: clamp(1.6rem, 5vw, 2.6rem);
+        font-weight: 700;
+        color: var(--cyan);
+        text-shadow: 0 0 24px rgba(0, 212, 255, 0.5);
+        background: rgba(0, 212, 255, 0.05);
+        border: 1px dashed rgba(0, 212, 255, 0.35);
+        border-radius: 18px;
+        padding: 16px;
+        font-family: Georgia, serif;
+      }
+      .formula small {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--muted);
+        font-family: "Cairo", sans-serif;
+        direction: rtl;
+      }
+
+      /* flip cards */
+      .flip {
+        perspective: 1000px;
+        height: 290px;
+        cursor: pointer;
+      }
+      .flip-in {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transform-style: preserve-3d;
+      }
+      .flip.on .flip-in,
+      .flip:hover .flip-in {
+        transform: rotateY(180deg);
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 22px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        border: 1px solid var(--line);
+      }
+      .face.front {
+        background: linear-gradient(160deg, #1a2342, var(--bg2));
+      }
+      .face.back {
+        transform: rotateY(180deg);
+        background: linear-gradient(160deg, #241410, #120d10);
+        border-color: rgba(255, 107, 53, 0.4);
+      }
+      .face.back.b2 {
+        background: linear-gradient(160deg, #0c2338, #0a1220);
+        border-color: rgba(0, 212, 255, 0.4);
+      }
+      .face .em {
+        font-size: 3.4rem;
+        margin-bottom: 8px;
+      }
+      .face h3 {
+        font-size: 1.45rem;
+      }
+      .face small {
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .face.back p {
+        color: #dfe6f3;
+        font-size: 0.97rem;
+        line-height: 1.9;
+      }
+      .face.back h4 {
+        color: var(--orange2);
+        margin-bottom: 8px;
+        font-size: 1.15rem;
+      }
+      .face.back.b2 h4 {
+        color: var(--cyan);
+      }
+      .tap {
+        margin-top: 14px;
+        font-size: 0.78rem;
+        color: var(--cyan);
+        opacity: 0.8;
+      }
+
+      /* compare table */
+      .tbl-wrap {
+        margin-top: 50px;
+        overflow-x: auto;
+        border-radius: 20px;
+        border: 1px solid var(--line);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 620px;
+        background: var(--card);
+      }
+      th,
+      td {
+        padding: 16px 20px;
+        text-align: right;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.98rem;
+      }
+      th {
+        background: #0f172a;
+        font-weight: 700;
+      }
+      th:nth-child(2) {
+        color: var(--orange2);
+      }
+      th:nth-child(3) {
+        color: var(--cyan);
+      }
+      td:first-child {
+        color: #fff;
+        font-weight: 700;
+      }
+      td {
+        color: var(--muted);
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr:hover td {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      /* effects: accordion */
+      .eff-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        align-items: start;
+      }
+      .eff {
+        background: linear-gradient(160deg, var(--card), var(--bg2));
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.3s;
+      }
+      .eff:hover {
+        border-color: rgba(255, 107, 53, 0.4);
+      }
+      .eff-top {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 22px 24px;
+        cursor: pointer;
+        width: 100%;
+        background: none;
+        border: none;
+        color: inherit;
+        font-family: inherit;
+        text-align: right;
+      }
+      .eff-top .ico {
+        margin: 0;
+        flex: none;
+      }
+      .eff-top h3 {
+        font-size: 1.2rem;
+        flex: 1;
+      }
+      .eff-top .arr {
+        transition: 0.4s;
+        color: var(--orange2);
+        font-size: 1.2rem;
+      }
+      .eff.open .arr {
+        transform: rotate(180deg);
+      }
+      .eff-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+      }
+      .eff-body div {
+        padding: 0 24px 24px;
+        color: var(--muted);
+        font-size: 0.97rem;
+      }
+      .eff-body li {
+        margin: 6px 22px 0 0;
+      }
+      .note {
+        margin: 36px auto 0;
+        max-width: 820px;
+        background: rgba(0, 212, 255, 0.06);
+        border: 1px solid rgba(0, 212, 255, 0.3);
+        border-radius: 16px;
+        padding: 18px 24px;
+        color: #cfe9f3;
+        font-size: 0.97rem;
+      }
+      .note b {
+        color: var(--cyan);
+      }
+
+      /* arsenal */
+      .arsenal-top {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+      .counter {
+        font-size: clamp(3.5rem, 12vw, 7rem);
+        font-weight: 900;
+        line-height: 1.2;
+        background: var(--grad-fire);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 28px rgba(255, 77, 0, 0.5));
+        animation: pulseGlow 3.5s infinite;
+      }
+      .arsenal-top p {
+        color: var(--muted);
+      }
+      .bars {
+        max-width: 860px;
+        margin: 0 auto;
+        display: grid;
+        gap: 18px;
+      }
+      .bar-row {
+        display: grid;
+        grid-template-columns: 130px 1fr 80px;
+        align-items: center;
+        gap: 14px;
+      }
+      .bar-row .nm {
+        font-weight: 700;
+      }
+      .track {
+        height: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .fill {
+        height: 100%;
+        width: 0;
+        border-radius: 20px;
+        background: var(--grad-fire);
+        box-shadow: 0 0 14px rgba(255, 77, 0, 0.6);
+        transition: width 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .fill.c {
+        background: var(--grad-sci);
+        box-shadow: 0 0 14px rgba(0, 212, 255, 0.6);
+      }
+      .bar-row .val {
+        font-weight: 900;
+        color: var(--cyan);
+        text-align: left;
+        text-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
+        direction: ltr;
+      }
+      @media (max-width: 560px) {
+        .bar-row {
+          grid-template-columns: 86px 1fr 56px;
+          gap: 8px;
+          font-size: 0.88rem;
+        }
+      }
+      .donut-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 34px;
+        align-items: center;
+        margin-top: 60px;
+      }
+      @media (max-width: 820px) {
+        .donut-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+      .donut {
+        width: min(320px, 80%);
+        margin: 0 auto;
+        position: relative;
+      }
+      .donut svg {
+        transform: rotate(-90deg);
+        width: 100%;
+      }
+      .donut circle {
+        fill: none;
+        stroke-width: 26;
+      }
+      .donut .center {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-content: center;
+        text-align: center;
+      }
+      .donut .center b {
+        font-size: 2.6rem;
+        color: var(--orange2);
+        text-shadow: 0 0 20px rgba(255, 77, 0, 0.6);
+        line-height: 1.2;
+      }
+      .donut .center span {
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .src-note {
+        font-size: 0.82rem;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 22px;
+      }
+
+      /* treaties */
+      .treaty {
+        display: grid;
+        gap: 22px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      .tcard {
+        background: linear-gradient(160deg, var(--card), var(--bg2));
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 26px;
+        border-top: 3px solid var(--cyan);
+        transition: 0.35s;
+      }
+      .tcard:hover {
+        transform: translateY(-8px);
+        box-shadow:
+          0 18px 50px rgba(0, 0, 0, 0.5),
+          0 0 30px rgba(0, 212, 255, 0.12);
+      }
+      .tcard .yr {
+        font-weight: 900;
+        font-size: 1.7rem;
+        color: var(--cyan);
+        text-shadow: 0 0 16px rgba(0, 212, 255, 0.5);
+        line-height: 1.4;
+      }
+      .tcard h3 {
+        font-size: 1.15rem;
+        margin: 4px 0 8px;
+      }
+      .tcard p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .pillars {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        margin-top: 46px;
+      }
+      .pillar {
+        text-align: center;
+        padding: 26px 18px;
+        border-radius: 20px;
+        background: rgba(255, 107, 53, 0.06);
+        border: 1px solid rgba(255, 107, 53, 0.28);
+        transition: 0.3s;
+      }
+      .pillar:hover {
+        background: rgba(255, 107, 53, 0.12);
+        transform: translateY(-5px);
+      }
+      .pillar b {
+        display: block;
+        font-size: 1.15rem;
+        color: var(--orange2);
+        margin: 6px 0;
+      }
+      .pillar p {
+        color: var(--muted);
+        font-size: 0.93rem;
+        line-height: 1.8;
+      }
+
+      /* conclusion */
+      .concl {
+        text-align: center;
+        max-width: 820px;
+        margin: 0 auto;
+      }
+      .quote {
+        margin: 30px 0;
+        padding: 26px 30px;
+        border-radius: 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 77, 0, 0.12),
+          rgba(0, 153, 255, 0.12)
+        );
+        border: 1px solid var(--line);
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: 2;
+      }
+      .concl p {
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+      .takeaways {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        margin: 34px 0;
+        text-align: right;
+      }
+      .take {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px 20px;
+        color: var(--muted);
+        font-size: 0.95rem;
+        transition: 0.3s;
+      }
+      .take:hover {
+        border-color: rgba(0, 212, 255, 0.4);
+        transform: translateY(-4px);
+      }
+      .take b {
+        color: #fff;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      /* footer */
+      footer {
+        border-top: 1px solid var(--line);
+        background: #070a14;
+        padding: 46px 0 30px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      footer h4 {
+        color: #fff;
+        margin-bottom: 10px;
+      }
+      footer ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 24px;
+        justify-content: center;
+        margin: 12px 0 20px;
+      }
+      footer li::before {
+        content: "◆ ";
+        color: var(--orange2);
+        font-size: 0.7rem;
+      }
+      footer .disc {
+        max-width: 720px;
+        margin: 0 auto 18px;
+        font-size: 0.84rem;
+        line-height: 1.9;
+      }
+
+      /* back to top */
+      #toTop {
+        position: fixed;
+        bottom: 26px;
+        left: 26px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        border: none;
+        background: var(--grad-fire);
+        color: #fff;
+        font-size: 1.4rem;
+        cursor: pointer;
+        z-index: 90;
+        box-shadow: 0 8px 28px rgba(255, 77, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+        transition: 0.35s;
+      }
+      #toTop.show {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+      #toTop:hover {
+        transform: translateY(-5px) scale(1.08);
+      }
+
+      /* reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .reveal.left {
+        transform: translateX(-50px);
+      }
+      .reveal.right {
+        transform: translateX(50px);
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .d1 {
+        transition-delay: 0.1s;
+      }
+      .d2 {
+        transition-delay: 0.2s;
+      }
+      .d3 {
+        transition-delay: 0.3s;
+      }
+      .d4 {
+        transition-delay: 0.4s;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulseGlow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 14px rgba(255, 77, 0, 0.35));
+        }
+        50% {
+          filter: drop-shadow(0 0 34px rgba(255, 107, 53, 0.7));
+        }
+      }
+      @keyframes wheel {
+        0% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition-duration: 0.01ms !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav id="nav">
+      <div class="container nav-in">
+        <a href="#top" class="logo" aria-label="الرئيسية">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="8" fill="#ff6b35" />
+            <g fill="none" stroke="#00d4ff" stroke-width="3">
+              <ellipse cx="50" cy="50" rx="44" ry="16" />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="44"
+                ry="16"
+                transform="rotate(60 50 50)"
+              />
+              <ellipse
+                cx="50"
+                cy="50"
+                rx="44"
+                ry="16"
+                transform="rotate(120 50 50)"
+              />
+            </g>
+          </svg>
+          <span>الذرّة والسلاح</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#intro">المقدمة</a></li>
+          <li><a href="#history">التاريخ</a></li>
+          <li><a href="#how">كيف تعمل</a></li>
+          <li><a href="#types">الذرية والهيدروجينية</a></li>
+          <li><a href="#effects">التأثيرات</a></li>
+          <li><a href="#arsenals">الترسانات</a></li>
+          <li><a href="#treaties">نزع السلاح</a></li>
+          <li><a href="#conclusion">الخاتمة</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <canvas id="heroCanvas"></canvas>
+      <div class="hero-content">
+        <span class="badge">مشروع تعليمي · العلوم والتاريخ المعاصر</span>
+        <h1>الأسلحة <span class="glow-text">النووية</span></h1>
+        <p>
+          طاقة هائلة محبوسة في قلب الذرّة… كيف اكتشفها الإنسان؟ كيف تعمل؟ وما
+          الذي يعنيه امتلاك العالم لنحو 12,200 رأس نووي؟
+        </p>
+        <div class="btns">
+          <a href="#intro" class="btn btn-fire">ابدأ الرحلة</a>
+          <a href="#how" class="btn btn-ghost">شاهد الانشطار والاندماج</a>
+        </div>
+      </div>
+      <div class="scroll-hint"><i></i>مرّر للأسفل</div>
+    </header>
+
+    <!-- INTRO -->
+    <section id="intro">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="num">01</span>
+          <h2>مقدمة <em>واضحة</em></h2>
+          <div class="bar"></div>
+        </div>
+        <div class="intro-wrap">
+          <div class="reveal right">
+            <p>
+              <strong>الأسلحة النووية</strong> هي أجهزة تفجيرية تُطلق كميات
+              هائلة من الطاقة عبر <strong>التفاعلات النووية</strong>، سواء عن
+              طريق <strong>الانشطار النووي</strong> (شطر نواة ثقيلة)، أو
+              <strong>الاندماج النووي</strong> (دمج نوى خفيفة)، أو المزج بين
+              العمليتين معاً.
+            </p>
+            <p>
+              تكمن خطورتها في أن كمية صغيرة جداً من المادة تتحول إلى طاقة ضخمة؛
+              فالقنبلة التي لا يتجاوز وقودها بضعة كيلوغرامات قد تعادل قوتها آلاف
+              الأطنان من المتفجرات التقليدية (TNT) أو أكثر بكثير.
+            </p>
+            <p>
+              وفي الوقت نفسه، فإن نفس الفيزياء النووية تُستخدم سلمياً في
+              <strong>محطات توليد الكهرباء</strong> والطب النووي. الفرق بين
+              الاستخدامين هو طريقة التحكم في التفاعل: بطيء ومنضبط في المفاعل،
+              وسريع وغير منضبط في القنبلة.
+            </p>
+            <div class="big-stat">
+              <div class="pill">
+                <b data-count="12200" data-plus="1">0</b
+                ><span>رأس نووي تقريباً في العالم</span>
+              </div>
+              <div class="pill">
+                <b data-count="9">0</b><span>دول تمتلك أسلحة نووية</span>
+              </div>
+              <div class="pill">
+                <b data-count="1945">0</b><span>عام أول استخدام قتالي</span>
+              </div>
+            </div>
+          </div>
+          <figure class="photo reveal left">
+            <div class="ph-fallback">☢</div>
+            <img
+              src="https://images.unsplash.com/photo-1532634993-15f421e42ec0?auto=format&fit=crop&w=1000&q=70"
+              alt="مختبر علمي يعرض أدوات البحث في الفيزياء والكيمياء"
+              loading="lazy"
+              onerror="this.style.display = 'none'"
+            />
+            <figcaption>
+              العلم الذي يفتح أبواب الطاقة… قد يفتح أبواب الدمار إن أُسيء
+              استخدامه
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="alt">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="num">02</span>
+          <h2>تاريخ <em>مختصر</em></h2>
+          <div class="bar"></div>
+          <p class="lead">
+            من مختبرات الفيزياء في الثلاثينيات إلى سباق التسلح في الحرب الباردة.
+          </p>
+        </div>
+        <div class="timeline">
+          <div class="tl-item reveal right">
+            <div class="tl-box">
+              <div class="tl-year">1938</div>
+              <h4>اكتشاف الانشطار النووي</h4>
+              <p>
+                نجح العالمان الألمانيان أوتو هان وفريتز شتراسمان في شطر نواة
+                اليورانيوم، وفسّرت ليز مايتنر وأوتو فريش النتيجة نظرياً.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal left">
+            <div class="tl-box">
+              <div class="tl-year">1942</div>
+              <h4>مشروع مانهاتن</h4>
+              <p>
+                مشروع أمريكي سري بالتعاون مع بريطانيا وكندا، جمع آلاف العلماء
+                والمهندسين، من أبرزهم روبرت أوبنهايمر، بهدف صنع أول سلاح نووي.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal right">
+            <div class="tl-box">
+              <div class="tl-year">16 يوليو 1945</div>
+              <h4>اختبار «ترينيتي»</h4>
+              <p>
+                أول تفجير نووي تجريبي في صحراء نيو مكسيكو بالولايات المتحدة.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal left">
+            <div class="tl-box">
+              <div class="tl-year">6 و 9 أغسطس 1945</div>
+              <h4>هيروشيما وناغازاكي</h4>
+              <p>
+                أُلقيت قنبلتان انشطاريتان على المدينتين اليابانيتين، وهما
+                الاستخدام القتالي الوحيد للسلاح النووي في التاريخ حتى اليوم،
+                وأسفرتا عن مئات الآلاف من الضحايا بين قتيل ومصاب. أعلنت اليابان
+                استسلامها بعد أيام.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal right">
+            <div class="tl-box">
+              <div class="tl-year">1949</div>
+              <h4>الاتحاد السوفييتي يدخل النادي النووي</h4>
+              <p>
+                أجرى السوفييت أول تجربة نووية، وبدأ سباق التسلح بين القوتين
+                العظميين.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal left">
+            <div class="tl-box">
+              <div class="tl-year">1952</div>
+              <h4>أول قنبلة هيدروجينية</h4>
+              <p>
+                اختبرت الولايات المتحدة جهازاً نووياً حرارياً (اندماجياً) بقوة
+                تفوق القنابل الانشطارية بعشرات المرات، وتبعها السوفييت بعد سنوات
+                قليلة.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal right">
+            <div class="tl-box">
+              <div class="tl-year">1961</div>
+              <h4>«قيصر بومبا»</h4>
+              <p>
+                فجّر الاتحاد السوفييتي أقوى سلاح نووي في التاريخ بقوة تقارب 50
+                ميغاطن.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal left">
+            <div class="tl-box">
+              <div class="tl-year">1962</div>
+              <h4>أزمة الصواريخ الكوبية</h4>
+              <p>
+                أقرب لحظة وصل فيها العالم إلى حرب نووية بين القوتين العظميين،
+                وانتهت بالتفاوض.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal right">
+            <div class="tl-box">
+              <div class="tl-year">1968 – 1991</div>
+              <h4>الانفراج ومعاهدات الحد من التسلح</h4>
+              <p>
+                توقيع معاهدة عدم الانتشار (1968)، ثم محادثات «سالت» و«ستارت»
+                التي قلّصت الترسانات تدريجياً، وانتهت الحرب الباردة بتفكك
+                الاتحاد السوفييتي عام 1991.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW -->
+    <section id="how">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="num">03</span>
+          <h2>كيف تعمل؟ <em>الشرح المبسّط</em></h2>
+          <div class="bar"></div>
+          <p class="lead">
+            تُنتج الأسلحة النووية طاقتها من تغيّر بسيط في الكتلة؛ إذ تتحول جزءاً
+            صغيراً منها إلى طاقة وفق معادلة أينشتاين الشهيرة.
+          </p>
+        </div>
+        <div class="formula reveal">
+          E = mc²<small
+            >الطاقة = الكتلة × مربع سرعة الضوء (رقم ضخم جداً، لذا تنتج كتلة
+            صغيرة طاقة هائلة)</small
+          >
+        </div>
+
+        <div class="grid g2" style="margin-top: 50px">
+          <div class="sim-card reveal right">
+            <h3 style="color: var(--orange2)">⚛ الانشطار النووي (Fission)</h3>
+            <canvas
+              id="fissionCanvas"
+              width="600"
+              height="380"
+              aria-label="رسم متحرك يوضح نيوتروناً يصطدم بنواة ثقيلة فتنشطر وتطلق نيوترونات وطاقة"
+            ></canvas>
+            <p class="cap">
+              نيوترون يصطدم بنواة يورانيوم-235 فتنشطر إلى نواتين أصغر، وتنطلق
+              طاقة ونيوترونات جديدة تشطر نوى أخرى… وهكذا تتشكل
+              <b>التفاعل المتسلسل</b>.
+            </p>
+          </div>
+          <div class="sim-card reveal left">
+            <h3 style="color: var(--cyan)">☀ الاندماج النووي (Fusion)</h3>
+            <canvas
+              id="fusionCanvas"
+              width="600"
+              height="380"
+              aria-label="رسم متحرك يوضح اندماج نواتي هيدروجين لتكوين نواة هيليوم مع إطلاق طاقة"
+            ></canvas>
+            <p class="cap">
+              نواتان خفيفتان من نظائر الهيدروجين (الديوتيريوم والتريتيوم)
+              تقتربان بسرعة هائلة عند حرارة شديدة فتندمجان في نواة
+              <b>هيليوم</b> وتنطلق طاقة ضخمة، وهي نفس العملية التي تُشعل الشمس.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal d1">
+            <h4 style="margin-bottom: 6px">الوقود</h4>
+            <p>
+              مواد انشطارية مثل اليورانيوم-235 المخصّب أو البلوتونيوم-239، وتكون
+              نواتها غير مستقرة ويمكن شطرها بالنيوترونات.
+            </p>
+          </div>
+          <div class="step reveal d2">
+            <h4 style="margin-bottom: 6px">الكتلة الحرجة</h4>
+            <p>
+              لكي يستمر التفاعل المتسلسل لا بد من توفر كمية كافية من المادة
+              تُسمّى «الكتلة الحرجة»؛ أقل منها تهرب النيوترونات دون أن تكمل
+              التفاعل.
+            </p>
+          </div>
+          <div class="step reveal d3">
+            <h4 style="margin-bottom: 6px">التفاعل المتسلسل</h4>
+            <p>
+              كل انشطار يحرّر نيوترونين أو ثلاثة تشطر نوى أخرى، فيتضاعف عدد
+              الانشطارات في جزء ضئيل من الثانية.
+            </p>
+          </div>
+          <div class="step reveal d4">
+            <h4 style="margin-bottom: 6px">إطلاق الطاقة</h4>
+            <p>
+              تتحول الطاقة إلى حرارة هائلة وموجة ضغط وإشعاع خلال جزء من مليون من
+              الثانية، فيحدث الانفجار.
+            </p>
+          </div>
+        </div>
+        <p class="src-note" style="margin-top: 26px">
+          ملاحظة: يقتصر هذا الشرح على المفاهيم العلمية العامة المتاحة في الكتب
+          المدرسية، ولا يتضمن أي تفاصيل تصميمية.
+        </p>
+      </div>
+    </section>
+
+    <!-- TYPES -->
+    <section id="types" class="alt">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="num">04</span>
+          <h2>
+            الفرق بين القنبلة <em>الذرية</em> والقنبلة <em>الهيدروجينية</em>
+          </h2>
+          <div class="bar"></div>
+          <p class="lead">
+            اضغط على البطاقة (أو مرّر المؤشر فوقها) لمعرفة المزيد.
+          </p>
+        </div>
+        <div class="grid g2">
+          <div
+            class="flip reveal right"
+            tabindex="0"
+            role="button"
+            aria-label="بطاقة القنبلة الذرية"
+          >
+            <div class="flip-in">
+              <div class="face front">
+                <div class="em">💥</div>
+                <h3 style="color: var(--orange2)">الأسلحة الانشطارية</h3>
+                <small>القنابل الذرية</small
+                ><span class="tap">اضغط للقلب ↻</span>
+              </div>
+              <div class="face back">
+                <h4>كيف تعمل؟</h4>
+                <p>
+                  تعتمد على <b>شطر نوى الذرات الثقيلة</b> (عادة اليورانيوم-235
+                  المخصب أو البلوتونيوم-239) لإحداث تفاعل متسلسل متفجر.
+                  القنبلتان اللتان أُلقيتا على هيروشيما وناغازاكي عام 1945 كانتا
+                  من هذا النوع.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div
+            class="flip reveal left"
+            tabindex="0"
+            role="button"
+            aria-label="بطاقة القنبلة الهيدروجينية"
+          >
+            <div class="flip-in">
+              <div class="face front">
+                <div class="em">🔥</div>
+                <h3 style="color: var(--cyan)">الأسلحة النووية الحرارية</h3>
+                <small>القنابل الهيدروجينية</small
+                ><span class="tap">اضغط للقلب ↻</span>
+              </div>
+              <div class="face back b2">
+                <h4>كيف تعمل؟</h4>
+                <p>
+                  أسلحة حديثة وأكثر تدميراً؛ تستخدم
+                  <b>انفجاراً انشطارياً أولياً</b> لضغط وإشعال
+                  <b>وقود اندماجي ثانوي</b> (نظائر الهيدروجين)، مما يطلق طاقة
+                  أكبر بأضعاف مضاعفة.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tbl-wrap reveal">
+          <table>
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>القنبلة الذرية</th>
+                <th>القنبلة الهيدروجينية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>العملية الأساسية</td>
+                <td>انشطار نوى ثقيلة</td>
+                <td>اندماج نوى خفيفة (يسبقه انشطار)</td>
+              </tr>
+              <tr>
+                <td>الوقود</td>
+                <td>اليورانيوم-235 / البلوتونيوم-239</td>
+                <td>نظائر الهيدروجين + مادة انشطارية كشرارة بدء</td>
+              </tr>
+              <tr>
+                <td>القوة التقريبية</td>
+                <td>بالكيلوطن (آلاف الأطنان من TNT)</td>
+                <td>بالميغاطن (ملايين الأطنان من TNT)</td>
+              </tr>
+              <tr>
+                <td>أول اختبار</td>
+                <td>1945</td>
+                <td>1952</td>
+              </tr>
+              <tr>
+                <td>مثال تاريخي</td>
+                <td>هيروشيما وناغازاكي</td>
+                <td>تجارب «آيفي مايك» و«قيصر بومبا»</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EFFECTS -->
+    <section id="effects">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="num">05</span>
+          <h2>التأثيرات <em>والعواقب</em></h2>
+          <div class="bar"></div>
+          <p class="lead">
+            لا يقتصر ضرر الانفجار النووي على لحظة التفجير؛ بل يمتد لسنوات وعقود.
+            اضغط على كل عنوان لقراءة التفاصيل.
+          </p>
+        </div>
+        <div class="eff-grid">
+          <div class="eff reveal d1">
+            <button class="eff-top">
+              <span class="ico">💨</span>
+              <h3>موجة الانفجار</h3>
+              <span class="arr">▼</span>
+            </button>
+            <div class="eff-body">
+              <div>
+                تتشكل موجة ضغط عنيفة تتحرك بسرعة تفوق سرعة الصوت، وتُدمّر
+                المباني وتتسبب في رياح مدمرة. وتُعدّ مسؤولة عن نسبة كبيرة من
+                الدمار المادي داخل مدينة مستهدفة.
+              </div>
+            </div>
+          </div>
+          <div class="eff reveal d2">
+            <button class="eff-top">
+              <span class="ico">🌡️</span>
+              <h3>الحرارة والحرائق</h3>
+              <span class="arr">▼</span>
+            </button>
+            <div class="eff-body">
+              <div>
+                يطلق الانفجار وميضاً حرارياً شديداً يتسبب في حروق خطيرة على
+                مسافات بعيدة، ويشعل الحرائق في المناطق الكثيفة، وقد تتجمع
+                الحرائق في عواصف نارية واسعة.
+              </div>
+            </div>
+          </div>
+          <div class="eff reveal d3">
+            <button class="eff-top">
+              <span class="ico blue">☢️</span>
+              <h3>الإشعاع</h3>
+              <span class="arr">▼</span>
+            </button>
+            <div class="eff-body">
+              <div>
+                <ul>
+                  <li>
+                    <b>الإشعاع الفوري:</b> ينتج لحظة الانفجار ويسبب أضراراً حادة
+                    للخلايا والأنسجة.
+                  </li>
+                  <li>
+                    <b>الغبار المشع (التساقط الإشعاعي):</b> جسيمات ملوثة تسقط
+                    على مساحات واسعة وتبقى لفترات متفاوتة.
+                  </li>
+                  <li>
+                    <b>الآثار الطويلة:</b> ارتفاع مخاطر السرطان وتشوهات صحية لدى
+                    الناجين وأبنائهم.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="eff reveal d1">
+            <button class="eff-top">
+              <span class="ico blue">⚡</span>
+              <h3>النبضة الكهرومغناطيسية</h3>
+              <span class="arr">▼</span>
+            </button>
+            <div class="eff-body">
+              <div>
+                قد يولّد الانفجار على ارتفاعات عالية نبضة كهرومغناطيسية يمكن أن
+                تُتلف الأجهزة الإلكترونية وشبكات الكهرباء والاتصالات على مساحات
+                واسعة.
+              </div>
+            </div>
+          </div>
+          <div class="eff reveal d2">
+            <button class="eff-top">
+              <span class="ico">🌫️</span>
+              <h3>الشتاء النووي</h3>
+              <span class="arr">▼</span>
+            </button>
+            <div class="eff-body">
+              <div>
+                تشير الدراسات المناخية إلى أن حرباً نووية واسعة قد تُشعل حرائق
+                ضخمة تقذف كميات هائلة من السخام إلى طبقات الجو العليا، فيحجب
+                جزءاً من ضوء الشمس ويخفض درجات الحرارة عالمياً لعدة سنوات، مما
+                يضرّ بالزراعة ويهدد الأمن الغذائي لمليارات البشر. وهي نتائج
+                نماذج علمية تتفاوت تقديراتها، لكنها تفسّر لماذا يُعدّ خطر الحرب
+                النووية خطراً عالمياً لا محلياً.
+              </div>
+            </div>
+          </div>
+          <div class="eff reveal d3">
+            <button class="eff-top">
+              <span class="ico blue">🏥</span>
+              <h3>الأثر الإنساني والبيئي</h3>
+              <span class="arr">▼</span>
+            </button>
+            <div class="eff-body">
+              <div>
+                انهيار المستشفيات والخدمات، تلوث الماء والتربة، نزوح السكان،
+                وآثار نفسية واجتماعية تمتد لأجيال. ولهذا تُعدّ منظمات الإغاثة أن
+                أي استجابة طبية كافية لكارثة نووية شبه مستحيلة.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="note reveal">
+          <b>💡 تذكّر:</b> هدف دراسة هذه التأثيرات هو فهم أسباب الجهود الدولية
+          لمنع استخدام هذه الأسلحة، وليس إثارة الخوف.
+        </div>
+      </div>
+    </section>
+
+    <!-- ARSENALS -->
+    <section id="arsenals" class="alt">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="num">06</span>
+          <h2>الترسانات النووية <em>الحالية</em></h2>
+          <div class="bar"></div>
+        </div>
+        <div class="arsenal-top reveal">
+          <div class="counter" data-count="12200" data-plus="1">0</div>
+          <p>عدد الرؤوس النووية التقريبي في العالم اليوم</p>
+        </div>
+        <div class="bars" id="bars">
+          <div class="bar-row reveal">
+            <span class="nm">🇷🇺 روسيا</span>
+            <div class="track"><div class="fill" data-w="100"></div></div>
+            <span class="val">~5,460</span>
+          </div>
+          <div class="bar-row reveal">
+            <span class="nm">🇺🇸 الولايات المتحدة</span>
+            <div class="track"><div class="fill" data-w="95"></div></div>
+            <span class="val">~5,180</span>
+          </div>
+          <div class="bar-row reveal">
+            <span class="nm">🇨🇳 الصين</span>
+            <div class="track"><div class="fill c" data-w="11"></div></div>
+            <span class="val">~600</span>
+          </div>
+          <div class="bar-row reveal">
+            <span class="nm">🇫🇷 فرنسا</span>
+            <div class="track"><div class="fill c" data-w="5.3"></div></div>
+            <span class="val">~290</span>
+          </div>
+          <div class="bar-row reveal">
+            <span class="nm">🇬🇧 بريطانيا</span>
+            <div class="track"><div class="fill c" data-w="4.1"></div></div>
+            <span class="val">~225</span>
+          </div>
+          <div class="bar-row reveal">
+            <span class="nm">🇮🇳 الهند</span>
+            <div class="track"><div class="fill c" data-w="3.3"></div></div>
+            <span class="val">~180</span>
+          </div>
+          <div class="bar-row reveal">
+            <span class="nm">🇵🇰 باكستان</span>
+            <div class="track"><div class="fill c" data-w="3.1"></div></div>
+            <span class="val">~170</span>
+          </div>
+          <div class="bar-row reveal">
+            <span class="nm">🇮🇱 إسرائيل</span>
+            <div class="track"><div class="fill c" data-w="1.7"></div></div>
+            <span class="val">~90</span>
+          </div>
+          <div class="bar-row reveal">
+            <span class="nm">🇰🇵 كوريا الشمالية</span>
+            <div class="track"><div class="fill c" data-w="0.9"></div></div>
+            <span class="val">~50</span>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut reveal">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="46" stroke="rgba(0,212,255,.35)" />
+              <circle
+                id="donutArc"
+                cx="60"
+                cy="60"
+                r="46"
+                stroke="url(#g)"
+                stroke-linecap="round"
+                stroke-dasharray="289"
+                stroke-dashoffset="289"
+                style="
+                  transition: stroke-dashoffset 2.2s
+                    cubic-bezier(0.2, 0.8, 0.2, 1);
+                  filter: drop-shadow(0 0 6px rgba(255, 77, 0, 0.7));
+                "
+              />
+              <defs>
+                <linearGradient id="g" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ff4d00" />
+                  <stop offset="1" stop-color="#ffb347" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="center">
+              <b>~90%</b><span>بحوزة روسيا وأمريكا</span>
+            </div>
+          </div>
+          <div class="reveal left">
+            <h3 style="font-size: 1.5rem; margin-bottom: 10px">
+              قوتان تحتكران الغالبية
+            </h3>
+            <p style="color: var(--muted); margin-bottom: 12px">
+              تمتلك <b style="color: #fff">روسيا والولايات المتحدة</b> مجتمعتين
+              ما يقرب من <b style="color: var(--orange2)">90%</b> من إجمالي
+              الرؤوس النووية في العالم، بينما تتقاسم بقية الدول النسبة الصغيرة
+              المتبقية.
+            </p>
+            <p style="color: var(--muted)">
+              ليست كل الرؤوس جاهزة للاستخدام؛ فجزء منها منشور على صواريخ وغواصات
+              وقاذفات، وجزء آخر مخزّن أو بانتظار التفكيك.
+            </p>
+          </div>
+        </div>
+        <p class="src-note">
+          الأرقام تقريبية وتُحدَّث سنوياً. للاطلاع على أحدث البيانات راجع تقارير
+          معهد ستوكهولم الدولي لأبحاث السلام (SIPRI) واتحاد العلماء الأمريكيين
+          (FAS).
+        </p>
+      </div>
+    </section>
+
+    <!-- TREATIES -->
+    <section id="treaties">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="num">07</span>
+          <h2>عدم الانتشار <em>ونزع السلاح</em></h2>
+          <div class="bar"></div>
+          <p class="lead">
+            حاول المجتمع الدولي منذ ستينيات القرن الماضي الحدّ من انتشار الأسلحة
+            النووية وتقليص مخزوناتها.
+          </p>
+        </div>
+        <div class="treaty">
+          <div class="tcard reveal d1">
+            <div class="yr">1968</div>
+            <h3>معاهدة عدم الانتشار النووي (NPT)</h3>
+            <p>
+              دخلت حيز التنفيذ عام 1970. تقوم على ثلاثة أركان: منع انتشار
+              الأسلحة، والسعي إلى نزع السلاح، وحق الدول في الاستخدام السلمي
+              للطاقة النووية. وتشرف الوكالة الدولية للطاقة الذرية على الضمانات
+              والتفتيش.
+            </p>
+          </div>
+          <div class="tcard reveal d2">
+            <div class="yr">1963 / 1996</div>
+            <h3>حظر التجارب النووية</h3>
+            <p>
+              معاهدة الحظر الجزئي للتجارب (1963) ثم معاهدة الحظر الشامل للتجارب
+              النووية (1996)، وهي معاهدة لم تدخل حيز التنفيذ بعد لعدم تصديق بعض
+              الدول الرئيسية عليها.
+            </p>
+          </div>
+          <div class="tcard reveal d3">
+            <div class="yr">1972 – 2010</div>
+            <h3>اتفاقيات الحد من الأسلحة</h3>
+            <p>
+              سلسلة اتفاقيات ثنائية بين واشنطن وموسكو («سالت» و«ستارت» و«نيو
+              ستارت») قلّصت أعداد الرؤوس والصواريخ. وكان من المقرر أن تنتهي مدة
+              «نيو ستارت» في فبراير 2026، ما جعل مستقبل ضبط التسلح بين البلدين
+              موضع نقاش واسع.
+            </p>
+          </div>
+          <div class="tcard reveal d4">
+            <div class="yr">2017</div>
+            <h3>معاهدة حظر الأسلحة النووية (TPNW)</h3>
+            <p>
+              أول معاهدة دولية تحظر هذه الأسلحة حظراً كاملاً، ودخلت حيز التنفيذ
+              عام 2021، لكن الدول النووية لم تنضم إليها.
+            </p>
+          </div>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal d1">
+            <div style="font-size: 2rem">🛑</div>
+            <b>عدم الانتشار</b>
+            <p>منع الدول الجديدة من امتلاك السلاح النووي.</p>
+          </div>
+          <div class="pillar reveal d2">
+            <div style="font-size: 2rem">📉</div>
+            <b>نزع السلاح</b>
+            <p>تقليص الترسانات القائمة تدريجياً.</p>
+          </div>
+          <div class="pillar reveal d3">
+            <div style="font-size: 2rem">⚡</div>
+            <b>الاستخدام السلمي</b>
+            <p>الطاقة والطب والبحث العلمي تحت رقابة دولية.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section id="conclusion" class="alt">
+      <div class="container">
+        <div class="sec-head reveal">
+          <span class="num">08</span>
+          <h2>خاتمة <em>توعوية</em></h2>
+          <div class="bar"></div>
+        </div>
+        <div class="concl">
+          <div class="quote reveal">
+            «إن كان من الممكن أن تنتهي حرب نووية بفناء الجميع، فيجب أن يكون
+            هدفنا ألّا تبدأ أبداً.»
+          </div>
+          <p class="reveal">
+            علّمنا هذا الموضوع أن العلم قوة هائلة، وأن مسؤولية استخدامه تقع على
+            عاتق الإنسان. وبينما تُنتج الذرة الكهرباء وتعالج المرضى، فإنها قادرة
+            أيضاً على محو مدن بأكملها في لحظات.
+          </p>
+          <div class="takeaways">
+            <div class="take reveal d1">
+              <b>🔬 المعرفة</b>فهم العلم هو الخطوة الأولى لاتخاذ مواقف واعية.
+            </div>
+            <div class="take reveal d2">
+              <b>🤝 الدبلوماسية</b>الحوار والمعاهدات أثبتت قدرتها على خفض
+              المخاطر.
+            </div>
+            <div class="take reveal d3">
+              <b>🌍 المسؤولية</b>الخطر النووي يخص البشرية كلها وليس دولة بعينها.
+            </div>
+            <div class="take reveal d4">
+              <b>🕊️ الأمل</b>تقلّص عدد الرؤوس من نحو 70 ألفاً في الثمانينيات إلى
+              ما هو عليه اليوم.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <h4>المصادر والمراجع المقترحة</h4>
+        <ul>
+          <li>معهد ستوكهولم الدولي لأبحاث السلام (SIPRI)</li>
+          <li>اتحاد العلماء الأمريكيين (FAS)</li>
+          <li>الوكالة الدولية للطاقة الذرية (IAEA)</li>
+          <li>مكتب الأمم المتحدة لشؤون نزع السلاح (UNODA)</li>
+          <li>الصليب الأحمر الدولي (ICRC)</li>
+        </ul>
+        <p>© 2026</p>
+      </div>
+    </footer>
+
+    <button id="toTop" aria-label="العودة للأعلى">↑</button>
+
+    <script>
+      /* ---------- NAV ---------- */
+      const nav = document.getElementById("nav"),
+        toTop = document.getElementById("toTop"),
+        links = document.getElementById("navLinks");
+      document.getElementById("menuBtn").onclick = () =>
+        links.classList.toggle("open");
+      links
+        .querySelectorAll("a")
+        .forEach((a) => (a.onclick = () => links.classList.remove("open")));
+      addEventListener(
+        "scroll",
+        () => {
+          nav.classList.toggle("scrolled", scrollY > 30);
+          toTop.classList.toggle("show", scrollY > 600);
+        },
+        { passive: true },
+      );
+      toTop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
+
+      /* active link */
+      const secs = [...document.querySelectorAll("section[id]")];
+      const spy = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              links
+                .querySelectorAll("a")
+                .forEach((a) =>
+                  a.classList.toggle(
+                    "active",
+                    a.getAttribute("href") === "#" + e.target.id,
+                  ),
+                );
+            }
+          }),
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      secs.forEach((s) => spy.observe(s));
+
+      /* ---------- REVEAL + COUNTERS + BARS ---------- */
+      function runCounter(el) {
+        const end = +el.dataset.count,
+          dur = 2200,
+          t0 = performance.now(),
+          plus = el.dataset.plus;
+        (function tick(t) {
+          const p = Math.min((t - t0) / dur, 1),
+            v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+          el.textContent =
+            end > 2000 && end !== 1945 ? v.toLocaleString("en-US") : v;
+          if (p < 1) requestAnimationFrame(tick);
+          else if (plus) el.textContent = "~" + el.textContent;
+        })(t0);
+      }
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            el.classList.add("in");
+            el.querySelectorAll("[data-count]").forEach(runCounter);
+            if (el.hasAttribute("data-count")) runCounter(el);
+            const f = el.querySelector(".fill");
+            if (f) f.style.width = f.dataset.w + "%";
+            if (el.classList.contains("donut"))
+              document.getElementById("donutArc").style.strokeDashoffset =
+                289 * (1 - 0.87);
+            io.unobserve(el);
+          }),
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      document.querySelectorAll(".counter").forEach((el) => io.observe(el));
+
+      /* ---------- FLIP + ACCORDION ---------- */
+      document.querySelectorAll(".flip").forEach((f) => {
+        f.onclick = () => f.classList.toggle("on");
+        f.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            f.classList.toggle("on");
+          }
+        };
+      });
+      document.querySelectorAll(".eff").forEach((c) => {
+        c.querySelector(".eff-top").onclick = () => {
+          const body = c.querySelector(".eff-body"),
+            open = c.classList.toggle("open");
+          body.style.maxHeight = open ? body.scrollHeight + "px" : "0";
+        };
+      });
+
+      /* ---------- HERO PARTICLES ---------- */
+      (function () {
+        const cv = document.getElementById("heroCanvas"),
+          cx = cv.getContext("2d");
+        let W,
+          H,
+          ps = [],
+          mouse = { x: null, y: null };
+        function size() {
+          W = cv.width = cv.offsetWidth;
+          H = cv.height = cv.offsetHeight;
+          const n = Math.min(130, Math.floor((W * H) / 12000));
+          ps = [];
+          for (let i = 0; i < n; i++)
+            ps.push({
+              x: Math.random() * W,
+              y: Math.random() * H,
+              r: Math.random() * 2.2 + 0.6,
+              vx: (Math.random() - 0.5) * 0.5,
+              vy: (Math.random() - 0.5) * 0.5,
+              c: Math.random() < 0.45 ? "255,107,53" : "0,212,255",
+              a: Math.random() * 0.6 + 0.25,
+              ph: Math.random() * 6,
+            });
+        }
+        size();
+        addEventListener("resize", size);
+        cv.parentElement.addEventListener("mousemove", (e) => {
+          const r = cv.getBoundingClientRect();
+          mouse.x = e.clientX - r.left;
+          mouse.y = e.clientY - r.top;
+        });
+        cv.parentElement.addEventListener("mouseleave", () => (mouse.x = null));
+        let t = 0;
+        (function loop() {
+          t += 0.016;
+          cx.clearRect(0, 0, W, H);
+          // central glow
+          const g = cx.createRadialGradient(
+            W / 2,
+            H / 2,
+            0,
+            W / 2,
+            H / 2,
+            Math.min(W, H) * 0.6,
+          );
+          g.addColorStop(
+            0,
+            "rgba(255,77,0," + (0.16 + Math.sin(t) * 0.04) + ")",
+          );
+          g.addColorStop(0.5, "rgba(0,153,255,.06)");
+          g.addColorStop(1, "transparent");
+          cx.fillStyle = g;
+          cx.fillRect(0, 0, W, H);
+          for (const p of ps) {
+            if (mouse.x !== null) {
+              const dx = p.x - mouse.x,
+                dy = p.y - mouse.y,
+                d = Math.hypot(dx, dy);
+              if (d < 110) {
+                p.vx += (dx / d) * 0.04;
+                p.vy += (dy / d) * 0.04;
+              }
+            }
+            p.vx *= 0.995;
+            p.vy *= 0.995;
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < 0) p.x = W;
+            if (p.x > W) p.x = 0;
+            if (p.y < 0) p.y = H;
+            if (p.y > H) p.y = 0;
+            const tw = p.a * (0.7 + 0.3 * Math.sin(t * 2 + p.ph));
+            cx.beginPath();
+            cx.arc(p.x, p.y, p.r, 0, 7);
+            cx.fillStyle = `rgba(${p.c},${tw})`;
+            cx.shadowColor = `rgba(${p.c},1)`;
+            cx.shadowBlur = 10;
+            cx.fill();
+          }
+          cx.shadowBlur = 0;
+          for (let i = 0; i < ps.length; i++)
+            for (let j = i + 1; j < ps.length; j++) {
+              const a = ps[i],
+                b = ps[j],
+                d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < 85) {
+                cx.strokeStyle = `rgba(0,212,255,${0.13 * (1 - d / 85)})`;
+                cx.lineWidth = 0.6;
+                cx.beginPath();
+                cx.moveTo(a.x, a.y);
+                cx.lineTo(b.x, b.y);
+                cx.stroke();
+              }
+            }
+          requestAnimationFrame(loop);
+        })();
+      })();
+
+      /* ---------- FISSION SIM ---------- */
+      (function () {
+        const cv = document.getElementById("fissionCanvas"),
+          c = cv.getContext("2d"),
+          W = 600,
+          H = 380,
+          cy = H / 2;
+        const CYC = 9; // seconds
+        function nucleus(x, y, r, col) {
+          const g = c.createRadialGradient(
+            x - r * 0.3,
+            y - r * 0.3,
+            r * 0.1,
+            x,
+            y,
+            r,
+          );
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.25, col);
+          g.addColorStop(1, "rgba(0,0,0,.6)");
+          c.fillStyle = g;
+          c.shadowColor = col;
+          c.shadowBlur = 22;
+          c.beginPath();
+          c.arc(x, y, r, 0, 7);
+          c.fill();
+          c.shadowBlur = 0;
+        }
+        function neutron(x, y) {
+          c.fillStyle = "#00d4ff";
+          c.shadowColor = "#00d4ff";
+          c.shadowBlur = 14;
+          c.beginPath();
+          c.arc(x, y, 6, 0, 7);
+          c.fill();
+          c.shadowBlur = 0;
+        }
+        function label(t, x, y, col) {
+          c.fillStyle = col || "#a3adc2";
+          c.font = "600 15px Cairo,sans-serif";
+          c.textAlign = "center";
+          c.fillText(t, x, y);
+        }
+        const t0 = performance.now();
+        (function loop(now) {
+          const t = ((now - t0) / 1000) % CYC;
+          c.clearRect(0, 0, W, H);
+          const nx = 330,
+            ease = (k) => k * k * (3 - 2 * k);
+          if (t < 2.2) {
+            // neutron approaches
+            const p = ease(t / 2.2);
+            nucleus(nx, cy, 52, "#ff6b35");
+            neutron(40 + p * (nx - 40 - 62), cy);
+            label("نيوترون", 60, cy - 24, "#00d4ff");
+            label("يورانيوم-235", nx, cy + 88);
+          } else if (t < 3.2) {
+            // absorb, wobble
+            const p = t - 2.2;
+            const w = Math.sin(p * 30) * 5 * (1 - p * 0.4);
+            c.save();
+            c.translate(nx, cy);
+            c.scale(1 + Math.sin(p * 18) * 0.06, 1 - Math.sin(p * 18) * 0.06);
+            nucleus(w, 0, 56, "#ff8a50");
+            c.restore();
+            label("النواة غير مستقرة…", nx, cy + 90, "#ffb347");
+          } else if (t < 4.4) {
+            // split
+            const p = ease((t - 3.2) / 1.2);
+            const d = p * 110;
+            nucleus(nx - d, cy - d * 0.25, 38, "#ff4d00");
+            nucleus(nx + d, cy + d * 0.25, 34, "#ff6b35");
+            if (p > 0.1) {
+              // neutrons
+              for (let i = 0; i < 3; i++) {
+                const a = [-0.9, 0.1, 1.0][i] + (i == 1 ? Math.PI : 0);
+                const dd = p * 150;
+                neutron(
+                  nx + Math.cos(a) * dd * (i == 1 ? -1 : 1) * 0.9,
+                  cy + Math.sin(a) * dd * 0.9,
+                );
+              }
+            }
+            // flash
+            c.fillStyle = `rgba(255,200,120,${Math.max(0, 0.5 - p) * 1.2})`;
+            c.beginPath();
+            c.arc(nx, cy, 40 + p * 180, 0, 7);
+            c.fill();
+            label("انشطار! 💥", nx, 40, "#ff6b35");
+          } else {
+            // chain reaction
+            const p = Math.min((t - 4.4) / (CYC - 4.4), 1);
+            const gens = [
+              { n: 1, r: 0 },
+              { n: 3, r: 90 },
+              { n: 6, r: 170 },
+              { n: 9, r: 240 },
+            ];
+            const prog = p * 3.6;
+            c.strokeStyle = "rgba(0,212,255,.2)";
+            c.lineWidth = 1.2;
+            for (let g = 1; g < gens.length; g++) {
+              const k = Math.max(0, Math.min(1, prog - (g - 1)));
+              if (k <= 0) continue;
+              const cnt = gens[g].n;
+              for (let i = 0; i < cnt; i++) {
+                const a =
+                  -Math.PI / 2.2 +
+                  (i / Math.max(cnt - 1, 1)) * (Math.PI * 1.2) -
+                  Math.PI * 0.1;
+                const bx = 70 + (g - 1) * 0 + 0;
+                const x0 = 60 + (g - 1) * 155 + (g > 1 ? 0 : 0),
+                  y0 = cy;
+                const gx = 70 + g * 125,
+                  gy =
+                    cy +
+                    (i - (cnt - 1) / 2) *
+                      (240 / Math.max(cnt, 2)) *
+                      (g > 2 ? 0.95 : 1.2);
+                const x = x0 + (gx - x0) * k,
+                  y = y0 + (gy - y0) * k;
+                c.beginPath();
+                c.moveTo(
+                  gx - 125,
+                  g === 1 ? cy : cy + ((i >> 1) - ((cnt >> 1) - 0.5)) * 0,
+                );
+                c.stroke();
+                if (k > 0.98) nucleus(gx, gy, 14, "#ff6b35");
+                else neutron(x, y);
+              }
+            }
+            nucleus(70, cy, 18, "#ff4d00");
+            label(
+              "التفاعل المتسلسل: كل انشطار يُطلق نيوترونات تشطر نوى أخرى",
+              W / 2,
+              H - 18,
+              "#ffb347",
+            );
+          }
+          requestAnimationFrame(loop);
+        })(t0);
+      })();
+
+      /* ---------- FUSION SIM ---------- */
+      (function () {
+        const cv = document.getElementById("fusionCanvas"),
+          c = cv.getContext("2d"),
+          W = 600,
+          H = 380,
+          cy = H / 2,
+          CYC = 7;
+        function ball(x, y, r, col, txt) {
+          const g = c.createRadialGradient(
+            x - r * 0.3,
+            y - r * 0.3,
+            r * 0.1,
+            x,
+            y,
+            r,
+          );
+          g.addColorStop(0, "#fff");
+          g.addColorStop(0.3, col);
+          g.addColorStop(1, "rgba(0,0,0,.6)");
+          c.fillStyle = g;
+          c.shadowColor = col;
+          c.shadowBlur = 20;
+          c.beginPath();
+          c.arc(x, y, r, 0, 7);
+          c.fill();
+          c.shadowBlur = 0;
+          if (txt) {
+            c.fillStyle = "#fff";
+            c.font = "700 13px Cairo,sans-serif";
+            c.textAlign = "center";
+            c.fillText(txt, x, y + 5);
+          }
+        }
+        function label(t, x, y, col) {
+          c.fillStyle = col || "#a3adc2";
+          c.font = "600 15px Cairo,sans-serif";
+          c.textAlign = "center";
+          c.fillText(t, x, y);
+        }
+        const t0 = performance.now();
+        (function loop(now) {
+          const t = ((now - t0) / 1000) % CYC;
+          c.clearRect(0, 0, W, H);
+          const mid = W / 2,
+            ease = (k) => k * k * (3 - 2 * k);
+          if (t < 3) {
+            const p = ease(t / 3),
+              sh = Math.sin(t * 40) * p * 3;
+            const dx = 210 - p * 180;
+            ball(mid - dx + sh, cy + sh, 26, "#0099ff", "²H");
+            ball(mid + dx - sh, cy - sh, 30, "#00d4ff", "³H");
+            label("ديوتيريوم", mid - dx, cy + 60);
+            label("تريتيوم", mid + dx, cy + 62);
+            // heat glow
+            c.fillStyle = `rgba(255,77,0,${p * 0.12})`;
+            c.fillRect(0, 0, W, H);
+            label("حرارة وضغط هائلان 🔥", mid, 36, "#ff6b35");
+          } else if (t < 4) {
+            const p = t - 3;
+            ball(mid, cy, 38 + p * 6, "#ffb347");
+            c.fillStyle = `rgba(255,255,255,${0.9 - p * 0.9})`;
+            c.beginPath();
+            c.arc(mid, cy, 40 + p * 240, 0, 7);
+            c.fill();
+            label("اندماج!", mid, 36, "#ffb347");
+          } else {
+            const p = Math.min((t - 4) / (CYC - 4), 1),
+              d = p * 190;
+            ball(mid - d * 0.2, cy, 38, "#ff6b35", "He");
+            c.fillStyle = "#00d4ff";
+            c.shadowColor = "#00d4ff";
+            c.shadowBlur = 14;
+            c.beginPath();
+            c.arc(mid + 30 + d, cy - d * 0.5, 7, 0, 7);
+            c.fill();
+            c.shadowBlur = 0;
+            for (let i = 0; i < 10; i++) {
+              const a = (i / 10) * 6.283,
+                r = 60 + p * 160;
+              c.fillStyle = `rgba(255,200,120,${0.7 * (1 - p)})`;
+              c.beginPath();
+              c.arc(mid + Math.cos(a) * r, cy + Math.sin(a) * r * 0.7, 3, 0, 7);
+              c.fill();
+            }
+            label("هيليوم + نيوترون + طاقة هائلة", mid, 36, "#00d4ff");
+            label("He", mid - d * 0.2, cy + 68);
+          }
+          requestAnimationFrame(loop);
+        })(t0);
+      })();
+    </script>
+  </body>
+</html>
