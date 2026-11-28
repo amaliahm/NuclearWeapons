@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>الأسلحة النووية — مشروع تعليمي</title>
+    <title>Nuclear Weapons — Educational Project</title>
     <meta
       name="description"
-      content="موضوع تعليمي لطلاب المرحلة الثانوية عن الأسلحة النووية: التاريخ، آلية العمل، التأثيرات، الترسانات، ومعاهدات نزع السلاح."
+      content="An educational project for high school students about nuclear weapons: history, how they work, their effects, global arsenals, and disarmament treaties."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -40,12 +40,12 @@
         scroll-padding-top: 80px;
       }
       body {
-        font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+        font-family: "Poppins", system-ui, sans-serif;
         background: var(--bg);
         color: var(--text);
-        line-height: 1.95;
+        line-height: 1.75;
         overflow-x: hidden;
-        font-size: 17px;
+        font-size: 16.5px;
       }
       body::before {
         content: "";
@@ -55,12 +55,12 @@
         z-index: -1;
         background:
           radial-gradient(
-            900px 500px at 85% 10%,
+            900px 500px at 15% 10%,
             rgba(255, 77, 0, 0.07),
             transparent 60%
           ),
           radial-gradient(
-            900px 600px at 10% 60%,
+            900px 600px at 90% 60%,
             rgba(0, 153, 255, 0.07),
             transparent 60%
           ),
@@ -101,8 +101,8 @@
         height: 66px;
       }
       .logo {
-        font-weight: 900;
-        font-size: 1.15rem;
+        font-weight: 800;
+        font-size: 1.1rem;
         display: flex;
         align-items: center;
         gap: 10px;
@@ -126,10 +126,10 @@
       .nav-links a {
         padding: 8px 12px;
         border-radius: 10px;
-        font-size: 0.92rem;
+        font-size: 0.86rem;
         color: var(--muted);
         transition: 0.25s;
-        font-weight: 600;
+        font-weight: 500;
       }
       .nav-links a:hover,
       .nav-links a.active {
@@ -147,7 +147,7 @@
         font-size: 1.3rem;
         cursor: pointer;
       }
-      @media (max-width: 980px) {
+      @media (max-width: 1020px) {
         .menu-btn {
           display: block;
         }
@@ -214,16 +214,17 @@
         border: 1px solid rgba(0, 212, 255, 0.4);
         color: var(--cyan);
         border-radius: 30px;
-        font-size: 0.88rem;
+        font-size: 0.82rem;
         margin-bottom: 22px;
         background: rgba(0, 212, 255, 0.07);
-        letter-spacing: 0.5px;
+        letter-spacing: 0.8px;
       }
       .hero h1 {
-        font-size: clamp(2.6rem, 8vw, 5.4rem);
+        font-size: clamp(2.5rem, 8vw, 5.2rem);
         font-weight: 900;
-        line-height: 1.2;
+        line-height: 1.15;
         margin-bottom: 18px;
+        letter-spacing: -1px;
       }
       .glow-text {
         background: var(--grad-fire);
@@ -235,7 +236,7 @@
       }
       .hero p {
         color: var(--muted);
-        font-size: clamp(1rem, 2.4vw, 1.25rem);
+        font-size: clamp(1rem, 2.4vw, 1.2rem);
         max-width: 700px;
         margin: 0 auto 34px;
       }
@@ -248,9 +249,9 @@
       .btn {
         padding: 13px 30px;
         border-radius: 50px;
-        font-weight: 700;
+        font-weight: 600;
         font-family: inherit;
-        font-size: 1rem;
+        font-size: 0.95rem;
         cursor: pointer;
         border: none;
         transition: 0.3s;
@@ -280,7 +281,7 @@
         text-align: center;
         z-index: 2;
         color: var(--muted);
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
       .scroll-hint i {
         display: block;
@@ -315,16 +316,17 @@
       }
       .sec-head .num {
         display: inline-block;
-        font-weight: 900;
+        font-weight: 800;
         font-size: 0.9rem;
         color: var(--cyan);
-        letter-spacing: 2px;
+        letter-spacing: 3px;
         margin-bottom: 6px;
       }
       .sec-head h2 {
-        font-size: clamp(1.9rem, 4.5vw, 3rem);
-        font-weight: 900;
-        line-height: 1.4;
+        font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+        font-weight: 800;
+        line-height: 1.3;
+        letter-spacing: -0.5px;
       }
       .sec-head h2 em {
         font-style: normal;
@@ -384,7 +386,7 @@
         background: var(--grad-fire);
         transform: scaleX(0);
         transition: 0.4s;
-        transform-origin: right;
+        transform-origin: left;
       }
       .card:hover {
         transform: translateY(-8px);
@@ -397,13 +399,13 @@
         transform: scaleX(1);
       }
       .card h3 {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
         margin-bottom: 10px;
-        font-weight: 700;
+        font-weight: 600;
       }
       .card p {
         color: var(--muted);
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
       .ico {
         width: 54px;
@@ -439,6 +441,7 @@
       }
       .intro-wrap strong {
         color: #fff;
+        font-weight: 600;
       }
       .photo {
         position: relative;
@@ -476,7 +479,7 @@
         bottom: 14px;
         inset-inline: 16px;
         z-index: 2;
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         color: #dfe6f3;
       }
       .photo .ph-fallback {
@@ -507,7 +510,7 @@
         line-height: 1.3;
       }
       .pill span {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         color: var(--muted);
       }
 
@@ -522,24 +525,21 @@
         position: absolute;
         top: 0;
         bottom: 0;
-        right: 50%;
+        left: 50%;
         width: 3px;
         background: linear-gradient(var(--orange), var(--cyan));
-        transform: translateX(50%);
+        transform: translateX(-50%);
         border-radius: 3px;
         opacity: 0.7;
       }
       .tl-item {
         position: relative;
         width: 50%;
-        padding: 0 0 38px 38px;
-        margin-right: 50%;
-        padding-right: 0;
+        padding: 0 38px 38px 0;
       }
       .tl-item:nth-child(even) {
-        margin-right: 0;
         margin-left: 50%;
-        padding: 0 38px 38px 0;
+        padding: 0 0 38px 38px;
       }
       .tl-item::after {
         content: "";
@@ -574,8 +574,8 @@
         transform: scale(1.03);
       }
       .tl-year {
-        font-weight: 900;
-        font-size: 1.5rem;
+        font-weight: 800;
+        font-size: 1.4rem;
         color: var(--orange2);
         text-shadow: 0 0 14px rgba(255, 77, 0, 0.5);
         line-height: 1.4;
@@ -585,29 +585,30 @@
         text-shadow: 0 0 14px rgba(0, 212, 255, 0.5);
       }
       .tl-box h4 {
-        font-size: 1.08rem;
+        font-size: 1.05rem;
         margin: 2px 0 4px;
+        font-weight: 600;
       }
       .tl-box p {
         color: var(--muted);
-        font-size: 0.93rem;
-        line-height: 1.8;
+        font-size: 0.9rem;
+        line-height: 1.7;
       }
       @media (max-width: 760px) {
         .timeline::before {
-          right: 14px;
+          left: 14px;
           transform: none;
         }
         .tl-item,
         .tl-item:nth-child(even) {
           width: 100%;
           margin: 0;
-          padding: 0 44px 28px 0;
+          padding: 0 0 28px 44px;
         }
         .tl-item::after,
         .tl-item:nth-child(even)::after {
-          right: 5px;
-          left: auto;
+          left: 5px;
+          right: auto;
         }
       }
 
@@ -620,12 +621,13 @@
         text-align: center;
       }
       .sim-card h3 {
-        font-size: 1.35rem;
-        margin-bottom: 6px;
+        font-size: 1.3rem;
+        margin-bottom: 10px;
+        font-weight: 600;
       }
       .sim-card p.cap {
         color: var(--muted);
-        font-size: 0.93rem;
+        font-size: 0.9rem;
         margin: 10px 0 0;
       }
       .sim-card canvas {
@@ -659,20 +661,23 @@
         content: counter(s);
         position: absolute;
         top: -16px;
-        right: 18px;
+        left: 18px;
         width: 34px;
         height: 34px;
         border-radius: 50%;
         background: var(--grad-sci);
         display: grid;
         place-items: center;
-        font-weight: 900;
+        font-weight: 800;
         color: #06101f;
+      }
+      .step h4 {
+        font-weight: 600;
       }
       .step p {
         color: var(--muted);
-        font-size: 0.93rem;
-        line-height: 1.8;
+        font-size: 0.9rem;
+        line-height: 1.7;
       }
       .formula {
         margin: 34px auto 0;
@@ -693,8 +698,9 @@
         display: block;
         font-size: 0.85rem;
         color: var(--muted);
-        font-family: "Cairo", sans-serif;
-        direction: rtl;
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+        direction: ltr;
       }
 
       /* flip cards */
@@ -745,7 +751,8 @@
         margin-bottom: 8px;
       }
       .face h3 {
-        font-size: 1.45rem;
+        font-size: 1.4rem;
+        font-weight: 700;
       }
       .face small {
         color: var(--muted);
@@ -753,8 +760,8 @@
       }
       .face.back p {
         color: #dfe6f3;
-        font-size: 0.97rem;
-        line-height: 1.9;
+        font-size: 0.93rem;
+        line-height: 1.75;
       }
       .face.back h4 {
         color: var(--orange2);
@@ -787,13 +794,13 @@
       th,
       td {
         padding: 16px 20px;
-        text-align: right;
+        text-align: left;
         border-bottom: 1px solid var(--line);
-        font-size: 0.98rem;
+        font-size: 0.95rem;
       }
       th {
         background: #0f172a;
-        font-weight: 700;
+        font-weight: 600;
       }
       th:nth-child(2) {
         color: var(--orange2);
@@ -803,7 +810,7 @@
       }
       td:first-child {
         color: #fff;
-        font-weight: 700;
+        font-weight: 600;
       }
       td {
         color: var(--muted);
@@ -843,14 +850,15 @@
         border: none;
         color: inherit;
         font-family: inherit;
-        text-align: right;
+        text-align: left;
       }
       .eff-top .ico {
         margin: 0;
         flex: none;
       }
       .eff-top h3 {
-        font-size: 1.2rem;
+        font-size: 1.1rem;
+        font-weight: 600;
         flex: 1;
       }
       .eff-top .arr {
@@ -869,10 +877,14 @@
       .eff-body div {
         padding: 0 24px 24px;
         color: var(--muted);
-        font-size: 0.97rem;
+        font-size: 0.94rem;
       }
       .eff-body li {
-        margin: 6px 22px 0 0;
+        margin: 6px 0 0 22px;
+      }
+      .eff-body b {
+        color: #fff;
+        font-weight: 600;
       }
       .note {
         margin: 36px auto 0;
@@ -882,7 +894,7 @@
         border-radius: 16px;
         padding: 18px 24px;
         color: #cfe9f3;
-        font-size: 0.97rem;
+        font-size: 0.95rem;
       }
       .note b {
         color: var(--cyan);
@@ -915,12 +927,12 @@
       }
       .bar-row {
         display: grid;
-        grid-template-columns: 130px 1fr 80px;
+        grid-template-columns: 170px 1fr 80px;
         align-items: center;
         gap: 14px;
       }
       .bar-row .nm {
-        font-weight: 700;
+        font-weight: 600;
       }
       .track {
         height: 18px;
@@ -942,17 +954,23 @@
         box-shadow: 0 0 14px rgba(0, 212, 255, 0.6);
       }
       .bar-row .val {
-        font-weight: 900;
+        font-weight: 800;
         color: var(--cyan);
-        text-align: left;
+        text-align: right;
         text-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
         direction: ltr;
       }
       @media (max-width: 560px) {
         .bar-row {
-          grid-template-columns: 86px 1fr 56px;
-          gap: 8px;
-          font-size: 0.88rem;
+          grid-template-columns: 1fr 56px;
+          gap: 6px 8px;
+          font-size: 0.86rem;
+        }
+        .bar-row .nm {
+          grid-column: 1 / -1;
+        }
+        .bar-row .track {
+          grid-column: 1;
         }
       }
       .donut-wrap {
@@ -994,11 +1012,11 @@
         line-height: 1.2;
       }
       .donut .center span {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
         color: var(--muted);
       }
       .src-note {
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         color: var(--muted);
         text-align: center;
         margin-top: 22px;
@@ -1025,19 +1043,20 @@
           0 0 30px rgba(0, 212, 255, 0.12);
       }
       .tcard .yr {
-        font-weight: 900;
-        font-size: 1.7rem;
+        font-weight: 800;
+        font-size: 1.6rem;
         color: var(--cyan);
         text-shadow: 0 0 16px rgba(0, 212, 255, 0.5);
         line-height: 1.4;
       }
       .tcard h3 {
-        font-size: 1.15rem;
+        font-size: 1.1rem;
+        font-weight: 600;
         margin: 4px 0 8px;
       }
       .tcard p {
         color: var(--muted);
-        font-size: 0.95rem;
+        font-size: 0.92rem;
       }
       .pillars {
         display: grid;
@@ -1059,14 +1078,15 @@
       }
       .pillar b {
         display: block;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
+        font-weight: 600;
         color: var(--orange2);
         margin: 6px 0;
       }
       .pillar p {
         color: var(--muted);
-        font-size: 0.93rem;
-        line-height: 1.8;
+        font-size: 0.9rem;
+        line-height: 1.7;
       }
 
       /* conclusion */
@@ -1085,9 +1105,9 @@
           rgba(0, 153, 255, 0.12)
         );
         border: 1px solid var(--line);
-        font-size: 1.25rem;
-        font-weight: 700;
-        line-height: 2;
+        font-size: 1.2rem;
+        font-weight: 600;
+        line-height: 1.8;
       }
       .concl p {
         color: var(--muted);
@@ -1098,7 +1118,7 @@
         gap: 14px;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
         margin: 34px 0;
-        text-align: right;
+        text-align: left;
       }
       .take {
         background: var(--card);
@@ -1106,7 +1126,7 @@
         border-radius: 16px;
         padding: 18px 20px;
         color: var(--muted);
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         transition: 0.3s;
       }
       .take:hover {
@@ -1115,6 +1135,7 @@
       }
       .take b {
         color: #fff;
+        font-weight: 600;
         display: block;
         margin-bottom: 4px;
       }
@@ -1126,10 +1147,11 @@
         padding: 46px 0 30px;
         text-align: center;
         color: var(--muted);
-        font-size: 0.9rem;
+        font-size: 0.88rem;
       }
       footer h4 {
         color: #fff;
+        font-weight: 600;
         margin-bottom: 10px;
       }
       footer ul {
@@ -1148,15 +1170,15 @@
       footer .disc {
         max-width: 720px;
         margin: 0 auto 18px;
-        font-size: 0.84rem;
-        line-height: 1.9;
+        font-size: 0.82rem;
+        line-height: 1.8;
       }
 
       /* back to top */
       #toTop {
         position: fixed;
         bottom: 26px;
-        left: 26px;
+        right: 26px;
         width: 50px;
         height: 50px;
         border-radius: 50%;
@@ -1251,7 +1273,7 @@
   <body>
     <nav id="nav">
       <div class="container nav-in">
-        <a href="#top" class="logo" aria-label="الرئيسية">
+        <a href="#top" class="logo" aria-label="Home">
           <svg viewBox="0 0 100 100" aria-hidden="true">
             <circle cx="50" cy="50" r="8" fill="#ff6b35" />
             <g fill="none" stroke="#00d4ff" stroke-width="3">
@@ -1272,18 +1294,18 @@
               />
             </g>
           </svg>
-          <span>الذرّة والسلاح</span>
+          <span>Atom &amp; Arms</span>
         </a>
-        <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
         <ul class="nav-links" id="navLinks">
-          <li><a href="#intro">المقدمة</a></li>
-          <li><a href="#history">التاريخ</a></li>
-          <li><a href="#how">كيف تعمل</a></li>
-          <li><a href="#types">الذرية والهيدروجينية</a></li>
-          <li><a href="#effects">التأثيرات</a></li>
-          <li><a href="#arsenals">الترسانات</a></li>
-          <li><a href="#treaties">نزع السلاح</a></li>
-          <li><a href="#conclusion">الخاتمة</a></li>
+          <li><a href="#intro">Intro</a></li>
+          <li><a href="#history">History</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#types">Bomb Types</a></li>
+          <li><a href="#effects">Effects</a></li>
+          <li><a href="#arsenals">Arsenals</a></li>
+          <li><a href="#treaties">Disarmament</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
         </ul>
       </div>
     </nav>
@@ -1291,18 +1313,21 @@
     <header class="hero" id="top">
       <canvas id="heroCanvas"></canvas>
       <div class="hero-content">
-        <span class="badge">مشروع تعليمي · العلوم والتاريخ المعاصر</span>
-        <h1>الأسلحة <span class="glow-text">النووية</span></h1>
+        <span class="badge"
+          >EDUCATIONAL PROJECT · SCIENCE &amp; MODERN HISTORY</span
+        >
+        <h1><span class="glow-text">Nuclear</span> Weapons</h1>
         <p>
-          طاقة هائلة محبوسة في قلب الذرّة… كيف اكتشفها الإنسان؟ كيف تعمل؟ وما
-          الذي يعنيه امتلاك العالم لنحو 12,200 رأس نووي؟
+          Immense energy locked inside the heart of the atom… How was it
+          discovered? How does it work? And what does it mean that the world
+          holds about 12,200 nuclear warheads?
         </p>
         <div class="btns">
-          <a href="#intro" class="btn btn-fire">ابدأ الرحلة</a>
-          <a href="#how" class="btn btn-ghost">شاهد الانشطار والاندماج</a>
+          <a href="#intro" class="btn btn-fire">Start the Journey</a>
+          <a href="#how" class="btn btn-ghost">Watch Fission &amp; Fusion</a>
         </div>
       </div>
-      <div class="scroll-hint"><i></i>مرّر للأسفل</div>
+      <div class="scroll-hint"><i></i>Scroll down</div>
     </header>
 
     <!-- INTRO -->
@@ -1310,53 +1335,56 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="num">01</span>
-          <h2>مقدمة <em>واضحة</em></h2>
+          <h2>A Clear <em>Introduction</em></h2>
           <div class="bar"></div>
         </div>
         <div class="intro-wrap">
-          <div class="reveal right">
+          <div class="reveal left">
             <p>
-              <strong>الأسلحة النووية</strong> هي أجهزة تفجيرية تُطلق كميات
-              هائلة من الطاقة عبر <strong>التفاعلات النووية</strong>، سواء عن
-              طريق <strong>الانشطار النووي</strong> (شطر نواة ثقيلة)، أو
-              <strong>الاندماج النووي</strong> (دمج نوى خفيفة)، أو المزج بين
-              العمليتين معاً.
+              <strong>Nuclear weapons</strong> are explosive devices that
+              release enormous amounts of energy through
+              <strong>nuclear reactions</strong> — either by
+              <strong>nuclear fission</strong> (splitting a heavy nucleus), by
+              <strong>nuclear fusion</strong> (joining light nuclei), or by
+              combining both processes.
             </p>
             <p>
-              تكمن خطورتها في أن كمية صغيرة جداً من المادة تتحول إلى طاقة ضخمة؛
-              فالقنبلة التي لا يتجاوز وقودها بضعة كيلوغرامات قد تعادل قوتها آلاف
-              الأطنان من المتفجرات التقليدية (TNT) أو أكثر بكثير.
+              Their danger lies in the fact that a very small amount of matter
+              is converted into a huge amount of energy. A bomb whose fuel
+              weighs only a few kilograms can equal the power of thousands of
+              tons of conventional explosives (TNT) — or far more.
             </p>
             <p>
-              وفي الوقت نفسه، فإن نفس الفيزياء النووية تُستخدم سلمياً في
-              <strong>محطات توليد الكهرباء</strong> والطب النووي. الفرق بين
-              الاستخدامين هو طريقة التحكم في التفاعل: بطيء ومنضبط في المفاعل،
-              وسريع وغير منضبط في القنبلة.
+              At the same time, the very same nuclear physics is used peacefully
+              in <strong>power plants</strong> and nuclear medicine. The
+              difference between the two uses is how the reaction is controlled:
+              slow and regulated in a reactor, fast and uncontrolled in a bomb.
             </p>
             <div class="big-stat">
               <div class="pill">
                 <b data-count="12200" data-plus="1">0</b
-                ><span>رأس نووي تقريباً في العالم</span>
+                ><span>warheads worldwide (approx.)</span>
               </div>
               <div class="pill">
-                <b data-count="9">0</b><span>دول تمتلك أسلحة نووية</span>
+                <b data-count="9">0</b
+                ><span>countries with nuclear weapons</span>
               </div>
               <div class="pill">
-                <b data-count="1945">0</b><span>عام أول استخدام قتالي</span>
+                <b data-count="1945">0</b><span>year of first combat use</span>
               </div>
             </div>
           </div>
-          <figure class="photo reveal left">
+          <figure class="photo reveal right">
             <div class="ph-fallback">☢</div>
             <img
               src="https://images.unsplash.com/photo-1532634993-15f421e42ec0?auto=format&fit=crop&w=1000&q=70"
-              alt="مختبر علمي يعرض أدوات البحث في الفيزياء والكيمياء"
+              alt="A science laboratory showing research equipment for physics and chemistry"
               loading="lazy"
               onerror="this.style.display = 'none'"
             />
             <figcaption>
-              العلم الذي يفتح أبواب الطاقة… قد يفتح أبواب الدمار إن أُسيء
-              استخدامه
+              The science that opens the door to energy… can also open the door
+              to destruction if misused
             </figcaption>
           </figure>
         </div>
@@ -1368,103 +1396,107 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="num">02</span>
-          <h2>تاريخ <em>مختصر</em></h2>
+          <h2>A Brief <em>History</em></h2>
           <div class="bar"></div>
           <p class="lead">
-            من مختبرات الفيزياء في الثلاثينيات إلى سباق التسلح في الحرب الباردة.
+            From physics laboratories in the 1930s to the Cold War arms race.
           </p>
         </div>
         <div class="timeline">
-          <div class="tl-item reveal right">
+          <div class="tl-item reveal left">
             <div class="tl-box">
               <div class="tl-year">1938</div>
-              <h4>اكتشاف الانشطار النووي</h4>
+              <h4>Discovery of Nuclear Fission</h4>
               <p>
-                نجح العالمان الألمانيان أوتو هان وفريتز شتراسمان في شطر نواة
-                اليورانيوم، وفسّرت ليز مايتنر وأوتو فريش النتيجة نظرياً.
+                German chemists Otto Hahn and Fritz Strassmann split the uranium
+                nucleus, and Lise Meitner and Otto Frisch explained the result
+                theoretically.
               </p>
             </div>
           </div>
-          <div class="tl-item reveal left">
+          <div class="tl-item reveal right">
             <div class="tl-box">
               <div class="tl-year">1942</div>
-              <h4>مشروع مانهاتن</h4>
+              <h4>The Manhattan Project</h4>
               <p>
-                مشروع أمريكي سري بالتعاون مع بريطانيا وكندا، جمع آلاف العلماء
-                والمهندسين، من أبرزهم روبرت أوبنهايمر، بهدف صنع أول سلاح نووي.
-              </p>
-            </div>
-          </div>
-          <div class="tl-item reveal right">
-            <div class="tl-box">
-              <div class="tl-year">16 يوليو 1945</div>
-              <h4>اختبار «ترينيتي»</h4>
-              <p>
-                أول تفجير نووي تجريبي في صحراء نيو مكسيكو بالولايات المتحدة.
+                A secret American project, in cooperation with Britain and
+                Canada, that brought together thousands of scientists and
+                engineers — among them J. Robert Oppenheimer — to build the
+                first nuclear weapon.
               </p>
             </div>
           </div>
           <div class="tl-item reveal left">
             <div class="tl-box">
-              <div class="tl-year">6 و 9 أغسطس 1945</div>
-              <h4>هيروشيما وناغازاكي</h4>
+              <div class="tl-year">July 16, 1945</div>
+              <h4>The "Trinity" Test</h4>
               <p>
-                أُلقيت قنبلتان انشطاريتان على المدينتين اليابانيتين، وهما
-                الاستخدام القتالي الوحيد للسلاح النووي في التاريخ حتى اليوم،
-                وأسفرتا عن مئات الآلاف من الضحايا بين قتيل ومصاب. أعلنت اليابان
-                استسلامها بعد أيام.
+                The first nuclear test explosion, in the New Mexico desert in
+                the United States.
               </p>
             </div>
           </div>
           <div class="tl-item reveal right">
+            <div class="tl-box">
+              <div class="tl-year">Aug 6 &amp; 9, 1945</div>
+              <h4>Hiroshima &amp; Nagasaki</h4>
+              <p>
+                Two fission bombs were dropped on the Japanese cities — the only
+                combat use of nuclear weapons in history to this day — causing
+                hundreds of thousands of casualties, dead and injured. Japan
+                announced its surrender days later.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal left">
             <div class="tl-box">
               <div class="tl-year">1949</div>
-              <h4>الاتحاد السوفييتي يدخل النادي النووي</h4>
+              <h4>The Soviet Union Joins the Nuclear Club</h4>
               <p>
-                أجرى السوفييت أول تجربة نووية، وبدأ سباق التسلح بين القوتين
-                العظميين.
+                The Soviets conducted their first nuclear test, and the arms
+                race between the two superpowers began.
               </p>
             </div>
           </div>
-          <div class="tl-item reveal left">
+          <div class="tl-item reveal right">
             <div class="tl-box">
               <div class="tl-year">1952</div>
-              <h4>أول قنبلة هيدروجينية</h4>
+              <h4>The First Hydrogen Bomb</h4>
               <p>
-                اختبرت الولايات المتحدة جهازاً نووياً حرارياً (اندماجياً) بقوة
-                تفوق القنابل الانشطارية بعشرات المرات، وتبعها السوفييت بعد سنوات
-                قليلة.
-              </p>
-            </div>
-          </div>
-          <div class="tl-item reveal right">
-            <div class="tl-box">
-              <div class="tl-year">1961</div>
-              <h4>«قيصر بومبا»</h4>
-              <p>
-                فجّر الاتحاد السوفييتي أقوى سلاح نووي في التاريخ بقوة تقارب 50
-                ميغاطن.
+                The United States tested a thermonuclear (fusion) device dozens
+                of times more powerful than fission bombs, and the Soviets
+                followed a few years later.
               </p>
             </div>
           </div>
           <div class="tl-item reveal left">
             <div class="tl-box">
-              <div class="tl-year">1962</div>
-              <h4>أزمة الصواريخ الكوبية</h4>
+              <div class="tl-year">1961</div>
+              <h4>"Tsar Bomba"</h4>
               <p>
-                أقرب لحظة وصل فيها العالم إلى حرب نووية بين القوتين العظميين،
-                وانتهت بالتفاوض.
+                The Soviet Union detonated the most powerful nuclear weapon in
+                history, with a yield of roughly 50 megatons.
               </p>
             </div>
           </div>
           <div class="tl-item reveal right">
             <div class="tl-box">
-              <div class="tl-year">1968 – 1991</div>
-              <h4>الانفراج ومعاهدات الحد من التسلح</h4>
+              <div class="tl-year">1962</div>
+              <h4>The Cuban Missile Crisis</h4>
               <p>
-                توقيع معاهدة عدم الانتشار (1968)، ثم محادثات «سالت» و«ستارت»
-                التي قلّصت الترسانات تدريجياً، وانتهت الحرب الباردة بتفكك
-                الاتحاد السوفييتي عام 1991.
+                The closest the world has come to nuclear war between the two
+                superpowers — it ended through negotiation.
+              </p>
+            </div>
+          </div>
+          <div class="tl-item reveal left">
+            <div class="tl-box">
+              <div class="tl-year">1968 – 1991</div>
+              <h4>Détente &amp; Arms-Control Treaties</h4>
+              <p>
+                The Non-Proliferation Treaty was signed (1968), followed by the
+                SALT and START talks that gradually reduced arsenals. The Cold
+                War ended with the collapse of the Soviet Union in 1991.
               </p>
             </div>
           </div>
@@ -1477,85 +1509,88 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="num">03</span>
-          <h2>كيف تعمل؟ <em>الشرح المبسّط</em></h2>
+          <h2>How Do They Work? <em>A Simple Explanation</em></h2>
           <div class="bar"></div>
           <p class="lead">
-            تُنتج الأسلحة النووية طاقتها من تغيّر بسيط في الكتلة؛ إذ تتحول جزءاً
-            صغيراً منها إلى طاقة وفق معادلة أينشتاين الشهيرة.
+            Nuclear weapons get their energy from a tiny change in mass: a small
+            part of the matter is converted into energy, according to Einstein's
+            famous equation.
           </p>
         </div>
         <div class="formula reveal">
           E = mc²<small
-            >الطاقة = الكتلة × مربع سرعة الضوء (رقم ضخم جداً، لذا تنتج كتلة
-            صغيرة طاقة هائلة)</small
+            >Energy = mass × the speed of light squared (a gigantic number, so a
+            small mass produces enormous energy)</small
           >
         </div>
 
         <div class="grid g2" style="margin-top: 50px">
-          <div class="sim-card reveal right">
-            <h3 style="color: var(--orange2)">⚛ الانشطار النووي (Fission)</h3>
+          <div class="sim-card reveal left">
+            <h3 style="color: var(--orange2)">⚛ Nuclear Fission</h3>
             <canvas
               id="fissionCanvas"
               width="600"
               height="380"
-              aria-label="رسم متحرك يوضح نيوتروناً يصطدم بنواة ثقيلة فتنشطر وتطلق نيوترونات وطاقة"
+              aria-label="Animation showing a neutron striking a heavy nucleus, which splits and releases neutrons and energy"
             ></canvas>
             <p class="cap">
-              نيوترون يصطدم بنواة يورانيوم-235 فتنشطر إلى نواتين أصغر، وتنطلق
-              طاقة ونيوترونات جديدة تشطر نوى أخرى… وهكذا تتشكل
-              <b>التفاعل المتسلسل</b>.
+              A neutron strikes a uranium-235 nucleus, which splits into two
+              smaller nuclei. Energy and new neutrons are released, and they
+              split other nuclei… forming a <b>chain reaction</b>.
             </p>
           </div>
-          <div class="sim-card reveal left">
-            <h3 style="color: var(--cyan)">☀ الاندماج النووي (Fusion)</h3>
+          <div class="sim-card reveal right">
+            <h3 style="color: var(--cyan)">☀ Nuclear Fusion</h3>
             <canvas
               id="fusionCanvas"
               width="600"
               height="380"
-              aria-label="رسم متحرك يوضح اندماج نواتي هيدروجين لتكوين نواة هيليوم مع إطلاق طاقة"
+              aria-label="Animation showing two hydrogen nuclei fusing into a helium nucleus while releasing energy"
             ></canvas>
             <p class="cap">
-              نواتان خفيفتان من نظائر الهيدروجين (الديوتيريوم والتريتيوم)
-              تقتربان بسرعة هائلة عند حرارة شديدة فتندمجان في نواة
-              <b>هيليوم</b> وتنطلق طاقة ضخمة، وهي نفس العملية التي تُشعل الشمس.
+              Two light nuclei of hydrogen isotopes (deuterium and tritium)
+              approach at tremendous speed under extreme heat, then fuse into a
+              <b>helium</b> nucleus and release huge energy — the same process
+              that powers the Sun.
             </p>
           </div>
         </div>
 
         <div class="steps">
           <div class="step reveal d1">
-            <h4 style="margin-bottom: 6px">الوقود</h4>
+            <h4 style="margin-bottom: 6px">The Fuel</h4>
             <p>
-              مواد انشطارية مثل اليورانيوم-235 المخصّب أو البلوتونيوم-239، وتكون
-              نواتها غير مستقرة ويمكن شطرها بالنيوترونات.
+              Fissile materials such as enriched uranium-235 or plutonium-239,
+              whose nuclei are unstable and can be split by neutrons.
             </p>
           </div>
           <div class="step reveal d2">
-            <h4 style="margin-bottom: 6px">الكتلة الحرجة</h4>
+            <h4 style="margin-bottom: 6px">Critical Mass</h4>
             <p>
-              لكي يستمر التفاعل المتسلسل لا بد من توفر كمية كافية من المادة
-              تُسمّى «الكتلة الحرجة»؛ أقل منها تهرب النيوترونات دون أن تكمل
-              التفاعل.
+              For the chain reaction to sustain itself, enough material must be
+              present — called the "critical mass." With less, neutrons escape
+              before completing the reaction.
             </p>
           </div>
           <div class="step reveal d3">
-            <h4 style="margin-bottom: 6px">التفاعل المتسلسل</h4>
+            <h4 style="margin-bottom: 6px">Chain Reaction</h4>
             <p>
-              كل انشطار يحرّر نيوترونين أو ثلاثة تشطر نوى أخرى، فيتضاعف عدد
-              الانشطارات في جزء ضئيل من الثانية.
+              Each fission frees two or three neutrons that split other nuclei,
+              so the number of fissions multiplies within a tiny fraction of a
+              second.
             </p>
           </div>
           <div class="step reveal d4">
-            <h4 style="margin-bottom: 6px">إطلاق الطاقة</h4>
+            <h4 style="margin-bottom: 6px">Energy Release</h4>
             <p>
-              تتحول الطاقة إلى حرارة هائلة وموجة ضغط وإشعاع خلال جزء من مليون من
-              الثانية، فيحدث الانفجار.
+              The energy turns into intense heat, a pressure wave, and radiation
+              within a millionth of a second — and the explosion happens.
             </p>
           </div>
         </div>
         <p class="src-note" style="margin-top: 26px">
-          ملاحظة: يقتصر هذا الشرح على المفاهيم العلمية العامة المتاحة في الكتب
-          المدرسية، ولا يتضمن أي تفاصيل تصميمية.
+          Note: this explanation is limited to general scientific concepts found
+          in school textbooks and includes no design details.
         </p>
       </div>
     </section>
@@ -1565,59 +1600,55 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="num">04</span>
-          <h2>
-            الفرق بين القنبلة <em>الذرية</em> والقنبلة <em>الهيدروجينية</em>
-          </h2>
+          <h2><em>Atomic</em> Bomb vs. <em>Hydrogen</em> Bomb</h2>
           <div class="bar"></div>
-          <p class="lead">
-            اضغط على البطاقة (أو مرّر المؤشر فوقها) لمعرفة المزيد.
-          </p>
+          <p class="lead">Click a card (or hover over it) to learn more.</p>
         </div>
         <div class="grid g2">
           <div
-            class="flip reveal right"
+            class="flip reveal left"
             tabindex="0"
             role="button"
-            aria-label="بطاقة القنبلة الذرية"
+            aria-label="Atomic bomb card"
           >
             <div class="flip-in">
               <div class="face front">
                 <div class="em">💥</div>
-                <h3 style="color: var(--orange2)">الأسلحة الانشطارية</h3>
-                <small>القنابل الذرية</small
-                ><span class="tap">اضغط للقلب ↻</span>
+                <h3 style="color: var(--orange2)">Fission Weapons</h3>
+                <small>Atomic bombs</small
+                ><span class="tap">Click to flip ↻</span>
               </div>
               <div class="face back">
-                <h4>كيف تعمل؟</h4>
+                <h4>How do they work?</h4>
                 <p>
-                  تعتمد على <b>شطر نوى الذرات الثقيلة</b> (عادة اليورانيوم-235
-                  المخصب أو البلوتونيوم-239) لإحداث تفاعل متسلسل متفجر.
-                  القنبلتان اللتان أُلقيتا على هيروشيما وناغازاكي عام 1945 كانتا
-                  من هذا النوع.
+                  They rely on <b>splitting the nuclei of heavy atoms</b>
+                  (usually enriched uranium-235 or plutonium-239) to trigger an
+                  explosive chain reaction. The two bombs dropped on Hiroshima
+                  and Nagasaki in 1945 were of this type.
                 </p>
               </div>
             </div>
           </div>
           <div
-            class="flip reveal left"
+            class="flip reveal right"
             tabindex="0"
             role="button"
-            aria-label="بطاقة القنبلة الهيدروجينية"
+            aria-label="Hydrogen bomb card"
           >
             <div class="flip-in">
               <div class="face front">
                 <div class="em">🔥</div>
-                <h3 style="color: var(--cyan)">الأسلحة النووية الحرارية</h3>
-                <small>القنابل الهيدروجينية</small
-                ><span class="tap">اضغط للقلب ↻</span>
+                <h3 style="color: var(--cyan)">Thermonuclear Weapons</h3>
+                <small>Hydrogen bombs</small
+                ><span class="tap">Click to flip ↻</span>
               </div>
               <div class="face back b2">
-                <h4>كيف تعمل؟</h4>
+                <h4>How do they work?</h4>
                 <p>
-                  أسلحة حديثة وأكثر تدميراً؛ تستخدم
-                  <b>انفجاراً انشطارياً أولياً</b> لضغط وإشعال
-                  <b>وقود اندماجي ثانوي</b> (نظائر الهيدروجين)، مما يطلق طاقة
-                  أكبر بأضعاف مضاعفة.
+                  Modern and far more destructive weapons: they use a
+                  <b>primary fission explosion</b> to compress and ignite a
+                  <b>secondary fusion fuel</b> (hydrogen isotopes), releasing
+                  many times more energy.
                 </p>
               </div>
             </div>
@@ -1627,36 +1658,36 @@
           <table>
             <thead>
               <tr>
-                <th>وجه المقارنة</th>
-                <th>القنبلة الذرية</th>
-                <th>القنبلة الهيدروجينية</th>
+                <th>Comparison</th>
+                <th>Atomic Bomb</th>
+                <th>Hydrogen Bomb</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>العملية الأساسية</td>
-                <td>انشطار نوى ثقيلة</td>
-                <td>اندماج نوى خفيفة (يسبقه انشطار)</td>
+                <td>Core process</td>
+                <td>Fission of heavy nuclei</td>
+                <td>Fusion of light nuclei (triggered by fission)</td>
               </tr>
               <tr>
-                <td>الوقود</td>
-                <td>اليورانيوم-235 / البلوتونيوم-239</td>
-                <td>نظائر الهيدروجين + مادة انشطارية كشرارة بدء</td>
+                <td>Fuel</td>
+                <td>Uranium-235 / Plutonium-239</td>
+                <td>Hydrogen isotopes + a fissile material as the trigger</td>
               </tr>
               <tr>
-                <td>القوة التقريبية</td>
-                <td>بالكيلوطن (آلاف الأطنان من TNT)</td>
-                <td>بالميغاطن (ملايين الأطنان من TNT)</td>
+                <td>Approximate yield</td>
+                <td>Kilotons (thousands of tons of TNT)</td>
+                <td>Megatons (millions of tons of TNT)</td>
               </tr>
               <tr>
-                <td>أول اختبار</td>
+                <td>First test</td>
                 <td>1945</td>
                 <td>1952</td>
               </tr>
               <tr>
-                <td>مثال تاريخي</td>
-                <td>هيروشيما وناغازاكي</td>
-                <td>تجارب «آيفي مايك» و«قيصر بومبا»</td>
+                <td>Historical example</td>
+                <td>Hiroshima &amp; Nagasaki</td>
+                <td>"Ivy Mike" and "Tsar Bomba" tests</td>
               </tr>
             </tbody>
           </table>
@@ -1669,62 +1700,64 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="num">05</span>
-          <h2>التأثيرات <em>والعواقب</em></h2>
+          <h2>Effects &amp; <em>Consequences</em></h2>
           <div class="bar"></div>
           <p class="lead">
-            لا يقتصر ضرر الانفجار النووي على لحظة التفجير؛ بل يمتد لسنوات وعقود.
-            اضغط على كل عنوان لقراءة التفاصيل.
+            The harm of a nuclear explosion isn't limited to the moment of
+            detonation — it extends for years and decades. Click each title to
+            read the details.
           </p>
         </div>
         <div class="eff-grid">
           <div class="eff reveal d1">
             <button class="eff-top">
               <span class="ico">💨</span>
-              <h3>موجة الانفجار</h3>
+              <h3>Blast Wave</h3>
               <span class="arr">▼</span>
             </button>
             <div class="eff-body">
               <div>
-                تتشكل موجة ضغط عنيفة تتحرك بسرعة تفوق سرعة الصوت، وتُدمّر
-                المباني وتتسبب في رياح مدمرة. وتُعدّ مسؤولة عن نسبة كبيرة من
-                الدمار المادي داخل مدينة مستهدفة.
+                A violent pressure wave forms and travels faster than the speed
+                of sound, destroying buildings and causing devastating winds. It
+                is responsible for a large share of the physical destruction
+                inside a targeted city.
               </div>
             </div>
           </div>
           <div class="eff reveal d2">
             <button class="eff-top">
               <span class="ico">🌡️</span>
-              <h3>الحرارة والحرائق</h3>
+              <h3>Heat &amp; Fires</h3>
               <span class="arr">▼</span>
             </button>
             <div class="eff-body">
               <div>
-                يطلق الانفجار وميضاً حرارياً شديداً يتسبب في حروق خطيرة على
-                مسافات بعيدة، ويشعل الحرائق في المناطق الكثيفة، وقد تتجمع
-                الحرائق في عواصف نارية واسعة.
+                The explosion releases an intense thermal flash that causes
+                serious burns from far away and ignites fires in dense areas.
+                The fires may merge into vast firestorms.
               </div>
             </div>
           </div>
           <div class="eff reveal d3">
             <button class="eff-top">
               <span class="ico blue">☢️</span>
-              <h3>الإشعاع</h3>
+              <h3>Radiation</h3>
               <span class="arr">▼</span>
             </button>
             <div class="eff-body">
               <div>
                 <ul>
                   <li>
-                    <b>الإشعاع الفوري:</b> ينتج لحظة الانفجار ويسبب أضراراً حادة
-                    للخلايا والأنسجة.
+                    <b>Immediate radiation:</b> produced at the moment of the
+                    explosion; it causes acute damage to cells and tissues.
                   </li>
                   <li>
-                    <b>الغبار المشع (التساقط الإشعاعي):</b> جسيمات ملوثة تسقط
-                    على مساحات واسعة وتبقى لفترات متفاوتة.
+                    <b>Radioactive fallout:</b> contaminated particles that
+                    settle over wide areas and persist for varying periods.
                   </li>
                   <li>
-                    <b>الآثار الطويلة:</b> ارتفاع مخاطر السرطان وتشوهات صحية لدى
-                    الناجين وأبنائهم.
+                    <b>Long-term effects:</b> higher risk of cancer and health
+                    defects among survivors and their children.
                   </li>
                 </ul>
               </div>
@@ -1733,52 +1766,57 @@
           <div class="eff reveal d1">
             <button class="eff-top">
               <span class="ico blue">⚡</span>
-              <h3>النبضة الكهرومغناطيسية</h3>
+              <h3>Electromagnetic Pulse</h3>
               <span class="arr">▼</span>
             </button>
             <div class="eff-body">
               <div>
-                قد يولّد الانفجار على ارتفاعات عالية نبضة كهرومغناطيسية يمكن أن
-                تُتلف الأجهزة الإلكترونية وشبكات الكهرباء والاتصالات على مساحات
-                واسعة.
+                An explosion at high altitude can generate an electromagnetic
+                pulse that may damage electronic devices, power grids, and
+                communication networks over wide areas.
               </div>
             </div>
           </div>
           <div class="eff reveal d2">
             <button class="eff-top">
               <span class="ico">🌫️</span>
-              <h3>الشتاء النووي</h3>
+              <h3>Nuclear Winter</h3>
               <span class="arr">▼</span>
             </button>
             <div class="eff-body">
               <div>
-                تشير الدراسات المناخية إلى أن حرباً نووية واسعة قد تُشعل حرائق
-                ضخمة تقذف كميات هائلة من السخام إلى طبقات الجو العليا، فيحجب
-                جزءاً من ضوء الشمس ويخفض درجات الحرارة عالمياً لعدة سنوات، مما
-                يضرّ بالزراعة ويهدد الأمن الغذائي لمليارات البشر. وهي نتائج
-                نماذج علمية تتفاوت تقديراتها، لكنها تفسّر لماذا يُعدّ خطر الحرب
-                النووية خطراً عالمياً لا محلياً.
+                Climate studies suggest that a large-scale nuclear war could
+                ignite massive fires that lift huge amounts of soot into the
+                upper atmosphere, blocking part of the sunlight and lowering
+                global temperatures for several years — harming agriculture and
+                threatening the food security of billions of people. These are
+                results of scientific models whose estimates vary, but they
+                explain why the danger of nuclear war is global rather than
+                local.
               </div>
             </div>
           </div>
           <div class="eff reveal d3">
             <button class="eff-top">
               <span class="ico blue">🏥</span>
-              <h3>الأثر الإنساني والبيئي</h3>
+              <h3>Human &amp; Environmental Impact</h3>
               <span class="arr">▼</span>
             </button>
             <div class="eff-body">
               <div>
-                انهيار المستشفيات والخدمات، تلوث الماء والتربة، نزوح السكان،
-                وآثار نفسية واجتماعية تمتد لأجيال. ولهذا تُعدّ منظمات الإغاثة أن
-                أي استجابة طبية كافية لكارثة نووية شبه مستحيلة.
+                Collapse of hospitals and services, contaminated water and soil,
+                displacement of populations, and psychological and social
+                effects that last for generations. Relief organizations
+                therefore consider an adequate medical response to a nuclear
+                catastrophe nearly impossible.
               </div>
             </div>
           </div>
         </div>
         <div class="note reveal">
-          <b>💡 تذكّر:</b> هدف دراسة هذه التأثيرات هو فهم أسباب الجهود الدولية
-          لمنع استخدام هذه الأسلحة، وليس إثارة الخوف.
+          <b>💡 Remember:</b> the purpose of studying these effects is to
+          understand why the world works to prevent these weapons from ever
+          being used — not to cause fear.
         </div>
       </div>
     </section>
@@ -1788,56 +1826,56 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="num">06</span>
-          <h2>الترسانات النووية <em>الحالية</em></h2>
+          <h2>Current Nuclear <em>Arsenals</em></h2>
           <div class="bar"></div>
         </div>
         <div class="arsenal-top reveal">
           <div class="counter" data-count="12200" data-plus="1">0</div>
-          <p>عدد الرؤوس النووية التقريبي في العالم اليوم</p>
+          <p>Approximate number of nuclear warheads in the world today</p>
         </div>
         <div class="bars" id="bars">
           <div class="bar-row reveal">
-            <span class="nm">🇷🇺 روسيا</span>
+            <span class="nm">🇷🇺 Russia</span>
             <div class="track"><div class="fill" data-w="100"></div></div>
             <span class="val">~5,460</span>
           </div>
           <div class="bar-row reveal">
-            <span class="nm">🇺🇸 الولايات المتحدة</span>
+            <span class="nm">🇺🇸 United States</span>
             <div class="track"><div class="fill" data-w="95"></div></div>
             <span class="val">~5,180</span>
           </div>
           <div class="bar-row reveal">
-            <span class="nm">🇨🇳 الصين</span>
+            <span class="nm">🇨🇳 China</span>
             <div class="track"><div class="fill c" data-w="11"></div></div>
             <span class="val">~600</span>
           </div>
           <div class="bar-row reveal">
-            <span class="nm">🇫🇷 فرنسا</span>
+            <span class="nm">🇫🇷 France</span>
             <div class="track"><div class="fill c" data-w="5.3"></div></div>
             <span class="val">~290</span>
           </div>
           <div class="bar-row reveal">
-            <span class="nm">🇬🇧 بريطانيا</span>
+            <span class="nm">🇬🇧 United Kingdom</span>
             <div class="track"><div class="fill c" data-w="4.1"></div></div>
             <span class="val">~225</span>
           </div>
           <div class="bar-row reveal">
-            <span class="nm">🇮🇳 الهند</span>
+            <span class="nm">🇮🇳 India</span>
             <div class="track"><div class="fill c" data-w="3.3"></div></div>
             <span class="val">~180</span>
           </div>
           <div class="bar-row reveal">
-            <span class="nm">🇵🇰 باكستان</span>
+            <span class="nm">🇵🇰 Pakistan</span>
             <div class="track"><div class="fill c" data-w="3.1"></div></div>
             <span class="val">~170</span>
           </div>
           <div class="bar-row reveal">
-            <span class="nm">🇮🇱 إسرائيل</span>
+            <span class="nm">🇮🇱 Israel</span>
             <div class="track"><div class="fill c" data-w="1.7"></div></div>
             <span class="val">~90</span>
           </div>
           <div class="bar-row reveal">
-            <span class="nm">🇰🇵 كوريا الشمالية</span>
+            <span class="nm">🇰🇵 North Korea</span>
             <div class="track"><div class="fill c" data-w="0.9"></div></div>
             <span class="val">~50</span>
           </div>
@@ -1869,29 +1907,35 @@
               </defs>
             </svg>
             <div class="center">
-              <b>~90%</b><span>بحوزة روسيا وأمريكا</span>
+              <b>~90%</b><span>held by Russia &amp; the US</span>
             </div>
           </div>
-          <div class="reveal left">
-            <h3 style="font-size: 1.5rem; margin-bottom: 10px">
-              قوتان تحتكران الغالبية
+          <div class="reveal right">
+            <h3
+              style="font-size: 1.5rem; margin-bottom: 10px; font-weight: 600"
+            >
+              Two Powers Hold the Majority
             </h3>
             <p style="color: var(--muted); margin-bottom: 12px">
-              تمتلك <b style="color: #fff">روسيا والولايات المتحدة</b> مجتمعتين
-              ما يقرب من <b style="color: var(--orange2)">90%</b> من إجمالي
-              الرؤوس النووية في العالم، بينما تتقاسم بقية الدول النسبة الصغيرة
-              المتبقية.
+              <b style="color: #fff; font-weight: 600"
+                >Russia and the United States</b
+              >
+              together hold roughly
+              <b style="color: var(--orange2)">90%</b> of all nuclear warheads
+              in the world, while the remaining countries share the small
+              remainder.
             </p>
             <p style="color: var(--muted)">
-              ليست كل الرؤوس جاهزة للاستخدام؛ فجزء منها منشور على صواريخ وغواصات
-              وقاذفات، وجزء آخر مخزّن أو بانتظار التفكيك.
+              Not every warhead is ready for use: some are deployed on missiles,
+              submarines, and bombers, while others are in storage or awaiting
+              dismantlement.
             </p>
           </div>
         </div>
         <p class="src-note">
-          الأرقام تقريبية وتُحدَّث سنوياً. للاطلاع على أحدث البيانات راجع تقارير
-          معهد ستوكهولم الدولي لأبحاث السلام (SIPRI) واتحاد العلماء الأمريكيين
-          (FAS).
+          Figures are approximate and updated yearly. For the latest data, see
+          the reports of the Stockholm International Peace Research Institute
+          (SIPRI) and the Federation of American Scientists (FAS).
         </p>
       </div>
     </section>
@@ -1901,67 +1945,72 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="num">07</span>
-          <h2>عدم الانتشار <em>ونزع السلاح</em></h2>
+          <h2>Non-Proliferation &amp; <em>Disarmament</em></h2>
           <div class="bar"></div>
           <p class="lead">
-            حاول المجتمع الدولي منذ ستينيات القرن الماضي الحدّ من انتشار الأسلحة
-            النووية وتقليص مخزوناتها.
+            Since the 1960s, the international community has tried to limit the
+            spread of nuclear weapons and reduce existing stockpiles.
           </p>
         </div>
         <div class="treaty">
           <div class="tcard reveal d1">
             <div class="yr">1968</div>
-            <h3>معاهدة عدم الانتشار النووي (NPT)</h3>
+            <h3>Non-Proliferation Treaty (NPT)</h3>
             <p>
-              دخلت حيز التنفيذ عام 1970. تقوم على ثلاثة أركان: منع انتشار
-              الأسلحة، والسعي إلى نزع السلاح، وحق الدول في الاستخدام السلمي
-              للطاقة النووية. وتشرف الوكالة الدولية للطاقة الذرية على الضمانات
-              والتفتيش.
+              Entered into force in 1970. It rests on three pillars: preventing
+              the spread of weapons, pursuing disarmament, and the right of
+              states to use nuclear energy peacefully. The International Atomic
+              Energy Agency oversees safeguards and inspections.
             </p>
           </div>
           <div class="tcard reveal d2">
             <div class="yr">1963 / 1996</div>
-            <h3>حظر التجارب النووية</h3>
+            <h3>Nuclear Test Bans</h3>
             <p>
-              معاهدة الحظر الجزئي للتجارب (1963) ثم معاهدة الحظر الشامل للتجارب
-              النووية (1996)، وهي معاهدة لم تدخل حيز التنفيذ بعد لعدم تصديق بعض
-              الدول الرئيسية عليها.
+              The Partial Test Ban Treaty (1963), then the Comprehensive
+              Nuclear-Test-Ban Treaty (1996) — which has not yet entered into
+              force because some key states have not ratified it.
             </p>
           </div>
           <div class="tcard reveal d3">
             <div class="yr">1972 – 2010</div>
-            <h3>اتفاقيات الحد من الأسلحة</h3>
+            <h3>Arms Limitation Agreements</h3>
             <p>
-              سلسلة اتفاقيات ثنائية بين واشنطن وموسكو («سالت» و«ستارت» و«نيو
-              ستارت») قلّصت أعداد الرؤوس والصواريخ. وكان من المقرر أن تنتهي مدة
-              «نيو ستارت» في فبراير 2026، ما جعل مستقبل ضبط التسلح بين البلدين
-              موضع نقاش واسع.
+              A series of bilateral agreements between Washington and Moscow
+              (SALT, START, and New START) reduced the numbers of warheads and
+              missiles. New START was scheduled to expire in February 2026,
+              leaving the future of arms control between the two countries
+              widely debated.
             </p>
           </div>
           <div class="tcard reveal d4">
             <div class="yr">2017</div>
-            <h3>معاهدة حظر الأسلحة النووية (TPNW)</h3>
+            <h3>Treaty on the Prohibition of Nuclear Weapons (TPNW)</h3>
             <p>
-              أول معاهدة دولية تحظر هذه الأسلحة حظراً كاملاً، ودخلت حيز التنفيذ
-              عام 2021، لكن الدول النووية لم تنضم إليها.
+              The first international treaty to fully ban these weapons. It
+              entered into force in 2021, but the nuclear-armed states have not
+              joined it.
             </p>
           </div>
         </div>
         <div class="pillars">
           <div class="pillar reveal d1">
             <div style="font-size: 2rem">🛑</div>
-            <b>عدم الانتشار</b>
-            <p>منع الدول الجديدة من امتلاك السلاح النووي.</p>
+            <b>Non-Proliferation</b>
+            <p>Preventing new countries from acquiring nuclear weapons.</p>
           </div>
           <div class="pillar reveal d2">
             <div style="font-size: 2rem">📉</div>
-            <b>نزع السلاح</b>
-            <p>تقليص الترسانات القائمة تدريجياً.</p>
+            <b>Disarmament</b>
+            <p>Gradually reducing existing arsenals.</p>
           </div>
           <div class="pillar reveal d3">
             <div style="font-size: 2rem">⚡</div>
-            <b>الاستخدام السلمي</b>
-            <p>الطاقة والطب والبحث العلمي تحت رقابة دولية.</p>
+            <b>Peaceful Use</b>
+            <p>
+              Energy, medicine, and scientific research under international
+              oversight.
+            </p>
           </div>
         </div>
       </div>
@@ -1972,33 +2021,36 @@
       <div class="container">
         <div class="sec-head reveal">
           <span class="num">08</span>
-          <h2>خاتمة <em>توعوية</em></h2>
+          <h2>An Awareness <em>Conclusion</em></h2>
           <div class="bar"></div>
         </div>
         <div class="concl">
           <div class="quote reveal">
-            «إن كان من الممكن أن تنتهي حرب نووية بفناء الجميع، فيجب أن يكون
-            هدفنا ألّا تبدأ أبداً.»
+            "If a nuclear war could end with everyone's destruction, our goal
+            must be that it never begins."
           </div>
           <p class="reveal">
-            علّمنا هذا الموضوع أن العلم قوة هائلة، وأن مسؤولية استخدامه تقع على
-            عاتق الإنسان. وبينما تُنتج الذرة الكهرباء وتعالج المرضى، فإنها قادرة
-            أيضاً على محو مدن بأكملها في لحظات.
+            This topic teaches us that science is a tremendous power, and that
+            the responsibility for how it is used rests with humans. While the
+            atom produces electricity and treats patients, it is also capable of
+            wiping out entire cities in moments.
           </p>
           <div class="takeaways">
             <div class="take reveal d1">
-              <b>🔬 المعرفة</b>فهم العلم هو الخطوة الأولى لاتخاذ مواقف واعية.
+              <b>🔬 Knowledge</b>Understanding the science is the first step
+              toward informed positions.
             </div>
             <div class="take reveal d2">
-              <b>🤝 الدبلوماسية</b>الحوار والمعاهدات أثبتت قدرتها على خفض
-              المخاطر.
+              <b>🤝 Diplomacy</b>Dialogue and treaties have proven they can
+              reduce risks.
             </div>
             <div class="take reveal d3">
-              <b>🌍 المسؤولية</b>الخطر النووي يخص البشرية كلها وليس دولة بعينها.
+              <b>🌍 Responsibility</b>The nuclear danger concerns all of
+              humanity, not just one country.
             </div>
             <div class="take reveal d4">
-              <b>🕊️ الأمل</b>تقلّص عدد الرؤوس من نحو 70 ألفاً في الثمانينيات إلى
-              ما هو عليه اليوم.
+              <b>🕊️ Hope</b>The number of warheads has fallen from about 70,000
+              in the 1980s to where it is today.
             </div>
           </div>
         </div>
@@ -2007,19 +2059,19 @@
 
     <footer>
       <div class="container">
-        <h4>المصادر والمراجع المقترحة</h4>
+        <h4>Suggested Sources &amp; References</h4>
         <ul>
-          <li>معهد ستوكهولم الدولي لأبحاث السلام (SIPRI)</li>
-          <li>اتحاد العلماء الأمريكيين (FAS)</li>
-          <li>الوكالة الدولية للطاقة الذرية (IAEA)</li>
-          <li>مكتب الأمم المتحدة لشؤون نزع السلاح (UNODA)</li>
-          <li>الصليب الأحمر الدولي (ICRC)</li>
+          <li>Stockholm International Peace Research Institute (SIPRI)</li>
+          <li>Federation of American Scientists (FAS)</li>
+          <li>International Atomic Energy Agency (IAEA)</li>
+          <li>United Nations Office for Disarmament Affairs (UNODA)</li>
+          <li>International Committee of the Red Cross (ICRC)</li>
         </ul>
         <p>© 2026</p>
       </div>
     </footer>
 
-    <button id="toTop" aria-label="العودة للأعلى">↑</button>
+    <button id="toTop" aria-label="Back to top">↑</button>
 
     <script>
       /* ---------- NAV ---------- */
@@ -2252,7 +2304,7 @@
         }
         function label(t, x, y, col) {
           c.fillStyle = col || "#a3adc2";
-          c.font = "600 15px Cairo,sans-serif";
+          c.font = "500 14px Poppins,sans-serif";
           c.textAlign = "center";
           c.fillText(t, x, y);
         }
@@ -2267,8 +2319,8 @@
             const p = ease(t / 2.2);
             nucleus(nx, cy, 52, "#ff6b35");
             neutron(40 + p * (nx - 40 - 62), cy);
-            label("نيوترون", 60, cy - 24, "#00d4ff");
-            label("يورانيوم-235", nx, cy + 88);
+            label("Neutron", 60, cy - 24, "#00d4ff");
+            label("Uranium-235", nx, cy + 88);
           } else if (t < 3.2) {
             // absorb, wobble
             const p = t - 2.2;
@@ -2278,7 +2330,7 @@
             c.scale(1 + Math.sin(p * 18) * 0.06, 1 - Math.sin(p * 18) * 0.06);
             nucleus(w, 0, 56, "#ff8a50");
             c.restore();
-            label("النواة غير مستقرة…", nx, cy + 90, "#ffb347");
+            label("The nucleus becomes unstable…", nx, cy + 90, "#ffb347");
           } else if (t < 4.4) {
             // split
             const p = ease((t - 3.2) / 1.2);
@@ -2301,7 +2353,7 @@
             c.beginPath();
             c.arc(nx, cy, 40 + p * 180, 0, 7);
             c.fill();
-            label("انشطار! 💥", nx, 40, "#ff6b35");
+            label("Fission! 💥", nx, 40, "#ff6b35");
           } else {
             // chain reaction
             const p = Math.min((t - 4.4) / (CYC - 4.4), 1);
@@ -2319,12 +2371,7 @@
               if (k <= 0) continue;
               const cnt = gens[g].n;
               for (let i = 0; i < cnt; i++) {
-                const a =
-                  -Math.PI / 2.2 +
-                  (i / Math.max(cnt - 1, 1)) * (Math.PI * 1.2) -
-                  Math.PI * 0.1;
-                const bx = 70 + (g - 1) * 0 + 0;
-                const x0 = 60 + (g - 1) * 155 + (g > 1 ? 0 : 0),
+                const x0 = 60 + (g - 1) * 155,
                   y0 = cy;
                 const gx = 70 + g * 125,
                   gy =
@@ -2335,10 +2382,7 @@
                 const x = x0 + (gx - x0) * k,
                   y = y0 + (gy - y0) * k;
                 c.beginPath();
-                c.moveTo(
-                  gx - 125,
-                  g === 1 ? cy : cy + ((i >> 1) - ((cnt >> 1) - 0.5)) * 0,
-                );
+                c.moveTo(gx - 125, cy);
                 c.stroke();
                 if (k > 0.98) nucleus(gx, gy, 14, "#ff6b35");
                 else neutron(x, y);
@@ -2346,7 +2390,7 @@
             }
             nucleus(70, cy, 18, "#ff4d00");
             label(
-              "التفاعل المتسلسل: كل انشطار يُطلق نيوترونات تشطر نوى أخرى",
+              "Chain reaction: each split frees neutrons that split more nuclei",
               W / 2,
               H - 18,
               "#ffb347",
@@ -2385,14 +2429,14 @@
           c.shadowBlur = 0;
           if (txt) {
             c.fillStyle = "#fff";
-            c.font = "700 13px Cairo,sans-serif";
+            c.font = "600 13px Poppins,sans-serif";
             c.textAlign = "center";
             c.fillText(txt, x, y + 5);
           }
         }
         function label(t, x, y, col) {
           c.fillStyle = col || "#a3adc2";
-          c.font = "600 15px Cairo,sans-serif";
+          c.font = "500 14px Poppins,sans-serif";
           c.textAlign = "center";
           c.fillText(t, x, y);
         }
@@ -2408,12 +2452,12 @@
             const dx = 210 - p * 180;
             ball(mid - dx + sh, cy + sh, 26, "#0099ff", "²H");
             ball(mid + dx - sh, cy - sh, 30, "#00d4ff", "³H");
-            label("ديوتيريوم", mid - dx, cy + 60);
-            label("تريتيوم", mid + dx, cy + 62);
+            label("Deuterium", mid - dx, cy + 60);
+            label("Tritium", mid + dx, cy + 62);
             // heat glow
             c.fillStyle = `rgba(255,77,0,${p * 0.12})`;
             c.fillRect(0, 0, W, H);
-            label("حرارة وضغط هائلان 🔥", mid, 36, "#ff6b35");
+            label("Extreme heat & pressure 🔥", mid, 36, "#ff6b35");
           } else if (t < 4) {
             const p = t - 3;
             ball(mid, cy, 38 + p * 6, "#ffb347");
@@ -2421,7 +2465,7 @@
             c.beginPath();
             c.arc(mid, cy, 40 + p * 240, 0, 7);
             c.fill();
-            label("اندماج!", mid, 36, "#ffb347");
+            label("Fusion!", mid, 36, "#ffb347");
           } else {
             const p = Math.min((t - 4) / (CYC - 4), 1),
               d = p * 190;
@@ -2441,8 +2485,8 @@
               c.arc(mid + Math.cos(a) * r, cy + Math.sin(a) * r * 0.7, 3, 0, 7);
               c.fill();
             }
-            label("هيليوم + نيوترون + طاقة هائلة", mid, 36, "#00d4ff");
-            label("He", mid - d * 0.2, cy + 68);
+            label("Helium + neutron + huge energy", mid, 36, "#00d4ff");
+            label("Helium", mid - d * 0.2, cy + 68);
           }
           requestAnimationFrame(loop);
         })(t0);
