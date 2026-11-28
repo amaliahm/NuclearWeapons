@@ -3,32 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nuclear Weapons — Educational Project</title>
+    <title>Nucleus — Nuclear Weapons Explained</title>
     <meta
       name="description"
-      content="An educational project for high school students about nuclear weapons: history, how they work, their effects, global arsenals, and disarmament treaties."
+      content="A friendly, visual guide to nuclear weapons for high school students: history, how they work, effects, arsenals and disarmament."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #0a0e1a;
-        --bg2: #0d1117;
-        --card: #121a2c;
-        --card2: #162038;
-        --orange: #ff4d00;
-        --orange2: #ff6b35;
-        --cyan: #00d4ff;
-        --blue: #0099ff;
-        --text: #e8ecf4;
-        --muted: #a3adc2;
-        --line: rgba(255, 255, 255, 0.08);
-        --grad-fire: linear-gradient(135deg, #ff4d00, #ff6b35 55%, #ffb347);
-        --grad-sci: linear-gradient(135deg, #0099ff, #00d4ff);
+        --bg: #fff9f0;
+        --ink: #1c1b3a;
+        --mut: #66668a;
+        --line: #ece6da;
+        --white: #fff;
+        --vio: #5b4bff;
+        --vio-l: #e9e6ff;
+        --yel: #ffcf3f;
+        --yel-l: #fff0bd;
+        --pink: #ff7f9f;
+        --pink-l: #ffe1e9;
+        --mint: #46d9ae;
+        --mint-l: #d6f7ec;
+        --org: #ff7a45;
+        --org-l: #ffe1d1;
+        --sky: #4cb8ff;
+        --sky-l: #dcf0ff;
+        --r: 28px;
       }
       * {
         box-sizing: border-box;
@@ -37,1225 +42,1577 @@
       }
       html {
         scroll-behavior: smooth;
-        scroll-padding-top: 80px;
+        scroll-padding-top: 90px;
       }
       body {
         font-family: "Poppins", system-ui, sans-serif;
         background: var(--bg);
-        color: var(--text);
-        line-height: 1.75;
+        color: var(--ink);
+        line-height: 1.7;
+        font-size: 16px;
         overflow-x: hidden;
-        font-size: 16.5px;
-      }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: -1;
-        background:
-          radial-gradient(
-            900px 500px at 15% 10%,
-            rgba(255, 77, 0, 0.07),
-            transparent 60%
-          ),
-          radial-gradient(
-            900px 600px at 90% 60%,
-            rgba(0, 153, 255, 0.07),
-            transparent 60%
-          ),
-          var(--bg);
       }
       a {
         color: inherit;
         text-decoration: none;
       }
-      img {
-        max-width: 100%;
-        display: block;
+      button {
+        font-family: inherit;
       }
-      .container {
-        width: min(1140px, 92%);
+      .wrap {
+        width: min(1160px, 92%);
         margin-inline: auto;
       }
 
-      /* NAV */
+      /* ============ NAV ============ */
       nav {
         position: fixed;
-        top: 0;
+        top: 14px;
         inset-inline: 0;
         z-index: 100;
-        background: rgba(10, 14, 26, 0.78);
-        backdrop-filter: blur(14px);
-        border-bottom: 1px solid var(--line);
         transition: 0.3s;
       }
-      nav.scrolled {
-        background: rgba(10, 14, 26, 0.95);
-        box-shadow: 0 6px 30px rgba(0, 0, 0, 0.4);
-      }
       .nav-in {
+        width: min(1160px, 92%);
+        margin-inline: auto;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        height: 66px;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        border-radius: 60px;
+        padding: 10px 12px 10px 22px;
+        box-shadow: 0 8px 30px rgba(28, 27, 58, 0.06);
+        transition: 0.3s;
+      }
+      nav.scrolled .nav-in {
+        box-shadow: 0 14px 40px rgba(28, 27, 58, 0.13);
       }
       .logo {
-        font-weight: 800;
-        font-size: 1.1rem;
         display: flex;
         align-items: center;
         gap: 10px;
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: -0.3px;
       }
       .logo svg {
-        width: 30px;
-        height: 30px;
-        animation: spin 14s linear infinite;
+        width: 32px;
+        height: 32px;
       }
-      .logo span {
-        background: var(--grad-fire);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+      .logo .orb {
+        transform-origin: 50% 50%;
+        animation: spin 8s linear infinite;
       }
       .nav-links {
         display: flex;
-        gap: 4px;
+        gap: 2px;
         list-style: none;
       }
       .nav-links a {
-        padding: 8px 12px;
-        border-radius: 10px;
-        font-size: 0.86rem;
-        color: var(--muted);
-        transition: 0.25s;
+        padding: 8px 16px;
+        border-radius: 40px;
+        font-size: 0.9rem;
         font-weight: 500;
+        color: var(--mut);
+        transition: 0.25s;
       }
       .nav-links a:hover,
       .nav-links a.active {
+        background: var(--vio-l);
+        color: var(--vio);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 28px;
+        border-radius: 60px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-p {
+        background: var(--vio);
         color: #fff;
-        background: rgba(255, 107, 53, 0.14);
+        box-shadow: 0 10px 24px rgba(91, 75, 255, 0.35);
+      }
+      .btn-p:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 32px rgba(91, 75, 255, 0.45);
+      }
+      .btn-p::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -60%;
+        width: 40%;
+        height: 100%;
+        background: linear-gradient(
+          100deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transform: skewX(-20deg);
+        transition: 0.7s;
+      }
+      .btn-p:hover::after {
+        left: 130%;
+      }
+      .btn-o {
+        background: #fff;
+        color: var(--ink);
+        border: 2px solid var(--ink);
+      }
+      .btn-o:hover {
+        background: var(--ink);
+        color: #fff;
+        transform: translateY(-3px);
+      }
+      .btn-s {
+        padding: 10px 22px;
+        font-size: 0.88rem;
       }
       .menu-btn {
         display: none;
-        background: none;
-        border: 1px solid var(--line);
-        color: #fff;
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: none;
+        background: var(--vio-l);
+        color: var(--vio);
         font-size: 1.3rem;
         cursor: pointer;
       }
-      @media (max-width: 1020px) {
+      @media (max-width: 1000px) {
         .menu-btn {
           display: block;
         }
+        .nav-cta {
+          display: none;
+        }
         .nav-links {
           position: absolute;
-          top: 66px;
+          top: 70px;
           inset-inline: 0;
-          background: rgba(10, 14, 26, 0.97);
+          background: #fff;
+          border: 1px solid var(--line);
+          border-radius: 24px;
           flex-direction: column;
-          padding: 12px 4%;
+          padding: 10px;
           max-height: 0;
           overflow: hidden;
           opacity: 0;
           transition: 0.35s;
-          gap: 0;
+          box-shadow: 0 20px 40px rgba(28, 27, 58, 0.12);
         }
         .nav-links.open {
           max-height: 520px;
           opacity: 1;
-          border-bottom: 1px solid var(--line);
         }
         .nav-links a {
           display: block;
-          padding: 12px;
+          padding: 12px 16px;
         }
       }
 
-      /* HERO */
+      /* ============ HERO ============ */
       .hero {
         position: relative;
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
+        padding: 170px 0 90px;
         text-align: center;
         overflow: hidden;
-        padding: 120px 0 80px;
       }
-      #heroCanvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-      .hero::after {
+      .hero::before {
         content: "";
         position: absolute;
-        inset: 0;
-        background: radial-gradient(
-          ellipse at center,
-          transparent 30%,
-          var(--bg) 95%
-        );
-        pointer-events: none;
+        width: 760px;
+        height: 760px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--yel-l), transparent 65%);
+        top: -260px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 0;
       }
-      .hero-content {
+      .hero-in {
         position: relative;
         z-index: 2;
-        max-width: 880px;
-        padding: 0 4%;
       }
-      .badge {
+      .tag {
         display: inline-block;
-        padding: 6px 18px;
-        border: 1px solid rgba(0, 212, 255, 0.4);
-        color: var(--cyan);
-        border-radius: 30px;
+        padding: 7px 18px;
+        border-radius: 40px;
+        background: var(--mint-l);
+        color: #0b7a5c;
+        font-weight: 600;
         font-size: 0.82rem;
         margin-bottom: 22px;
-        background: rgba(0, 212, 255, 0.07);
-        letter-spacing: 0.8px;
       }
       .hero h1 {
-        font-size: clamp(2.5rem, 8vw, 5.2rem);
-        font-weight: 900;
-        line-height: 1.15;
-        margin-bottom: 18px;
-        letter-spacing: -1px;
+        font-size: clamp(2.6rem, 7.5vw, 5.4rem);
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -2px;
       }
-      .glow-text {
-        background: var(--grad-fire);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 22px rgba(255, 77, 0, 0.45));
-        animation: pulseGlow 3.5s ease-in-out infinite;
+      .hero h1 .hl {
+        position: relative;
+        color: var(--vio);
+        display: inline-block;
       }
-      .hero p {
-        color: var(--muted);
-        font-size: clamp(1rem, 2.4vw, 1.2rem);
-        max-width: 700px;
-        margin: 0 auto 34px;
+      .hero h1 .hl svg {
+        position: absolute;
+        left: 0;
+        bottom: -12px;
+        width: 100%;
+        height: 18px;
       }
-      .btns {
+      .hero h1 .hl path {
+        stroke-dasharray: 420;
+        stroke-dashoffset: 420;
+        animation: draw 1.6s 0.8s ease forwards;
+      }
+      .hero p.sub {
+        max-width: 600px;
+        margin: 26px auto 36px;
+        color: var(--mut);
+        font-size: 1.12rem;
+      }
+      .hero-btns {
         display: flex;
         gap: 14px;
         justify-content: center;
         flex-wrap: wrap;
       }
-      .btn {
-        padding: 13px 30px;
-        border-radius: 50px;
-        font-weight: 600;
-        font-family: inherit;
-        font-size: 0.95rem;
-        cursor: pointer;
-        border: none;
-        transition: 0.3s;
+      .chips {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 64px;
       }
-      .btn-fire {
-        background: var(--grad-fire);
-        color: #fff;
-        box-shadow: 0 8px 30px rgba(255, 77, 0, 0.35);
-      }
-      .btn-fire:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 40px rgba(255, 77, 0, 0.55);
-      }
-      .btn-ghost {
-        background: transparent;
-        color: var(--cyan);
-        border: 1.5px solid rgba(0, 212, 255, 0.5);
-      }
-      .btn-ghost:hover {
-        background: rgba(0, 212, 255, 0.1);
-        transform: translateY(-3px);
-      }
-      .scroll-hint {
-        position: absolute;
-        bottom: 26px;
-        inset-inline: 0;
-        text-align: center;
-        z-index: 2;
-        color: var(--muted);
-        font-size: 0.82rem;
-      }
-      .scroll-hint i {
-        display: block;
-        width: 22px;
-        height: 36px;
-        border: 2px solid var(--muted);
-        border-radius: 14px;
-        margin: 0 auto 6px;
-        position: relative;
-      }
-      .scroll-hint i::after {
-        content: "";
-        position: absolute;
-        top: 6px;
-        left: 50%;
-        width: 4px;
-        height: 7px;
-        margin-left: -2px;
-        background: var(--orange2);
-        border-radius: 3px;
-        animation: wheel 1.8s infinite;
-      }
-
-      /* SECTIONS */
-      section {
-        padding: 96px 0;
-        position: relative;
-      }
-      .sec-head {
-        text-align: center;
-        margin-bottom: 54px;
-      }
-      .sec-head .num {
-        display: inline-block;
-        font-weight: 800;
-        font-size: 0.9rem;
-        color: var(--cyan);
-        letter-spacing: 3px;
-        margin-bottom: 6px;
-      }
-      .sec-head h2 {
-        font-size: clamp(1.8rem, 4.5vw, 2.9rem);
-        font-weight: 800;
-        line-height: 1.3;
-        letter-spacing: -0.5px;
-      }
-      .sec-head h2 em {
-        font-style: normal;
-        background: var(--grad-fire);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-      .sec-head .bar {
-        width: 90px;
-        height: 4px;
-        border-radius: 4px;
-        background: var(--grad-fire);
-        margin: 14px auto 0;
-        box-shadow: 0 0 16px rgba(255, 77, 0, 0.6);
-      }
-      .lead {
-        color: var(--muted);
-        max-width: 760px;
-        margin: 16px auto 0;
-      }
-      .alt {
-        background: linear-gradient(
-          180deg,
-          transparent,
-          rgba(13, 17, 23, 0.85),
-          transparent
-        );
-      }
-
-      /* cards */
-      .grid {
-        display: grid;
-        gap: 24px;
-      }
-      .g2 {
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      }
-      .g3 {
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      }
-      .card {
-        background: linear-gradient(160deg, var(--card), var(--bg2));
+      .chip {
+        padding: 12px 26px;
+        background: #fff;
         border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 28px;
-        transition: 0.35s;
+        border-radius: 60px;
+        font-weight: 700;
+        color: #9a97b8;
+        letter-spacing: 0.5px;
+        transition: 0.3s;
+        font-size: 0.9rem;
+      }
+      .chip:hover {
+        color: var(--vio);
+        border-color: var(--vio);
+        transform: translateY(-4px) rotate(-2deg);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+        margin-top: 70px;
+      }
+      @media (max-width: 820px) {
+        .stats {
+          grid-template-columns: 1fr;
+          max-width: 420px;
+          margin-inline: auto;
+        }
+      }
+      .stat {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 34px 26px 28px;
         position: relative;
-        overflow: hidden;
-      }
-      .card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        inset-inline: 0;
-        height: 3px;
-        background: var(--grad-fire);
-        transform: scaleX(0);
         transition: 0.4s;
-        transform-origin: left;
+        text-align: left;
       }
-      .card:hover {
-        transform: translateY(-8px);
-        border-color: rgba(255, 107, 53, 0.4);
-        box-shadow:
-          0 18px 50px rgba(0, 0, 0, 0.5),
-          0 0 30px rgba(255, 77, 0, 0.12);
+      .stat:hover {
+        transform: translateY(-10px) rotate(-1deg);
+        box-shadow: 0 24px 50px rgba(28, 27, 58, 0.1);
       }
-      .card:hover::before {
-        transform: scaleX(1);
-      }
-      .card h3 {
-        font-size: 1.25rem;
-        margin-bottom: 10px;
-        font-weight: 600;
-      }
-      .card p {
-        color: var(--muted);
-        font-size: 0.96rem;
-      }
-      .ico {
-        width: 54px;
-        height: 54px;
-        border-radius: 14px;
+      .blob {
+        width: 84px;
+        height: 84px;
+        position: absolute;
+        top: -26px;
+        right: 24px;
+        border-radius: 62% 38% 55% 45%/48% 58% 42% 52%;
+        animation: morph 8s ease-in-out infinite;
         display: grid;
         place-items: center;
-        font-size: 1.6rem;
-        margin-bottom: 16px;
-        background: rgba(255, 107, 53, 0.12);
-        border: 1px solid rgba(255, 107, 53, 0.3);
+        font-size: 2rem;
       }
-      .ico.blue {
-        background: rgba(0, 212, 255, 0.1);
-        border-color: rgba(0, 212, 255, 0.3);
+      .stat:nth-child(1) .blob {
+        background: var(--yel);
+      }
+      .stat:nth-child(2) .blob {
+        background: var(--pink);
+      }
+      .stat:nth-child(3) .blob {
+        background: var(--mint);
+      }
+      .stat b {
+        display: block;
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -1px;
+      }
+      .stat span {
+        color: var(--mut);
+        font-size: 0.95rem;
       }
 
-      /* intro */
-      .intro-wrap {
+      /* floating hero shapes */
+      .fl {
+        position: absolute;
+        z-index: 1;
+        pointer-events: none;
+        will-change: transform;
+      }
+      .fl > * {
+        animation: floaty 6s ease-in-out infinite;
+      }
+      .fl.a {
+        left: 3%;
+        top: 200px;
+        width: 150px;
+      }
+      .fl.b {
+        right: 4%;
+        top: 190px;
+        width: 130px;
+      }
+      .fl.c {
+        left: 13%;
+        top: 470px;
+        width: 60px;
+      }
+      .fl.d {
+        right: 14%;
+        top: 470px;
+        width: 70px;
+      }
+      .fl.e {
+        left: 20%;
+        top: 150px;
+        width: 44px;
+      }
+      .fl.f {
+        right: 22%;
+        top: 140px;
+        width: 50px;
+      }
+      .fl.b > * {
+        animation-delay: -2s;
+      }
+      .fl.c > * {
+        animation-delay: -1s;
+      }
+      .fl.d > * {
+        animation-delay: -3.5s;
+      }
+      .fl.e > * {
+        animation-delay: -4s;
+      }
+      .fl.f > * {
+        animation-delay: -0.5s;
+      }
+      @media (max-width: 980px) {
+        .fl.a,
+        .fl.b {
+          width: 90px;
+          top: 120px;
+        }
+        .fl.c,
+        .fl.d,
+        .fl.e,
+        .fl.f {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .fl.a,
+        .fl.b {
+          opacity: 0.5;
+        }
+      }
+      .fl svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .spin {
+        transform-origin: 50% 50%;
+        animation: spin 18s linear infinite;
+      }
+      .spin-r {
+        transform-origin: 50% 50%;
+        animation: spin 26s linear infinite reverse;
+      }
+
+      /* ============ SECTIONS ============ */
+      section {
+        padding: 100px 0;
+        position: relative;
+      }
+      .sh {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .sh .tag {
+        background: var(--vio-l);
+        color: var(--vio);
+      }
+      .sh h2 {
+        font-size: clamp(2rem, 4.6vw, 3.2rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1px;
+      }
+      .sh h2 em {
+        font-style: normal;
+        color: var(--vio);
+      }
+      .sh p {
+        max-width: 640px;
+        margin: 16px auto 0;
+        color: var(--mut);
+      }
+
+      /* marquee */
+      .marq {
+        background: var(--ink);
+        color: #fff;
+        padding: 18px 0;
+        overflow: hidden;
+        transform: rotate(-1.2deg);
+        margin: 20px -20px 0;
+        position: relative;
+        z-index: 3;
+      }
+      .marq-t {
+        display: flex;
+        gap: 46px;
+        white-space: nowrap;
+        width: max-content;
+        animation: marq 28s linear infinite;
+        font-weight: 700;
+        font-size: 1.15rem;
+      }
+      .marq-t span {
+        display: flex;
+        align-items: center;
+        gap: 46px;
+      }
+      .marq-t i {
+        font-style: normal;
+        color: var(--yel);
+      }
+      @keyframes marq {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* about */
+      .about {
         display: grid;
         grid-template-columns: 1.1fr 1fr;
-        gap: 44px;
+        gap: 56px;
         align-items: center;
       }
-      @media (max-width: 860px) {
-        .intro-wrap {
+      @media (max-width: 900px) {
+        .about {
           grid-template-columns: 1fr;
         }
       }
-      .intro-wrap p {
-        color: var(--muted);
+      .about p {
+        color: var(--mut);
         margin-bottom: 16px;
       }
-      .intro-wrap strong {
-        color: #fff;
+      .about p b {
+        color: var(--ink);
         font-weight: 600;
       }
-      .photo {
+      .about-art {
+        background: var(--yel-l);
+        border-radius: 40px;
+        padding: 30px;
         position: relative;
-        border-radius: 22px;
+        aspect-ratio: 1/1;
+        display: grid;
+        place-items: center;
         overflow: hidden;
-        border: 1px solid var(--line);
-        aspect-ratio: 4/3;
-        background: linear-gradient(135deg, #1a2540, #0d1117);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
       }
-      .photo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        opacity: 0.85;
-        transition: 0.6s;
-      }
-      .photo:hover img {
-        transform: scale(1.06);
-        opacity: 1;
-      }
-      .photo::after {
+      .about-art::before {
         content: "";
         position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          to top,
-          rgba(10, 14, 26, 0.75),
-          transparent 55%
-        );
-        pointer-events: none;
-      }
-      .photo figcaption {
-        position: absolute;
-        bottom: 14px;
-        inset-inline: 16px;
-        z-index: 2;
-        font-size: 0.82rem;
-        color: #dfe6f3;
-      }
-      .photo .ph-fallback {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        font-size: 4rem;
-        opacity: 0.25;
-      }
-      .big-stat {
-        margin-top: 22px;
-        display: flex;
-        gap: 16px;
-        flex-wrap: wrap;
-      }
-      .pill {
-        background: rgba(0, 212, 255, 0.08);
-        border: 1px solid rgba(0, 212, 255, 0.3);
-        border-radius: 16px;
-        padding: 12px 20px;
-      }
-      .pill b {
-        display: block;
-        font-size: 1.8rem;
-        color: var(--cyan);
-        text-shadow: 0 0 18px rgba(0, 212, 255, 0.55);
-        line-height: 1.3;
-      }
-      .pill span {
-        font-size: 0.82rem;
-        color: var(--muted);
-      }
-
-      /* timeline */
-      .timeline {
-        position: relative;
-        max-width: 900px;
-        margin: 0 auto;
-      }
-      .timeline::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        width: 3px;
-        background: linear-gradient(var(--orange), var(--cyan));
-        transform: translateX(-50%);
-        border-radius: 3px;
-        opacity: 0.7;
-      }
-      .tl-item {
-        position: relative;
-        width: 50%;
-        padding: 0 38px 38px 0;
-      }
-      .tl-item:nth-child(even) {
-        margin-left: 50%;
-        padding: 0 0 38px 38px;
-      }
-      .tl-item::after {
-        content: "";
-        position: absolute;
-        top: 18px;
-        right: -9px;
-        width: 18px;
-        height: 18px;
+        width: 70%;
+        aspect-ratio: 1;
         border-radius: 50%;
-        background: var(--orange);
-        box-shadow:
-          0 0 0 5px rgba(255, 77, 0, 0.2),
-          0 0 18px var(--orange);
+        background: var(--yel);
+        opacity: 0.55;
+        animation: morph 9s ease-in-out infinite;
       }
-      .tl-item:nth-child(even)::after {
-        right: auto;
-        left: -9px;
-        background: var(--cyan);
-        box-shadow:
-          0 0 0 5px rgba(0, 212, 255, 0.2),
-          0 0 18px var(--cyan);
-      }
-      .tl-box {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 18px 22px;
-        transition: 0.3s;
-      }
-      .tl-box:hover {
-        border-color: rgba(255, 107, 53, 0.5);
-        transform: scale(1.03);
-      }
-      .tl-year {
-        font-weight: 800;
-        font-size: 1.4rem;
-        color: var(--orange2);
-        text-shadow: 0 0 14px rgba(255, 77, 0, 0.5);
-        line-height: 1.4;
-      }
-      .tl-item:nth-child(even) .tl-year {
-        color: var(--cyan);
-        text-shadow: 0 0 14px rgba(0, 212, 255, 0.5);
-      }
-      .tl-box h4 {
-        font-size: 1.05rem;
-        margin: 2px 0 4px;
-        font-weight: 600;
-      }
-      .tl-box p {
-        color: var(--muted);
-        font-size: 0.9rem;
-        line-height: 1.7;
-      }
-      @media (max-width: 760px) {
-        .timeline::before {
-          left: 14px;
-          transform: none;
-        }
-        .tl-item,
-        .tl-item:nth-child(even) {
-          width: 100%;
-          margin: 0;
-          padding: 0 0 28px 44px;
-        }
-        .tl-item::after,
-        .tl-item:nth-child(even)::after {
-          left: 5px;
-          right: auto;
-        }
-      }
-
-      /* physics */
-      .sim-card {
-        background: linear-gradient(160deg, var(--card), var(--bg2));
-        border: 1px solid var(--line);
-        border-radius: 22px;
-        padding: 22px;
-        text-align: center;
-      }
-      .sim-card h3 {
-        font-size: 1.3rem;
-        margin-bottom: 10px;
-        font-weight: 600;
-      }
-      .sim-card p.cap {
-        color: var(--muted);
-        font-size: 0.9rem;
-        margin: 10px 0 0;
-      }
-      .sim-card canvas {
-        width: 100%;
-        height: auto;
-        border-radius: 14px;
-        background: radial-gradient(circle at center, #0f1a33, #070a14);
-        border: 1px solid var(--line);
-      }
-      .steps {
-        margin-top: 40px;
-        display: grid;
-        gap: 16px;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        counter-reset: s;
-      }
-      .step {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 22px 20px 18px;
+      .about-art svg {
+        width: 86%;
         position: relative;
-        counter-increment: s;
-        transition: 0.3s;
       }
-      .step:hover {
-        border-color: rgba(0, 212, 255, 0.45);
-        transform: translateY(-5px);
-      }
-      .step::before {
-        content: counter(s);
+      .about-art .bubble {
         position: absolute;
-        top: -16px;
-        left: 18px;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: var(--grad-sci);
-        display: grid;
-        place-items: center;
-        font-weight: 800;
-        color: #06101f;
-      }
-      .step h4 {
-        font-weight: 600;
-      }
-      .step p {
-        color: var(--muted);
-        font-size: 0.9rem;
-        line-height: 1.7;
-      }
-      .formula {
-        margin: 34px auto 0;
-        max-width: 640px;
-        text-align: center;
-        direction: ltr;
-        font-size: clamp(1.6rem, 5vw, 2.6rem);
-        font-weight: 700;
-        color: var(--cyan);
-        text-shadow: 0 0 24px rgba(0, 212, 255, 0.5);
-        background: rgba(0, 212, 255, 0.05);
-        border: 1px dashed rgba(0, 212, 255, 0.35);
+        background: #fff;
         border-radius: 18px;
-        padding: 16px;
+        padding: 10px 16px;
+        font-weight: 600;
+        font-size: 0.82rem;
+        box-shadow: 0 12px 26px rgba(28, 27, 58, 0.12);
+        animation: floaty 5s ease-in-out infinite;
+      }
+      .bubble.b1 {
+        top: 12%;
+        left: 6%;
+      }
+      .bubble.b2 {
+        bottom: 14%;
+        right: 6%;
+        animation-delay: -2s;
+      }
+
+      /* history */
+      .tl {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+      @media (max-width: 960px) {
+        .tl {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        .tl {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tl-c {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 30px 26px 26px;
+        position: relative;
+        transition: 0.4s;
+        overflow: hidden;
+      }
+      .tl-c::before {
+        content: "";
+        position: absolute;
+        top: -40px;
+        right: -40px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: var(--c);
+        opacity: 0.6;
+        transition: 0.5s;
+      }
+      .tl-c:hover {
+        transform: translateY(-10px) rotate(-1deg);
+        box-shadow: 0 26px 50px rgba(28, 27, 58, 0.1);
+      }
+      .tl-c:hover::before {
+        transform: scale(1.8);
+      }
+      .tl-c > * {
+        position: relative;
+      }
+      .yr {
+        display: inline-block;
+        background: var(--c);
+        padding: 5px 16px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.88rem;
+        margin-bottom: 14px;
+      }
+      .tl-c h3 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.35;
+        margin-bottom: 8px;
+      }
+      .tl-c p {
+        color: var(--mut);
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+
+      /* how */
+      .formula {
+        margin: 0 auto 54px;
+        max-width: 640px;
+        background: var(--ink);
+        color: #fff;
+        border-radius: 34px;
+        text-align: center;
+        padding: 28px 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .formula::after {
+        content: "";
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: var(--vio);
+        opacity: 0.5;
+        right: -60px;
+        top: -80px;
+        animation: morph 8s infinite;
+      }
+      .formula b {
+        display: block;
         font-family: Georgia, serif;
+        font-size: clamp(2.4rem, 7vw, 3.6rem);
+        color: var(--yel);
+        position: relative;
+        line-height: 1.3;
       }
       .formula small {
         display: block;
-        font-size: 0.85rem;
-        color: var(--muted);
-        font-family: "Poppins", sans-serif;
-        font-weight: 400;
-        direction: ltr;
-      }
-
-      /* flip cards */
-      .flip {
-        perspective: 1000px;
-        height: 290px;
-        cursor: pointer;
-      }
-      .flip-in {
+        color: #c9c8e6;
+        font-size: 0.88rem;
+        padding: 0 14px;
         position: relative;
-        width: 100%;
-        height: 100%;
-        transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
-        transform-style: preserve-3d;
       }
-      .flip.on .flip-in,
-      .flip:hover .flip-in {
-        transform: rotateY(180deg);
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+        margin-bottom: 70px;
       }
-      .face {
-        position: absolute;
-        inset: 0;
-        backface-visibility: hidden;
-        -webkit-backface-visibility: hidden;
-        border-radius: 22px;
-        padding: 28px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
+      @media (max-width: 1020px) {
+        .steps {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .steps {
+          grid-template-columns: 1fr;
+        }
+      }
+      .step {
+        background: #fff;
         border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 30px 24px;
+        position: relative;
+        transition: 0.4s;
       }
-      .face.front {
-        background: linear-gradient(160deg, #1a2342, var(--bg2));
+      .step:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 24px 50px rgba(28, 27, 58, 0.1);
       }
-      .face.back {
-        transform: rotateY(180deg);
-        background: linear-gradient(160deg, #241410, #120d10);
-        border-color: rgba(255, 107, 53, 0.4);
+      .step .n {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 1.3rem;
+        margin-bottom: 18px;
+        background: var(--c);
+        transition: 0.5s;
       }
-      .face.back.b2 {
-        background: linear-gradient(160deg, #0c2338, #0a1220);
-        border-color: rgba(0, 212, 255, 0.4);
+      .step:hover .n {
+        transform: rotate(360deg) scale(1.08);
       }
-      .face .em {
-        font-size: 3.4rem;
-        margin-bottom: 8px;
-      }
-      .face h3 {
-        font-size: 1.4rem;
+      .step h3 {
+        font-size: 1.1rem;
         font-weight: 700;
+        margin-bottom: 6px;
       }
-      .face small {
-        color: var(--muted);
-        margin-top: 8px;
+      .step p {
+        color: var(--mut);
+        font-size: 0.9rem;
+        line-height: 1.65;
       }
-      .face.back p {
-        color: #dfe6f3;
-        font-size: 0.93rem;
-        line-height: 1.75;
+      .step .arrow {
+        position: absolute;
+        top: 34px;
+        right: -34px;
+        width: 42px;
+        z-index: 2;
       }
-      .face.back h4 {
-        color: var(--orange2);
-        margin-bottom: 8px;
-        font-size: 1.15rem;
+      .step .arrow path {
+        stroke-dasharray: 6 6;
+        animation: dash 1s linear infinite;
       }
-      .face.back.b2 h4 {
-        color: var(--cyan);
+      @media (max-width: 1020px) {
+        .step .arrow {
+          display: none;
+        }
       }
-      .tap {
+      .sims {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+      @media (max-width: 900px) {
+        .sims {
+          grid-template-columns: 1fr;
+        }
+      }
+      .sim {
+        border-radius: var(--r);
+        padding: 26px;
+        border: 1px solid var(--line);
+        text-align: center;
+        background: #fff;
+      }
+      .sim.f1 {
+        background: var(--org-l);
+      }
+      .sim.f2 {
+        background: var(--sky-l);
+      }
+      .sim h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .sim canvas {
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        background: radial-gradient(circle at center, #252355, #14122e);
+        display: block;
+      }
+      .sim p {
         margin-top: 14px;
-        font-size: 0.78rem;
-        color: var(--cyan);
-        opacity: 0.8;
+        font-size: 0.92rem;
+        color: #4b4a6d;
+      }
+      .note {
+        margin-top: 22px;
+        text-align: center;
+        font-size: 0.82rem;
+        color: var(--mut);
       }
 
-      /* compare table */
-      .tbl-wrap {
-        margin-top: 50px;
-        overflow-x: auto;
-        border-radius: 20px;
-        border: 1px solid var(--line);
+      /* types */
+      .types {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
       }
-      table {
-        width: 100%;
-        border-collapse: collapse;
-        min-width: 620px;
-        background: var(--card);
+      @media (max-width: 860px) {
+        .types {
+          grid-template-columns: 1fr;
+        }
       }
-      th,
-      td {
-        padding: 16px 20px;
-        text-align: left;
-        border-bottom: 1px solid var(--line);
+      .type {
+        border-radius: 36px;
+        padding: 36px 32px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.4s;
+      }
+      .type:hover {
+        transform: translateY(-8px);
+      }
+      .type.t1 {
+        background: var(--org-l);
+      }
+      .type.t2 {
+        background: var(--vio-l);
+      }
+      .type .tg {
+        display: inline-block;
+        background: #fff;
+        border-radius: 40px;
+        padding: 4px 16px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 14px;
+      }
+      .type h3 {
+        font-size: 1.55rem;
+        font-weight: 800;
+        line-height: 1.25;
+        margin-bottom: 10px;
+        letter-spacing: -0.5px;
+      }
+      .type p {
+        color: #4b4a6d;
         font-size: 0.95rem;
       }
-      th {
-        background: #0f172a;
-        font-weight: 600;
-      }
-      th:nth-child(2) {
-        color: var(--orange2);
-      }
-      th:nth-child(3) {
-        color: var(--cyan);
-      }
-      td:first-child {
-        color: #fff;
-        font-weight: 600;
-      }
-      td {
-        color: var(--muted);
-      }
-      tr:last-child td {
-        border-bottom: none;
-      }
-      tbody tr:hover td {
-        background: rgba(255, 255, 255, 0.03);
-      }
-
-      /* effects: accordion */
-      .eff-grid {
-        display: grid;
-        gap: 18px;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-        align-items: start;
-      }
-      .eff {
-        background: linear-gradient(160deg, var(--card), var(--bg2));
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        overflow: hidden;
-        transition: 0.3s;
-      }
-      .eff:hover {
-        border-color: rgba(255, 107, 53, 0.4);
-      }
-      .eff-top {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 22px 24px;
-        cursor: pointer;
-        width: 100%;
-        background: none;
-        border: none;
-        color: inherit;
-        font-family: inherit;
-        text-align: left;
-      }
-      .eff-top .ico {
-        margin: 0;
-        flex: none;
-      }
-      .eff-top h3 {
-        font-size: 1.1rem;
-        font-weight: 600;
-        flex: 1;
-      }
-      .eff-top .arr {
-        transition: 0.4s;
-        color: var(--orange2);
-        font-size: 1.2rem;
-      }
-      .eff.open .arr {
-        transform: rotate(180deg);
-      }
-      .eff-body {
+      .type .more {
         max-height: 0;
         overflow: hidden;
         transition: max-height 0.5s ease;
       }
-      .eff-body div {
-        padding: 0 24px 24px;
-        color: var(--muted);
-        font-size: 0.94rem;
+      .type .more p {
+        margin-top: 12px;
       }
-      .eff-body li {
-        margin: 6px 0 0 22px;
+      .type .rm {
+        margin-top: 18px;
+        background: none;
+        border: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--ink);
+        cursor: pointer;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
       }
-      .eff-body b {
+      .type .rm span {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--ink);
         color: #fff;
+        transition: 0.4s;
+      }
+      .type.open .rm span {
+        transform: rotate(135deg);
+      }
+      .type .art {
+        position: absolute;
+        right: -30px;
+        bottom: -30px;
+        width: 190px;
+        opacity: 0.9;
+        transition: 0.6s;
+      }
+      .type:hover .art {
+        transform: rotate(14deg) scale(1.1);
+      }
+      .type .art svg {
+        width: 100%;
+      }
+      .type .txt {
+        position: relative;
+        padding-right: 90px;
+      }
+      @media (max-width: 560px) {
+        .type .txt {
+          padding-right: 0;
+        }
+        .type .art {
+          width: 120px;
+          opacity: 0.5;
+        }
+      }
+      .tbl-w {
+        margin-top: 34px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+      }
+      th,
+      td {
+        padding: 16px 22px;
+        text-align: left;
+        font-size: 0.93rem;
+        border-bottom: 1px solid var(--line);
+      }
+      th {
+        font-weight: 700;
+        background: #fcf8ef;
+      }
+      th:nth-child(2) {
+        color: var(--org);
+      }
+      th:nth-child(3) {
+        color: var(--vio);
+      }
+      td:first-child {
         font-weight: 600;
       }
-      .note {
-        margin: 36px auto 0;
-        max-width: 820px;
-        background: rgba(0, 212, 255, 0.06);
-        border: 1px solid rgba(0, 212, 255, 0.3);
-        border-radius: 16px;
-        padding: 18px 24px;
-        color: #cfe9f3;
-        font-size: 0.95rem;
+      td {
+        color: var(--mut);
       }
-      .note b {
-        color: var(--cyan);
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr {
+        transition: 0.25s;
+      }
+      tbody tr:hover {
+        background: #fffaf0;
       }
 
-      /* arsenal */
-      .arsenal-top {
+      /* effects */
+      .effs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 960px) {
+        .effs {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        .effs {
+          grid-template-columns: 1fr;
+        }
+      }
+      .eff {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        transition: 0.35s;
+        overflow: hidden;
+      }
+      .eff:hover {
+        box-shadow: 0 20px 44px rgba(28, 27, 58, 0.1);
+        transform: translateY(-6px);
+      }
+      .eff button {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 22px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        text-align: left;
+        color: inherit;
+      }
+      .eff .ic {
+        width: 54px;
+        height: 54px;
+        border-radius: 18px;
+        display: grid;
+        place-items: center;
+        font-size: 1.6rem;
+        flex: none;
+        background: var(--c);
+        transition: 0.5s;
+      }
+      .eff:hover .ic {
+        transform: rotate(-12deg) scale(1.1);
+      }
+      .eff h3 {
+        font-size: 1.02rem;
+        font-weight: 700;
+        flex: 1;
+        line-height: 1.3;
+      }
+      .eff .pl {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        transition: 0.4s;
+        flex: none;
+        font-size: 1.1rem;
+      }
+      .eff.open .pl {
+        transform: rotate(135deg);
+        background: var(--vio);
+      }
+      .eff .bd {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.5s ease;
+      }
+      .eff .bd div {
+        padding: 0 22px 24px;
+        color: var(--mut);
+        font-size: 0.92rem;
+        line-height: 1.7;
+      }
+      .eff .bd li {
+        margin: 6px 0 0 18px;
+      }
+      .eff .bd b {
+        color: var(--ink);
+      }
+      .callout {
+        margin: 34px auto 0;
+        max-width: 780px;
+        background: var(--mint-l);
+        border-radius: 24px;
+        padding: 20px 28px;
+        text-align: center;
+        color: #0b5b46;
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      /* arsenals */
+      .ars {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 40px;
+        padding: 50px 40px;
+        position: relative;
+        overflow: hidden;
+      }
+      @media (max-width: 600px) {
+        .ars {
+          padding: 34px 18px;
+        }
+      }
+      .ars::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        background: var(--pink-l);
+        top: -120px;
+        left: -100px;
+        animation: morph 10s infinite;
+      }
+      .big {
+        position: relative;
         text-align: center;
         margin-bottom: 40px;
       }
-      .counter {
-        font-size: clamp(3.5rem, 12vw, 7rem);
-        font-weight: 900;
-        line-height: 1.2;
-        background: var(--grad-fire);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 28px rgba(255, 77, 0, 0.5));
-        animation: pulseGlow 3.5s infinite;
+      .big b {
+        display: block;
+        font-size: clamp(3.4rem, 11vw, 6.6rem);
+        font-weight: 800;
+        letter-spacing: -3px;
+        line-height: 1.1;
+        color: var(--vio);
       }
-      .arsenal-top p {
-        color: var(--muted);
+      .big span {
+        color: var(--mut);
       }
       .bars {
-        max-width: 860px;
+        max-width: 820px;
         margin: 0 auto;
         display: grid;
-        gap: 18px;
+        gap: 16px;
+        position: relative;
       }
-      .bar-row {
+      .br {
         display: grid;
-        grid-template-columns: 170px 1fr 80px;
+        grid-template-columns: 170px 1fr 70px;
         align-items: center;
         gap: 14px;
       }
-      .bar-row .nm {
+      .br .nm {
         font-weight: 600;
+        font-size: 0.95rem;
       }
-      .track {
-        height: 18px;
-        background: rgba(255, 255, 255, 0.06);
+      .trk {
+        height: 20px;
+        background: #f3eee3;
         border-radius: 20px;
         overflow: hidden;
-        border: 1px solid var(--line);
       }
       .fill {
         height: 100%;
         width: 0;
         border-radius: 20px;
-        background: var(--grad-fire);
-        box-shadow: 0 0 14px rgba(255, 77, 0, 0.6);
-        transition: width 2s cubic-bezier(0.2, 0.8, 0.2, 1);
+        background: var(--c);
+        transition: width 1.8s cubic-bezier(0.2, 0.8, 0.2, 1);
       }
-      .fill.c {
-        background: var(--grad-sci);
-        box-shadow: 0 0 14px rgba(0, 212, 255, 0.6);
-      }
-      .bar-row .val {
-        font-weight: 800;
-        color: var(--cyan);
+      .br .v {
+        font-weight: 700;
         text-align: right;
-        text-shadow: 0 0 12px rgba(0, 212, 255, 0.4);
-        direction: ltr;
       }
       @media (max-width: 560px) {
-        .bar-row {
-          grid-template-columns: 1fr 56px;
-          gap: 6px 8px;
-          font-size: 0.86rem;
+        .br {
+          grid-template-columns: 1fr 60px;
+          gap: 4px 8px;
         }
-        .bar-row .nm {
-          grid-column: 1 / -1;
-        }
-        .bar-row .track {
-          grid-column: 1;
+        .br .nm {
+          grid-column: 1/-1;
         }
       }
-      .donut-wrap {
+      .dn {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 34px;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 40px;
         align-items: center;
-        margin-top: 60px;
+        margin-top: 56px;
+        position: relative;
       }
       @media (max-width: 820px) {
-        .donut-wrap {
+        .dn {
           grid-template-columns: 1fr;
         }
       }
       .donut {
-        width: min(320px, 80%);
+        width: min(280px, 80%);
         margin: 0 auto;
         position: relative;
       }
       .donut svg {
-        transform: rotate(-90deg);
         width: 100%;
+        transform: rotate(-90deg);
       }
       .donut circle {
         fill: none;
-        stroke-width: 26;
+        stroke-width: 24;
       }
-      .donut .center {
+      .donut .ct {
         position: absolute;
         inset: 0;
         display: grid;
         place-content: center;
         text-align: center;
       }
-      .donut .center b {
-        font-size: 2.6rem;
-        color: var(--orange2);
-        text-shadow: 0 0 20px rgba(255, 77, 0, 0.6);
+      .donut .ct b {
+        font-size: 2.4rem;
+        font-weight: 800;
+        color: var(--org);
         line-height: 1.2;
       }
-      .donut .center span {
-        font-size: 0.82rem;
-        color: var(--muted);
-      }
-      .src-note {
+      .donut .ct span {
         font-size: 0.8rem;
-        color: var(--muted);
+        color: var(--mut);
+      }
+      .dn h3 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+      .dn p {
+        color: var(--mut);
+        margin-bottom: 10px;
+      }
+      .srcn {
         text-align: center;
-        margin-top: 22px;
+        font-size: 0.8rem;
+        color: var(--mut);
+        margin-top: 26px;
+        position: relative;
       }
 
       /* treaties */
-      .treaty {
+      .trs {
         display: grid;
-        gap: 22px;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
       }
-      .tcard {
-        background: linear-gradient(160deg, var(--card), var(--bg2));
-        border: 1px solid var(--line);
-        border-radius: 20px;
-        padding: 26px;
-        border-top: 3px solid var(--cyan);
+      @media (max-width: 1040px) {
+        .trs {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .trs {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tr {
+        border-radius: var(--r);
+        padding: 28px 24px;
+        background: var(--c);
+        transition: 0.4s;
+        position: relative;
+        overflow: hidden;
+      }
+      .tr:hover {
+        transform: translateY(-10px) rotate(1deg);
+      }
+      .tr .y {
+        font-size: 1.9rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.3;
+      }
+      .tr h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        line-height: 1.35;
+        margin: 6px 0 10px;
+      }
+      .tr p {
+        font-size: 0.88rem;
+        color: #41406a;
+        line-height: 1.65;
+      }
+      .pil {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-top: 34px;
+      }
+      @media (max-width: 720px) {
+        .pil {
+          grid-template-columns: 1fr;
+        }
+      }
+      .pl {
+        background: #fff;
+        border: 2px dashed #d6cfbf;
+        border-radius: var(--r);
+        text-align: center;
+        padding: 26px 20px;
         transition: 0.35s;
       }
-      .tcard:hover {
-        transform: translateY(-8px);
-        box-shadow:
-          0 18px 50px rgba(0, 0, 0, 0.5),
-          0 0 30px rgba(0, 212, 255, 0.12);
+      .pl:hover {
+        border-color: var(--vio);
+        border-style: solid;
+        transform: translateY(-6px);
       }
-      .tcard .yr {
-        font-weight: 800;
-        font-size: 1.6rem;
-        color: var(--cyan);
-        text-shadow: 0 0 16px rgba(0, 212, 255, 0.5);
-        line-height: 1.4;
+      .pl .e {
+        font-size: 2.2rem;
+        display: inline-block;
+        animation: floaty 4s ease-in-out infinite;
       }
-      .tcard h3 {
-        font-size: 1.1rem;
-        font-weight: 600;
-        margin: 4px 0 8px;
-      }
-      .tcard p {
-        color: var(--muted);
-        font-size: 0.92rem;
-      }
-      .pillars {
-        display: grid;
-        gap: 18px;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        margin-top: 46px;
-      }
-      .pillar {
-        text-align: center;
-        padding: 26px 18px;
-        border-radius: 20px;
-        background: rgba(255, 107, 53, 0.06);
-        border: 1px solid rgba(255, 107, 53, 0.28);
-        transition: 0.3s;
-      }
-      .pillar:hover {
-        background: rgba(255, 107, 53, 0.12);
-        transform: translateY(-5px);
-      }
-      .pillar b {
+      .pl b {
         display: block;
         font-size: 1.1rem;
-        font-weight: 600;
-        color: var(--orange2);
-        margin: 6px 0;
+        margin: 4px 0;
       }
-      .pillar p {
-        color: var(--muted);
+      .pl p {
+        color: var(--mut);
         font-size: 0.9rem;
-        line-height: 1.7;
       }
 
-      /* conclusion */
-      .concl {
-        text-align: center;
-        max-width: 820px;
-        margin: 0 auto;
+      /* quiz (replaces form block) */
+      .quiz {
+        background: var(--vio);
+        color: #fff;
+        border-radius: 44px;
+        padding: 56px 50px;
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 44px;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
       }
-      .quote {
-        margin: 30px 0;
-        padding: 26px 30px;
-        border-radius: 20px;
-        background: linear-gradient(
-          135deg,
-          rgba(255, 77, 0, 0.12),
-          rgba(0, 153, 255, 0.12)
-        );
-        border: 1px solid var(--line);
-        font-size: 1.2rem;
-        font-weight: 600;
-        line-height: 1.8;
+      @media (max-width: 860px) {
+        .quiz {
+          grid-template-columns: 1fr;
+          padding: 38px 22px;
+        }
       }
-      .concl p {
-        color: var(--muted);
+      .quiz::before {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+        right: -100px;
+        bottom: -130px;
+        animation: morph 9s infinite;
+      }
+      .quiz h2 {
+        font-size: clamp(1.9rem, 4vw, 2.8rem);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1px;
         margin-bottom: 14px;
       }
-      .takeaways {
-        display: grid;
-        gap: 14px;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        margin: 34px 0;
-        text-align: left;
+      .quiz p.q-sub {
+        color: #dcd8ff;
       }
-      .take {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 18px 20px;
-        color: var(--muted);
-        font-size: 0.92rem;
-        transition: 0.3s;
+      .qbox {
+        background: #fff;
+        color: var(--ink);
+        border-radius: 30px;
+        padding: 30px 28px;
+        position: relative;
+        z-index: 1;
+        min-height: 340px;
       }
-      .take:hover {
-        border-color: rgba(0, 212, 255, 0.4);
-        transform: translateY(-4px);
+      .qprog {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 18px;
       }
-      .take b {
-        color: #fff;
-        font-weight: 600;
+      .qprog i {
+        flex: 1;
+        height: 6px;
+        border-radius: 6px;
+        background: #e7e3f7;
+        transition: 0.4s;
+      }
+      .qprog i.on {
+        background: var(--vio);
+      }
+      .qq {
+        font-weight: 700;
+        font-size: 1.12rem;
+        margin-bottom: 16px;
+        line-height: 1.4;
+      }
+      .qo {
         display: block;
-        margin-bottom: 4px;
+        width: 100%;
+        text-align: left;
+        padding: 13px 18px;
+        margin-bottom: 10px;
+        border-radius: 16px;
+        border: 2px solid #ebe7f7;
+        background: #fff;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.25s;
+        color: var(--ink);
+      }
+      .qo:hover:not(:disabled) {
+        border-color: var(--vio);
+        transform: translateX(6px);
+      }
+      .qo.ok {
+        background: var(--mint-l);
+        border-color: var(--mint);
+      }
+      .qo.no {
+        background: var(--pink-l);
+        border-color: var(--pink);
+      }
+      .qo:disabled {
+        cursor: default;
+      }
+      .qfb {
+        font-size: 0.88rem;
+        color: var(--mut);
+        min-height: 44px;
+        margin-top: 4px;
+      }
+      .qnext {
+        margin-top: 6px;
+        float: right;
+      }
+      .qres {
+        text-align: center;
+        padding: 20px 0;
+      }
+      .qres b {
+        display: block;
+        font-size: 3.6rem;
+        font-weight: 800;
+        color: var(--vio);
+        line-height: 1.2;
+      }
+
+      /* takeaways */
+      .tk {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+      }
+      @media (max-width: 1000px) {
+        .tk {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .tk {
+          grid-template-columns: 1fr;
+        }
+      }
+      .tkc {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 56px 24px 26px;
+        position: relative;
+        text-align: center;
+        transition: 0.4s;
+      }
+      .tkc:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 24px 50px rgba(28, 27, 58, 0.1);
+      }
+      .tkc .sp {
+        position: absolute;
+        top: -28px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 84px;
+        height: 84px;
+        border-radius: 58% 42% 50% 50%/50% 56% 44% 50%;
+        background: var(--c);
+        display: grid;
+        place-items: center;
+        font-size: 2rem;
+        animation: morph 8s infinite;
+      }
+      .tkc h3 {
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+      }
+      .tkc p {
+        color: var(--mut);
+        font-size: 0.9rem;
+      }
+      .qt {
+        max-width: 820px;
+        margin: 60px auto 0;
+        text-align: center;
+        font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: -0.3px;
+      }
+      .qt em {
+        font-style: normal;
+        color: var(--vio);
+      }
+      .qt-s {
+        text-align: center;
+        color: var(--mut);
+        max-width: 680px;
+        margin: 18px auto 0;
       }
 
       /* footer */
       footer {
-        border-top: 1px solid var(--line);
-        background: #070a14;
-        padding: 46px 0 30px;
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.88rem;
+        background: var(--ink);
+        color: #c9c8e6;
+        border-radius: 48px 48px 0 0;
+        padding: 64px 0 30px;
+        margin-top: 60px;
+      }
+      .fg {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 40px;
+      }
+      @media (max-width: 760px) {
+        .fg {
+          grid-template-columns: 1fr;
+        }
+      }
+      footer .logo {
+        color: #fff;
+        margin-bottom: 12px;
       }
       footer h4 {
         color: #fff;
-        font-weight: 600;
-        margin-bottom: 10px;
+        font-weight: 700;
+        margin-bottom: 12px;
       }
       footer ul {
         list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px 24px;
-        justify-content: center;
-        margin: 12px 0 20px;
       }
-      footer li::before {
-        content: "◆ ";
-        color: var(--orange2);
-        font-size: 0.7rem;
+      footer li {
+        margin-bottom: 8px;
+        font-size: 0.92rem;
       }
-      footer .disc {
-        max-width: 720px;
-        margin: 0 auto 18px;
-        font-size: 0.82rem;
-        line-height: 1.8;
+      footer a:hover {
+        color: var(--yel);
+      }
+      .fb {
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        margin-top: 36px;
+        padding-top: 22px;
+        text-align: center;
+        font-size: 0.84rem;
       }
 
-      /* back to top */
-      #toTop {
+      #top {
         position: fixed;
-        bottom: 26px;
-        right: 26px;
-        width: 50px;
-        height: 50px;
+        right: 24px;
+        bottom: 24px;
+        width: 52px;
+        height: 52px;
         border-radius: 50%;
         border: none;
-        background: var(--grad-fire);
-        color: #fff;
+        background: var(--yel);
+        color: var(--ink);
         font-size: 1.4rem;
+        font-weight: 800;
         cursor: pointer;
         z-index: 90;
-        box-shadow: 0 8px 28px rgba(255, 77, 0, 0.5);
+        box-shadow: 0 10px 26px rgba(255, 207, 63, 0.6);
         opacity: 0;
         visibility: hidden;
-        transform: translateY(20px);
+        transform: translateY(20px) scale(0.8);
         transition: 0.35s;
       }
-      #toTop.show {
+      #top.show {
         opacity: 1;
         visibility: visible;
         transform: none;
       }
-      #toTop:hover {
-        transform: translateY(-5px) scale(1.08);
+      #top:hover {
+        transform: translateY(-6px) rotate(-8deg);
       }
 
       /* reveal */
-      .reveal {
+      .rv {
         opacity: 0;
-        transform: translateY(40px);
+        transform: translateY(46px) scale(0.97);
         transition:
-          opacity 0.9s ease,
-          transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+          opacity 0.8s ease,
+          transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+        transition-delay: var(--d, 0s);
       }
-      .reveal.left {
-        transform: translateX(-50px);
-      }
-      .reveal.right {
-        transform: translateX(50px);
-      }
-      .reveal.in {
+      .rv.in {
         opacity: 1;
         transform: none;
       }
-      .d1 {
-        transition-delay: 0.1s;
-      }
-      .d2 {
-        transition-delay: 0.2s;
-      }
-      .d3 {
-        transition-delay: 0.3s;
-      }
-      .d4 {
-        transition-delay: 0.4s;
-      }
 
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+        50% {
+          transform: translateY(-18px) rotate(4deg);
+        }
+      }
       @keyframes spin {
         to {
           transform: rotate(360deg);
         }
       }
-      @keyframes pulseGlow {
+      @keyframes morph {
         0%,
         100% {
-          filter: drop-shadow(0 0 14px rgba(255, 77, 0, 0.35));
+          border-radius: 62% 38% 55% 45%/48% 58% 42% 52%;
         }
-        50% {
-          filter: drop-shadow(0 0 34px rgba(255, 107, 53, 0.7));
+        33% {
+          border-radius: 40% 60% 45% 55%/60% 40% 60% 40%;
+        }
+        66% {
+          border-radius: 55% 45% 62% 38%/42% 55% 45% 58%;
         }
       }
-      @keyframes wheel {
-        0% {
-          opacity: 1;
-          transform: translateY(0);
+      @keyframes draw {
+        to {
+          stroke-dashoffset: 0;
         }
-        100% {
-          opacity: 0;
-          transform: translateY(14px);
+      }
+      @keyframes dash {
+        to {
+          stroke-dashoffset: -12;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -1263,7 +1620,7 @@
           animation: none !important;
           transition-duration: 0.01ms !important;
         }
-        .reveal {
+        .rv {
           opacity: 1;
           transform: none;
         }
@@ -1271,234 +1628,377 @@
     </style>
   </head>
   <body>
+    <!-- NAV -->
     <nav id="nav">
-      <div class="container nav-in">
-        <a href="#top" class="logo" aria-label="Home">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="8" fill="#ff6b35" />
-            <g fill="none" stroke="#00d4ff" stroke-width="3">
-              <ellipse cx="50" cy="50" rx="44" ry="16" />
+      <div class="nav-in">
+        <a href="#hero" class="logo" aria-label="Nucleus home">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="6" fill="#5b4bff" />
+            <g class="orb">
               <ellipse
-                cx="50"
-                cy="50"
-                rx="44"
-                ry="16"
-                transform="rotate(60 50 50)"
+                cx="20"
+                cy="20"
+                rx="17"
+                ry="7"
+                fill="none"
+                stroke="#ff7a45"
+                stroke-width="2.4"
               />
               <ellipse
-                cx="50"
-                cy="50"
-                rx="44"
-                ry="16"
-                transform="rotate(120 50 50)"
+                cx="20"
+                cy="20"
+                rx="17"
+                ry="7"
+                fill="none"
+                stroke="#46d9ae"
+                stroke-width="2.4"
+                transform="rotate(60 20 20)"
+              />
+              <ellipse
+                cx="20"
+                cy="20"
+                rx="17"
+                ry="7"
+                fill="none"
+                stroke="#ffcf3f"
+                stroke-width="2.4"
+                transform="rotate(120 20 20)"
               />
             </g>
           </svg>
-          <span>Atom &amp; Arms</span>
+          Nucleus
         </a>
-        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#intro">Intro</a></li>
+        <ul class="nav-links" id="links">
+          <li><a href="#about">About</a></li>
           <li><a href="#history">History</a></li>
-          <li><a href="#how">How It Works</a></li>
-          <li><a href="#types">Bomb Types</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#types">Bomb types</a></li>
           <li><a href="#effects">Effects</a></li>
           <li><a href="#arsenals">Arsenals</a></li>
-          <li><a href="#treaties">Disarmament</a></li>
-          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#treaties">Treaties</a></li>
         </ul>
+        <a href="#quiz" class="btn btn-p btn-s nav-cta">Take the quiz</a>
+        <button class="menu-btn" id="menu" aria-label="Menu">☰</button>
       </div>
     </nav>
 
-    <header class="hero" id="top">
-      <canvas id="heroCanvas"></canvas>
-      <div class="hero-content">
-        <span class="badge"
-          >EDUCATIONAL PROJECT · SCIENCE &amp; MODERN HISTORY</span
-        >
-        <h1><span class="glow-text">Nuclear</span> Weapons</h1>
-        <p>
-          Immense energy locked inside the heart of the atom… How was it
-          discovered? How does it work? And what does it mean that the world
-          holds about 12,200 nuclear warheads?
+    <!-- HERO -->
+    <header class="hero" id="hero">
+      <div class="fl a" data-m="22">
+        <svg viewBox="0 0 120 120" class="spin">
+          <circle cx="60" cy="60" r="12" fill="#5b4bff" />
+          <ellipse
+            cx="60"
+            cy="60"
+            rx="54"
+            ry="20"
+            fill="none"
+            stroke="#ff7a45"
+            stroke-width="5"
+          />
+          <ellipse
+            cx="60"
+            cy="60"
+            rx="54"
+            ry="20"
+            fill="none"
+            stroke="#46d9ae"
+            stroke-width="5"
+            transform="rotate(60 60 60)"
+          />
+          <ellipse
+            cx="60"
+            cy="60"
+            rx="54"
+            ry="20"
+            fill="none"
+            stroke="#ffcf3f"
+            stroke-width="5"
+            transform="rotate(120 60 60)"
+          />
+          <circle cx="114" cy="60" r="6" fill="#ff7f9f" />
+        </svg>
+      </div>
+      <div class="fl b" data-m="-26">
+        <svg viewBox="0 0 120 120" class="spin-r">
+          <circle
+            cx="60"
+            cy="60"
+            r="50"
+            fill="none"
+            stroke="#4cb8ff"
+            stroke-width="6"
+            stroke-dasharray="14 12"
+          />
+          <circle cx="60" cy="60" r="30" fill="#ffe1e9" />
+          <circle cx="60" cy="60" r="12" fill="#ff7f9f" />
+        </svg>
+      </div>
+      <div class="fl c" data-m="-34">
+        <svg viewBox="0 0 60 60">
+          <defs>
+            <radialGradient id="bl" cx=".3" cy=".3">
+              <stop offset="0" stop-color="#fff" />
+              <stop offset=".35" stop-color="#ffcf3f" />
+              <stop offset="1" stop-color="#ff7a45" />
+            </radialGradient>
+          </defs>
+          <circle cx="30" cy="30" r="28" fill="url(#bl)" />
+        </svg>
+      </div>
+      <div class="fl d" data-m="30">
+        <svg viewBox="0 0 60 60">
+          <path
+            d="M30 2 L36 24 L58 30 L36 36 L30 58 L24 36 L2 30 L24 24 Z"
+            fill="#46d9ae"
+          />
+        </svg>
+      </div>
+      <div class="fl e" data-m="18">
+        <svg viewBox="0 0 60 60">
+          <path
+            d="M30 6 L56 52 L4 52 Z"
+            fill="#ff7f9f"
+            stroke="#ff7f9f"
+            stroke-width="6"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <div class="fl f" data-m="-18">
+        <svg viewBox="0 0 60 60">
+          <rect
+            x="8"
+            y="8"
+            width="44"
+            height="44"
+            rx="14"
+            fill="#ffcf3f"
+            transform="rotate(18 30 30)"
+          />
+        </svg>
+      </div>
+
+      <div class="wrap hero-in">
+        <span class="tag rv">🎓 A visual guide for Nuclear weapons</span>
+        <h1 class="rv" style="--d: 0.1s">
+          Understand the power<br />inside the
+          <span class="hl"
+            >atom<svg viewBox="0 0 200 18" preserveAspectRatio="none">
+              <path
+                d="M3 12 C 40 2, 70 18, 105 8 S 170 4, 197 11"
+                fill="none"
+                stroke="#ffcf3f"
+                stroke-width="7"
+                stroke-linecap="round"
+              /></svg
+          ></span>
+        </h1>
+        <p class="sub rv" style="--d: 0.2s">
+          A clear, friendly look at nuclear weapons: how they work, what they
+          do, and how the world works to make sure they are never used again.
         </p>
-        <div class="btns">
-          <a href="#intro" class="btn btn-fire">Start the Journey</a>
-          <a href="#how" class="btn btn-ghost">Watch Fission &amp; Fusion</a>
+        <div class="hero-btns rv" style="--d: 0.3s">
+          <a href="#about" class="btn btn-p">Start learning →</a>
+          <a href="#how" class="btn btn-o">Watch fission &amp; fusion</a>
+        </div>
+        <div class="chips rv" style="--d: 0.4s">
+          <span class="chip">SIPRI</span><span class="chip">FAS</span
+          ><span class="chip">IAEA</span><span class="chip">UNODA</span
+          ><span class="chip">ICRC</span>
+        </div>
+        <div class="stats">
+          <div class="stat rv" style="--d: 0.1s">
+            <div class="blob">☢️</div>
+            <b data-c="12200" data-p="1">0</b
+            ><span>nuclear warheads worldwide (approx.)</span>
+          </div>
+          <div class="stat rv" style="--d: 0.2s">
+            <div class="blob">🌍</div>
+            <b data-c="9">0</b
+            ><span>countries that possess nuclear weapons</span>
+          </div>
+          <div class="stat rv" style="--d: 0.3s">
+            <div class="blob">📅</div>
+            <b data-c="1945">0</b
+            ><span>the year of the first (and only) combat use</span>
+          </div>
         </div>
       </div>
-      <div class="scroll-hint"><i></i>Scroll down</div>
     </header>
 
-    <!-- INTRO -->
-    <section id="intro">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="num">01</span>
-          <h2>A Clear <em>Introduction</em></h2>
-          <div class="bar"></div>
-        </div>
-        <div class="intro-wrap">
-          <div class="reveal left">
-            <p>
-              <strong>Nuclear weapons</strong> are explosive devices that
-              release enormous amounts of energy through
-              <strong>nuclear reactions</strong> — either by
-              <strong>nuclear fission</strong> (splitting a heavy nucleus), by
-              <strong>nuclear fusion</strong> (joining light nuclei), or by
-              combining both processes.
-            </p>
-            <p>
-              Their danger lies in the fact that a very small amount of matter
-              is converted into a huge amount of energy. A bomb whose fuel
-              weighs only a few kilograms can equal the power of thousands of
-              tons of conventional explosives (TNT) — or far more.
-            </p>
-            <p>
-              At the same time, the very same nuclear physics is used peacefully
-              in <strong>power plants</strong> and nuclear medicine. The
-              difference between the two uses is how the reaction is controlled:
-              slow and regulated in a reactor, fast and uncontrolled in a bomb.
-            </p>
-            <div class="big-stat">
-              <div class="pill">
-                <b data-count="12200" data-plus="1">0</b
-                ><span>warheads worldwide (approx.)</span>
-              </div>
-              <div class="pill">
-                <b data-count="9">0</b
-                ><span>countries with nuclear weapons</span>
-              </div>
-              <div class="pill">
-                <b data-count="1945">0</b><span>year of first combat use</span>
-              </div>
-            </div>
+    <div class="marq" aria-hidden="true">
+      <div class="marq-t">
+        <span
+          >FISSION <i>✦</i> FUSION <i>✦</i> CHAIN REACTION <i>✦</i> CRITICAL
+          MASS <i>✦</i> NON-PROLIFERATION <i>✦</i> DISARMAMENT <i>✦</i></span
+        >
+        <span
+          >FISSION <i>✦</i> FUSION <i>✦</i> CHAIN REACTION <i>✦</i> CRITICAL
+          MASS <i>✦</i> NON-PROLIFERATION <i>✦</i> DISARMAMENT <i>✦</i></span
+        >
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap about">
+        <div>
+          <div class="sh" style="text-align: left; margin-bottom: 26px">
+            <span class="tag rv">Introduction</span>
+            <h2 class="rv" style="--d: 0.1s">
+              What are <em>nuclear weapons</em>?
+            </h2>
           </div>
-          <figure class="photo reveal right">
-            <div class="ph-fallback">☢</div>
-            <img
-              src="https://images.unsplash.com/photo-1532634993-15f421e42ec0?auto=format&fit=crop&w=1000&q=70"
-              alt="A science laboratory showing research equipment for physics and chemistry"
-              loading="lazy"
-              onerror="this.style.display = 'none'"
-            />
-            <figcaption>
-              The science that opens the door to energy… can also open the door
-              to destruction if misused
-            </figcaption>
-          </figure>
+          <p class="rv">
+            <b>Nuclear weapons</b> are explosive devices that release enormous
+            amounts of energy through <b>nuclear reactions</b> — either by
+            <b>fission</b> (splitting a heavy nucleus), by
+            <b>fusion</b> (joining light nuclei), or by combining both.
+          </p>
+          <p class="rv" style="--d: 0.1s">
+            Their danger lies in the fact that a very small amount of matter is
+            converted into a huge amount of energy. A bomb whose fuel weighs
+            only a few kilograms can equal the power of thousands of tons of
+            conventional explosives (TNT) — or far more.
+          </p>
+          <p class="rv" style="--d: 0.2s">
+            The very same physics is used peacefully in <b>power plants</b> and
+            nuclear medicine. The difference is control: slow and regulated in a
+            reactor, fast and uncontrolled in a bomb.
+          </p>
+        </div>
+        <div class="about-art rv" style="--d: 0.15s">
+          <svg viewBox="0 0 300 300">
+            <g class="spin" style="transform-origin: 150px 150px">
+              <ellipse
+                cx="150"
+                cy="150"
+                rx="130"
+                ry="46"
+                fill="none"
+                stroke="#ff7a45"
+                stroke-width="7"
+              />
+              <ellipse
+                cx="150"
+                cy="150"
+                rx="130"
+                ry="46"
+                fill="none"
+                stroke="#5b4bff"
+                stroke-width="7"
+                transform="rotate(60 150 150)"
+              />
+              <ellipse
+                cx="150"
+                cy="150"
+                rx="130"
+                ry="46"
+                fill="none"
+                stroke="#46d9ae"
+                stroke-width="7"
+                transform="rotate(120 150 150)"
+              />
+              <circle cx="280" cy="150" r="10" fill="#1c1b3a" />
+            </g>
+            <circle cx="150" cy="150" r="28" fill="#1c1b3a" />
+            <circle cx="142" cy="142" r="9" fill="#ff7f9f" />
+            <circle cx="160" cy="152" r="9" fill="#ffcf3f" />
+            <circle cx="146" cy="162" r="9" fill="#4cb8ff" />
+          </svg>
+          <div class="bubble b1">⚛ Tiny nucleus</div>
+          <div class="bubble b2">⚡ Huge energy</div>
         </div>
       </div>
     </section>
 
     <!-- HISTORY -->
-    <section id="history" class="alt">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="num">02</span>
-          <h2>A Brief <em>History</em></h2>
-          <div class="bar"></div>
-          <p class="lead">
+    <section id="history" style="background: #fff4e0">
+      <div class="wrap">
+        <div class="sh">
+          <span class="tag rv">Timeline</span>
+          <h2 class="rv" style="--d: 0.1s">A brief <em>history</em></h2>
+          <p class="rv" style="--d: 0.2s">
             From physics laboratories in the 1930s to the Cold War arms race.
           </p>
         </div>
-        <div class="timeline">
-          <div class="tl-item reveal left">
-            <div class="tl-box">
-              <div class="tl-year">1938</div>
-              <h4>Discovery of Nuclear Fission</h4>
-              <p>
-                German chemists Otto Hahn and Fritz Strassmann split the uranium
-                nucleus, and Lise Meitner and Otto Frisch explained the result
-                theoretically.
-              </p>
-            </div>
+        <div class="tl">
+          <div class="tl-c rv" style="--c: var(--yel)">
+            <span class="yr">1938</span>
+            <h3>Discovery of nuclear fission</h3>
+            <p>
+              Otto Hahn and Fritz Strassmann split the uranium nucleus; Lise
+              Meitner and Otto Frisch explained the result theoretically.
+            </p>
           </div>
-          <div class="tl-item reveal right">
-            <div class="tl-box">
-              <div class="tl-year">1942</div>
-              <h4>The Manhattan Project</h4>
-              <p>
-                A secret American project, in cooperation with Britain and
-                Canada, that brought together thousands of scientists and
-                engineers — among them J. Robert Oppenheimer — to build the
-                first nuclear weapon.
-              </p>
-            </div>
+          <div class="tl-c rv" style="--c: var(--pink); --d: 0.1s">
+            <span class="yr">1942</span>
+            <h3>The Manhattan Project</h3>
+            <p>
+              A secret American project, with Britain and Canada, that united
+              thousands of scientists and engineers — among them J. Robert
+              Oppenheimer.
+            </p>
           </div>
-          <div class="tl-item reveal left">
-            <div class="tl-box">
-              <div class="tl-year">July 16, 1945</div>
-              <h4>The "Trinity" Test</h4>
-              <p>
-                The first nuclear test explosion, in the New Mexico desert in
-                the United States.
-              </p>
-            </div>
+          <div class="tl-c rv" style="--c: var(--mint); --d: 0.2s">
+            <span class="yr">July 16, 1945</span>
+            <h3>The “Trinity” test</h3>
+            <p>
+              The first nuclear test explosion, in the New Mexico desert in the
+              United States.
+            </p>
           </div>
-          <div class="tl-item reveal right">
-            <div class="tl-box">
-              <div class="tl-year">Aug 6 &amp; 9, 1945</div>
-              <h4>Hiroshima &amp; Nagasaki</h4>
-              <p>
-                Two fission bombs were dropped on the Japanese cities — the only
-                combat use of nuclear weapons in history to this day — causing
-                hundreds of thousands of casualties, dead and injured. Japan
-                announced its surrender days later.
-              </p>
-            </div>
+          <div class="tl-c rv" style="--c: var(--sky)">
+            <span class="yr">Aug 6 &amp; 9, 1945</span>
+            <h3>Hiroshima &amp; Nagasaki</h3>
+            <p>
+              Two fission bombs were dropped on the Japanese cities — the only
+              combat use of nuclear weapons so far — causing hundreds of
+              thousands of casualties. Japan announced its surrender days later.
+            </p>
           </div>
-          <div class="tl-item reveal left">
-            <div class="tl-box">
-              <div class="tl-year">1949</div>
-              <h4>The Soviet Union Joins the Nuclear Club</h4>
-              <p>
-                The Soviets conducted their first nuclear test, and the arms
-                race between the two superpowers began.
-              </p>
-            </div>
+          <div class="tl-c rv" style="--c: var(--org); --d: 0.1s">
+            <span class="yr">1949</span>
+            <h3>The Soviet Union joins the club</h3>
+            <p>
+              The Soviets conducted their first nuclear test, and the arms race
+              between the two superpowers began.
+            </p>
           </div>
-          <div class="tl-item reveal right">
-            <div class="tl-box">
-              <div class="tl-year">1952</div>
-              <h4>The First Hydrogen Bomb</h4>
-              <p>
-                The United States tested a thermonuclear (fusion) device dozens
-                of times more powerful than fission bombs, and the Soviets
-                followed a few years later.
-              </p>
-            </div>
+          <div class="tl-c rv" style="--c: var(--yel); --d: 0.2s">
+            <span class="yr">1952</span>
+            <h3>The first hydrogen bomb</h3>
+            <p>
+              The US tested a thermonuclear (fusion) device dozens of times more
+              powerful than fission bombs; the Soviets followed a few years
+              later.
+            </p>
           </div>
-          <div class="tl-item reveal left">
-            <div class="tl-box">
-              <div class="tl-year">1961</div>
-              <h4>"Tsar Bomba"</h4>
-              <p>
-                The Soviet Union detonated the most powerful nuclear weapon in
-                history, with a yield of roughly 50 megatons.
-              </p>
-            </div>
+          <div class="tl-c rv" style="--c: var(--pink)">
+            <span class="yr">1961</span>
+            <h3>“Tsar Bomba”</h3>
+            <p>
+              The Soviet Union detonated the most powerful nuclear weapon in
+              history, with a yield of roughly 50 megatons.
+            </p>
           </div>
-          <div class="tl-item reveal right">
-            <div class="tl-box">
-              <div class="tl-year">1962</div>
-              <h4>The Cuban Missile Crisis</h4>
-              <p>
-                The closest the world has come to nuclear war between the two
-                superpowers — it ended through negotiation.
-              </p>
-            </div>
+          <div class="tl-c rv" style="--c: var(--mint); --d: 0.1s">
+            <span class="yr">1962</span>
+            <h3>Cuban Missile Crisis</h3>
+            <p>
+              The closest the superpowers came to nuclear war — it ended through
+              negotiation.
+            </p>
           </div>
-          <div class="tl-item reveal left">
-            <div class="tl-box">
-              <div class="tl-year">1968 – 1991</div>
-              <h4>Détente &amp; Arms-Control Treaties</h4>
-              <p>
-                The Non-Proliferation Treaty was signed (1968), followed by the
-                SALT and START talks that gradually reduced arsenals. The Cold
-                War ended with the collapse of the Soviet Union in 1991.
-              </p>
-            </div>
+          <div class="tl-c rv" style="--c: var(--sky); --d: 0.2s">
+            <span class="yr">1968 – 1991</span>
+            <h3>Détente &amp; arms control</h3>
+            <p>
+              The Non-Proliferation Treaty (1968), then SALT and START talks
+              that gradually reduced arsenals. The Cold War ended with the
+              Soviet collapse in 1991.
+            </p>
           </div>
         </div>
       </div>
@@ -1506,161 +2006,205 @@
 
     <!-- HOW -->
     <section id="how">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="num">03</span>
-          <h2>How Do They Work? <em>A Simple Explanation</em></h2>
-          <div class="bar"></div>
-          <p class="lead">
+      <div class="wrap">
+        <div class="sh">
+          <span class="tag rv">The science</span>
+          <h2 class="rv" style="--d: 0.1s">How do they <em>work</em>?</h2>
+          <p class="rv" style="--d: 0.2s">
             Nuclear weapons get their energy from a tiny change in mass: a small
-            part of the matter is converted into energy, according to Einstein's
-            famous equation.
+            part of the matter becomes energy, following Einstein's famous
+            equation.
           </p>
         </div>
-        <div class="formula reveal">
-          E = mc²<small
-            >Energy = mass × the speed of light squared (a gigantic number, so a
-            small mass produces enormous energy)</small
+        <div class="formula rv">
+          <b>E = mc²</b
+          ><small
+            >Energy = mass × the speed of light squared — a gigantic number, so
+            a small mass makes enormous energy.</small
           >
         </div>
 
-        <div class="grid g2" style="margin-top: 50px">
-          <div class="sim-card reveal left">
-            <h3 style="color: var(--orange2)">⚛ Nuclear Fission</h3>
+        <div class="steps">
+          <div class="step rv" style="--c: var(--yel-l)">
+            <div class="n">01</div>
+            <h3>The fuel</h3>
+            <p>
+              Fissile materials such as enriched uranium-235 or plutonium-239,
+              whose nuclei are unstable and can be split by neutrons.
+            </p>
+            <svg class="arrow" viewBox="0 0 42 24">
+              <path
+                d="M2 12 H36 M28 4 L38 12 L28 20"
+                fill="none"
+                stroke="#1c1b3a"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="step rv" style="--c: var(--pink-l); --d: 0.1s">
+            <div class="n">02</div>
+            <h3>Critical mass</h3>
+            <p>
+              For the chain reaction to sustain itself, enough material must be
+              present. With less, neutrons escape before completing the
+              reaction.
+            </p>
+            <svg class="arrow" viewBox="0 0 42 24">
+              <path
+                d="M2 12 H36 M28 4 L38 12 L28 20"
+                fill="none"
+                stroke="#1c1b3a"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="step rv" style="--c: var(--mint-l); --d: 0.2s">
+            <div class="n">03</div>
+            <h3>Chain reaction</h3>
+            <p>
+              Each fission frees two or three neutrons that split other nuclei,
+              so the number of fissions multiplies in a tiny fraction of a
+              second.
+            </p>
+            <svg class="arrow" viewBox="0 0 42 24">
+              <path
+                d="M2 12 H36 M28 4 L38 12 L28 20"
+                fill="none"
+                stroke="#1c1b3a"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <div class="step rv" style="--c: var(--sky-l); --d: 0.3s">
+            <div class="n">04</div>
+            <h3>Energy release</h3>
+            <p>
+              The energy turns into intense heat, a pressure wave and radiation
+              within a millionth of a second — and the explosion happens.
+            </p>
+          </div>
+        </div>
+
+        <div class="sims">
+          <div class="sim f1 rv">
+            <h3>⚛ Nuclear fission</h3>
             <canvas
-              id="fissionCanvas"
+              id="fis"
               width="600"
               height="380"
-              aria-label="Animation showing a neutron striking a heavy nucleus, which splits and releases neutrons and energy"
+              aria-label="Animation: a neutron splits a uranium nucleus and starts a chain reaction"
             ></canvas>
-            <p class="cap">
+            <p>
               A neutron strikes a uranium-235 nucleus, which splits into two
               smaller nuclei. Energy and new neutrons are released, and they
               split other nuclei… forming a <b>chain reaction</b>.
             </p>
           </div>
-          <div class="sim-card reveal right">
-            <h3 style="color: var(--cyan)">☀ Nuclear Fusion</h3>
+          <div class="sim f2 rv" style="--d: 0.15s">
+            <h3>☀ Nuclear fusion</h3>
             <canvas
-              id="fusionCanvas"
+              id="fus"
               width="600"
               height="380"
-              aria-label="Animation showing two hydrogen nuclei fusing into a helium nucleus while releasing energy"
+              aria-label="Animation: deuterium and tritium fuse into helium and release energy"
             ></canvas>
-            <p class="cap">
-              Two light nuclei of hydrogen isotopes (deuterium and tritium)
-              approach at tremendous speed under extreme heat, then fuse into a
-              <b>helium</b> nucleus and release huge energy — the same process
-              that powers the Sun.
+            <p>
+              Two light hydrogen nuclei (deuterium and tritium) approach at
+              tremendous speed under extreme heat, then fuse into
+              <b>helium</b> and release huge energy — the same process that
+              powers the Sun.
             </p>
           </div>
         </div>
-
-        <div class="steps">
-          <div class="step reveal d1">
-            <h4 style="margin-bottom: 6px">The Fuel</h4>
-            <p>
-              Fissile materials such as enriched uranium-235 or plutonium-239,
-              whose nuclei are unstable and can be split by neutrons.
-            </p>
-          </div>
-          <div class="step reveal d2">
-            <h4 style="margin-bottom: 6px">Critical Mass</h4>
-            <p>
-              For the chain reaction to sustain itself, enough material must be
-              present — called the "critical mass." With less, neutrons escape
-              before completing the reaction.
-            </p>
-          </div>
-          <div class="step reveal d3">
-            <h4 style="margin-bottom: 6px">Chain Reaction</h4>
-            <p>
-              Each fission frees two or three neutrons that split other nuclei,
-              so the number of fissions multiplies within a tiny fraction of a
-              second.
-            </p>
-          </div>
-          <div class="step reveal d4">
-            <h4 style="margin-bottom: 6px">Energy Release</h4>
-            <p>
-              The energy turns into intense heat, a pressure wave, and radiation
-              within a millionth of a second — and the explosion happens.
-            </p>
-          </div>
-        </div>
-        <p class="src-note" style="margin-top: 26px">
-          Note: this explanation is limited to general scientific concepts found
-          in school textbooks and includes no design details.
+        <p class="note">
+          This explanation is limited to general scientific concepts found in
+          school textbooks and includes no design details.
         </p>
       </div>
     </section>
 
     <!-- TYPES -->
-    <section id="types" class="alt">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="num">04</span>
-          <h2><em>Atomic</em> Bomb vs. <em>Hydrogen</em> Bomb</h2>
-          <div class="bar"></div>
-          <p class="lead">Click a card (or hover over it) to learn more.</p>
+    <section id="types" style="background: #fff4e0">
+      <div class="wrap">
+        <div class="sh">
+          <span class="tag rv">Two families</span>
+          <h2 class="rv" style="--d: 0.1s">
+            <em>Atomic</em> bomb vs. <em>hydrogen</em> bomb
+          </h2>
+          <p class="rv" style="--d: 0.2s">
+            Press “Read more” to see how each one works.
+          </p>
         </div>
-        <div class="grid g2">
-          <div
-            class="flip reveal left"
-            tabindex="0"
-            role="button"
-            aria-label="Atomic bomb card"
-          >
-            <div class="flip-in">
-              <div class="face front">
-                <div class="em">💥</div>
-                <h3 style="color: var(--orange2)">Fission Weapons</h3>
-                <small>Atomic bombs</small
-                ><span class="tap">Click to flip ↻</span>
-              </div>
-              <div class="face back">
-                <h4>How do they work?</h4>
+        <div class="types">
+          <div class="type t1 rv">
+            <div class="txt">
+              <span class="tg">Fission</span>
+              <h3>Atomic bombs (fission weapons)</h3>
+              <p>
+                They split the nuclei of heavy atoms to trigger an explosive
+                chain reaction.
+              </p>
+              <div class="more">
                 <p>
-                  They rely on <b>splitting the nuclei of heavy atoms</b>
-                  (usually enriched uranium-235 or plutonium-239) to trigger an
-                  explosive chain reaction. The two bombs dropped on Hiroshima
-                  and Nagasaki in 1945 were of this type.
+                  They rely on <b>splitting the nuclei of heavy atoms</b> —
+                  usually enriched uranium-235 or plutonium-239. The two bombs
+                  dropped on Hiroshima and Nagasaki in 1945 were of this type.
                 </p>
               </div>
+              <button class="rm">Read more <span>+</span></button>
+            </div>
+            <div class="art">
+              <svg viewBox="0 0 160 160">
+                <circle cx="50" cy="80" r="38" fill="#ff7a45" />
+                <circle cx="118" cy="62" r="30" fill="#ffcf3f" />
+                <circle cx="104" cy="120" r="12" fill="#1c1b3a" />
+                <circle cx="135" cy="112" r="8" fill="#1c1b3a" />
+              </svg>
             </div>
           </div>
-          <div
-            class="flip reveal right"
-            tabindex="0"
-            role="button"
-            aria-label="Hydrogen bomb card"
-          >
-            <div class="flip-in">
-              <div class="face front">
-                <div class="em">🔥</div>
-                <h3 style="color: var(--cyan)">Thermonuclear Weapons</h3>
-                <small>Hydrogen bombs</small
-                ><span class="tap">Click to flip ↻</span>
-              </div>
-              <div class="face back b2">
-                <h4>How do they work?</h4>
+          <div class="type t2 rv" style="--d: 0.15s">
+            <div class="txt">
+              <span class="tg">Fusion</span>
+              <h3>Hydrogen bombs (thermonuclear weapons)</h3>
+              <p>
+                Modern, far more destructive weapons that use fusion on top of
+                fission.
+              </p>
+              <div class="more">
                 <p>
-                  Modern and far more destructive weapons: they use a
-                  <b>primary fission explosion</b> to compress and ignite a
-                  <b>secondary fusion fuel</b> (hydrogen isotopes), releasing
-                  many times more energy.
+                  They use a <b>primary fission explosion</b> to compress and
+                  ignite a <b>secondary fusion fuel</b> (hydrogen isotopes),
+                  releasing many times more energy.
                 </p>
               </div>
+              <button class="rm">Read more <span>+</span></button>
+            </div>
+            <div class="art">
+              <svg viewBox="0 0 160 160">
+                <circle cx="48" cy="80" r="26" fill="#4cb8ff" />
+                <circle cx="110" cy="80" r="30" fill="#5b4bff" />
+                <path
+                  d="M80 20 L86 66 L132 72 L86 78 L80 124 L74 78 L28 72 L74 66 Z"
+                  fill="#ffcf3f"
+                  opacity=".9"
+                />
+              </svg>
             </div>
           </div>
         </div>
-        <div class="tbl-wrap reveal">
+        <div class="tbl-w rv">
           <table>
             <thead>
               <tr>
                 <th>Comparison</th>
-                <th>Atomic Bomb</th>
-                <th>Hydrogen Bomb</th>
+                <th>Atomic bomb</th>
+                <th>Hydrogen bomb</th>
               </tr>
             </thead>
             <tbody>
@@ -1672,7 +2216,7 @@
               <tr>
                 <td>Fuel</td>
                 <td>Uranium-235 / Plutonium-239</td>
-                <td>Hydrogen isotopes + a fissile material as the trigger</td>
+                <td>Hydrogen isotopes + a fissile trigger</td>
               </tr>
               <tr>
                 <td>Approximate yield</td>
@@ -1687,7 +2231,7 @@
               <tr>
                 <td>Historical example</td>
                 <td>Hiroshima &amp; Nagasaki</td>
-                <td>"Ivy Mike" and "Tsar Bomba" tests</td>
+                <td>“Ivy Mike” and “Tsar Bomba” tests</td>
               </tr>
             </tbody>
           </table>
@@ -1697,388 +2241,425 @@
 
     <!-- EFFECTS -->
     <section id="effects">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="num">05</span>
-          <h2>Effects &amp; <em>Consequences</em></h2>
-          <div class="bar"></div>
-          <p class="lead">
-            The harm of a nuclear explosion isn't limited to the moment of
-            detonation — it extends for years and decades. Click each title to
-            read the details.
+      <div class="wrap">
+        <div class="sh">
+          <span class="tag rv">Consequences</span>
+          <h2 class="rv" style="--d: 0.1s">
+            Effects &amp; <em>consequences</em>
+          </h2>
+          <p class="rv" style="--d: 0.2s">
+            The harm isn't limited to the moment of detonation — it lasts for
+            years and decades. Tap a card to read more.
           </p>
         </div>
-        <div class="eff-grid">
-          <div class="eff reveal d1">
-            <button class="eff-top">
-              <span class="ico">💨</span>
-              <h3>Blast Wave</h3>
-              <span class="arr">▼</span>
+        <div class="effs">
+          <div class="eff rv" style="--c: var(--yel-l)">
+            <button>
+              <span class="ic">💨</span>
+              <h3>Blast wave</h3>
+              <span class="pl">+</span>
             </button>
-            <div class="eff-body">
+            <div class="bd">
               <div>
-                A violent pressure wave forms and travels faster than the speed
-                of sound, destroying buildings and causing devastating winds. It
-                is responsible for a large share of the physical destruction
-                inside a targeted city.
+                A violent pressure wave travels faster than the speed of sound,
+                destroying buildings and causing devastating winds. It causes a
+                large share of the physical destruction in a targeted city.
               </div>
             </div>
           </div>
-          <div class="eff reveal d2">
-            <button class="eff-top">
-              <span class="ico">🌡️</span>
-              <h3>Heat &amp; Fires</h3>
-              <span class="arr">▼</span>
+          <div class="eff rv" style="--c: var(--org-l); --d: 0.1s">
+            <button>
+              <span class="ic">🌡️</span>
+              <h3>Heat &amp; fires</h3>
+              <span class="pl">+</span>
             </button>
-            <div class="eff-body">
+            <div class="bd">
               <div>
-                The explosion releases an intense thermal flash that causes
-                serious burns from far away and ignites fires in dense areas.
-                The fires may merge into vast firestorms.
+                An intense thermal flash causes serious burns from far away and
+                ignites fires in dense areas, which may merge into vast
+                firestorms.
               </div>
             </div>
           </div>
-          <div class="eff reveal d3">
-            <button class="eff-top">
-              <span class="ico blue">☢️</span>
+          <div class="eff rv" style="--c: var(--mint-l); --d: 0.2s">
+            <button>
+              <span class="ic">☢️</span>
               <h3>Radiation</h3>
-              <span class="arr">▼</span>
+              <span class="pl">+</span>
             </button>
-            <div class="eff-body">
+            <div class="bd">
               <div>
                 <ul>
                   <li>
-                    <b>Immediate radiation:</b> produced at the moment of the
-                    explosion; it causes acute damage to cells and tissues.
+                    <b>Immediate radiation:</b> acute damage to cells and
+                    tissues.
                   </li>
                   <li>
                     <b>Radioactive fallout:</b> contaminated particles that
-                    settle over wide areas and persist for varying periods.
+                    settle over wide areas.
                   </li>
                   <li>
-                    <b>Long-term effects:</b> higher risk of cancer and health
+                    <b>Long-term effects:</b> higher cancer risk and health
                     defects among survivors and their children.
                   </li>
                 </ul>
               </div>
             </div>
           </div>
-          <div class="eff reveal d1">
-            <button class="eff-top">
-              <span class="ico blue">⚡</span>
-              <h3>Electromagnetic Pulse</h3>
-              <span class="arr">▼</span>
+          <div class="eff rv" style="--c: var(--sky-l)">
+            <button>
+              <span class="ic">⚡</span>
+              <h3>Electromagnetic pulse</h3>
+              <span class="pl">+</span>
             </button>
-            <div class="eff-body">
+            <div class="bd">
               <div>
-                An explosion at high altitude can generate an electromagnetic
-                pulse that may damage electronic devices, power grids, and
-                communication networks over wide areas.
+                A high-altitude explosion can generate an electromagnetic pulse
+                that may damage electronics, power grids and communication
+                networks over wide areas.
               </div>
             </div>
           </div>
-          <div class="eff reveal d2">
-            <button class="eff-top">
-              <span class="ico">🌫️</span>
-              <h3>Nuclear Winter</h3>
-              <span class="arr">▼</span>
+          <div class="eff rv" style="--c: var(--pink-l); --d: 0.1s">
+            <button>
+              <span class="ic">🌫️</span>
+              <h3>Nuclear winter</h3>
+              <span class="pl">+</span>
             </button>
-            <div class="eff-body">
+            <div class="bd">
               <div>
-                Climate studies suggest that a large-scale nuclear war could
-                ignite massive fires that lift huge amounts of soot into the
-                upper atmosphere, blocking part of the sunlight and lowering
-                global temperatures for several years — harming agriculture and
-                threatening the food security of billions of people. These are
-                results of scientific models whose estimates vary, but they
-                explain why the danger of nuclear war is global rather than
-                local.
+                Climate studies suggest a large-scale nuclear war could ignite
+                massive fires that lift soot into the upper atmosphere, blocking
+                sunlight and cooling the planet for several years — harming
+                agriculture and threatening the food security of billions. These
+                are model results with varying estimates, but they show why the
+                danger is global, not local.
               </div>
             </div>
           </div>
-          <div class="eff reveal d3">
-            <button class="eff-top">
-              <span class="ico blue">🏥</span>
-              <h3>Human &amp; Environmental Impact</h3>
-              <span class="arr">▼</span>
+          <div class="eff rv" style="--c: var(--vio-l); --d: 0.2s">
+            <button>
+              <span class="ic">🏥</span>
+              <h3>Human &amp; environmental impact</h3>
+              <span class="pl">+</span>
             </button>
-            <div class="eff-body">
+            <div class="bd">
               <div>
-                Collapse of hospitals and services, contaminated water and soil,
-                displacement of populations, and psychological and social
-                effects that last for generations. Relief organizations
-                therefore consider an adequate medical response to a nuclear
-                catastrophe nearly impossible.
+                Collapsing hospitals and services, contaminated water and soil,
+                displaced populations, and psychological and social effects that
+                last for generations. Relief organizations consider an adequate
+                medical response nearly impossible.
               </div>
             </div>
           </div>
         </div>
-        <div class="note reveal">
-          <b>💡 Remember:</b> the purpose of studying these effects is to
-          understand why the world works to prevent these weapons from ever
-          being used — not to cause fear.
+        <div class="callout rv">
+          💡 We study these effects to understand why the world works to prevent
+          these weapons from ever being used — not to cause fear.
         </div>
       </div>
     </section>
 
     <!-- ARSENALS -->
-    <section id="arsenals" class="alt">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="num">06</span>
-          <h2>Current Nuclear <em>Arsenals</em></h2>
-          <div class="bar"></div>
+    <section id="arsenals" style="background: #fff4e0">
+      <div class="wrap">
+        <div class="sh">
+          <span class="tag rv">By the numbers</span>
+          <h2 class="rv" style="--d: 0.1s">
+            Current nuclear <em>arsenals</em>
+          </h2>
         </div>
-        <div class="arsenal-top reveal">
-          <div class="counter" data-count="12200" data-plus="1">0</div>
-          <p>Approximate number of nuclear warheads in the world today</p>
-        </div>
-        <div class="bars" id="bars">
-          <div class="bar-row reveal">
-            <span class="nm">🇷🇺 Russia</span>
-            <div class="track"><div class="fill" data-w="100"></div></div>
-            <span class="val">~5,460</span>
+        <div class="ars rv">
+          <div class="big">
+            <b data-c="12200" data-p="1">0</b
+            ><span
+              >approximate number of nuclear warheads in the world today</span
+            >
           </div>
-          <div class="bar-row reveal">
-            <span class="nm">🇺🇸 United States</span>
-            <div class="track"><div class="fill" data-w="95"></div></div>
-            <span class="val">~5,180</span>
-          </div>
-          <div class="bar-row reveal">
-            <span class="nm">🇨🇳 China</span>
-            <div class="track"><div class="fill c" data-w="11"></div></div>
-            <span class="val">~600</span>
-          </div>
-          <div class="bar-row reveal">
-            <span class="nm">🇫🇷 France</span>
-            <div class="track"><div class="fill c" data-w="5.3"></div></div>
-            <span class="val">~290</span>
-          </div>
-          <div class="bar-row reveal">
-            <span class="nm">🇬🇧 United Kingdom</span>
-            <div class="track"><div class="fill c" data-w="4.1"></div></div>
-            <span class="val">~225</span>
-          </div>
-          <div class="bar-row reveal">
-            <span class="nm">🇮🇳 India</span>
-            <div class="track"><div class="fill c" data-w="3.3"></div></div>
-            <span class="val">~180</span>
-          </div>
-          <div class="bar-row reveal">
-            <span class="nm">🇵🇰 Pakistan</span>
-            <div class="track"><div class="fill c" data-w="3.1"></div></div>
-            <span class="val">~170</span>
-          </div>
-          <div class="bar-row reveal">
-            <span class="nm">🇮🇱 Israel</span>
-            <div class="track"><div class="fill c" data-w="1.7"></div></div>
-            <span class="val">~90</span>
-          </div>
-          <div class="bar-row reveal">
-            <span class="nm">🇰🇵 North Korea</span>
-            <div class="track"><div class="fill c" data-w="0.9"></div></div>
-            <span class="val">~50</span>
-          </div>
-        </div>
-        <div class="donut-wrap">
-          <div class="donut reveal">
-            <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="46" stroke="rgba(0,212,255,.35)" />
-              <circle
-                id="donutArc"
-                cx="60"
-                cy="60"
-                r="46"
-                stroke="url(#g)"
-                stroke-linecap="round"
-                stroke-dasharray="289"
-                stroke-dashoffset="289"
-                style="
-                  transition: stroke-dashoffset 2.2s
-                    cubic-bezier(0.2, 0.8, 0.2, 1);
-                  filter: drop-shadow(0 0 6px rgba(255, 77, 0, 0.7));
-                "
-              />
-              <defs>
-                <linearGradient id="g" x1="0" x2="1">
-                  <stop offset="0" stop-color="#ff4d00" />
-                  <stop offset="1" stop-color="#ffb347" />
-                </linearGradient>
-              </defs>
-            </svg>
-            <div class="center">
-              <b>~90%</b><span>held by Russia &amp; the US</span>
+          <div class="bars">
+            <div class="br">
+              <span class="nm">🇷🇺 Russia</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--vio)" data-w="100"></div>
+              </div>
+              <span class="v">~5,460</span>
+            </div>
+            <div class="br">
+              <span class="nm">🇺🇸 United States</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--vio)" data-w="95"></div>
+              </div>
+              <span class="v">~5,180</span>
+            </div>
+            <div class="br">
+              <span class="nm">🇨🇳 China</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--org)" data-w="11"></div>
+              </div>
+              <span class="v">~600</span>
+            </div>
+            <div class="br">
+              <span class="nm">🇫🇷 France</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--org)" data-w="5.3"></div>
+              </div>
+              <span class="v">~290</span>
+            </div>
+            <div class="br">
+              <span class="nm">🇬🇧 United Kingdom</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--org)" data-w="4.1"></div>
+              </div>
+              <span class="v">~225</span>
+            </div>
+            <div class="br">
+              <span class="nm">🇮🇳 India</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--org)" data-w="3.3"></div>
+              </div>
+              <span class="v">~180</span>
+            </div>
+            <div class="br">
+              <span class="nm">🇵🇰 Pakistan</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--org)" data-w="3.1"></div>
+              </div>
+              <span class="v">~170</span>
+            </div>
+            <div class="br">
+              <span class="nm">🇮🇱 Israel</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--org)" data-w="1.7"></div>
+              </div>
+              <span class="v">~90</span>
+            </div>
+            <div class="br">
+              <span class="nm">🇰🇵 North Korea</span>
+              <div class="trk">
+                <div class="fill" style="--c: var(--org)" data-w="0.9"></div>
+              </div>
+              <span class="v">~50</span>
             </div>
           </div>
-          <div class="reveal right">
-            <h3
-              style="font-size: 1.5rem; margin-bottom: 10px; font-weight: 600"
-            >
-              Two Powers Hold the Majority
-            </h3>
-            <p style="color: var(--muted); margin-bottom: 12px">
-              <b style="color: #fff; font-weight: 600"
-                >Russia and the United States</b
-              >
-              together hold roughly
-              <b style="color: var(--orange2)">90%</b> of all nuclear warheads
-              in the world, while the remaining countries share the small
-              remainder.
-            </p>
-            <p style="color: var(--muted)">
-              Not every warhead is ready for use: some are deployed on missiles,
-              submarines, and bombers, while others are in storage or awaiting
-              dismantlement.
-            </p>
+          <div class="dn">
+            <div class="donut" id="donut">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="46" stroke="#f3eee3" />
+                <circle
+                  id="arc"
+                  cx="60"
+                  cy="60"
+                  r="46"
+                  stroke="#ff7a45"
+                  stroke-linecap="round"
+                  stroke-dasharray="289"
+                  stroke-dashoffset="289"
+                  style="
+                    transition: stroke-dashoffset 2s
+                      cubic-bezier(0.2, 0.8, 0.2, 1);
+                  "
+                />
+              </svg>
+              <div class="ct">
+                <b>~90%</b><span>held by Russia &amp; the US</span>
+              </div>
+            </div>
+            <div>
+              <h3>Two powers hold the majority</h3>
+              <p>
+                <b>Russia and the United States</b> together hold roughly
+                <b style="color: var(--org)">90%</b> of all nuclear warheads in
+                the world; the remaining countries share the small remainder.
+              </p>
+              <p>
+                Not every warhead is ready for use: some are deployed on
+                missiles, submarines and bombers, while others are in storage or
+                awaiting dismantlement.
+              </p>
+            </div>
           </div>
+          <p class="srcn">
+            Figures are approximate and updated yearly. For the latest data, see
+            SIPRI and the Federation of American Scientists (FAS).
+          </p>
         </div>
-        <p class="src-note">
-          Figures are approximate and updated yearly. For the latest data, see
-          the reports of the Stockholm International Peace Research Institute
-          (SIPRI) and the Federation of American Scientists (FAS).
-        </p>
       </div>
     </section>
 
     <!-- TREATIES -->
     <section id="treaties">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="num">07</span>
-          <h2>Non-Proliferation &amp; <em>Disarmament</em></h2>
-          <div class="bar"></div>
-          <p class="lead">
-            Since the 1960s, the international community has tried to limit the
-            spread of nuclear weapons and reduce existing stockpiles.
+      <div class="wrap">
+        <div class="sh">
+          <span class="tag rv">Working for peace</span>
+          <h2 class="rv" style="--d: 0.1s">
+            Non-proliferation &amp; <em>disarmament</em>
+          </h2>
+          <p class="rv" style="--d: 0.2s">
+            Since the 1960s, the world has tried to limit the spread of nuclear
+            weapons and reduce existing stockpiles.
           </p>
         </div>
-        <div class="treaty">
-          <div class="tcard reveal d1">
-            <div class="yr">1968</div>
+        <div class="trs">
+          <div class="tr rv" style="--c: var(--yel-l)">
+            <div class="y">1968</div>
             <h3>Non-Proliferation Treaty (NPT)</h3>
             <p>
-              Entered into force in 1970. It rests on three pillars: preventing
-              the spread of weapons, pursuing disarmament, and the right of
-              states to use nuclear energy peacefully. The International Atomic
-              Energy Agency oversees safeguards and inspections.
+              In force since 1970. Three pillars: preventing the spread of
+              weapons, pursuing disarmament, and the right to peaceful nuclear
+              energy. The IAEA oversees safeguards and inspections.
             </p>
           </div>
-          <div class="tcard reveal d2">
-            <div class="yr">1963 / 1996</div>
-            <h3>Nuclear Test Bans</h3>
+          <div class="tr rv" style="--c: var(--mint-l); --d: 0.1s">
+            <div class="y">1963 / 1996</div>
+            <h3>Nuclear test bans</h3>
             <p>
               The Partial Test Ban Treaty (1963), then the Comprehensive
-              Nuclear-Test-Ban Treaty (1996) — which has not yet entered into
-              force because some key states have not ratified it.
+              Nuclear-Test-Ban Treaty (1996) — not yet in force because some key
+              states haven't ratified it.
             </p>
           </div>
-          <div class="tcard reveal d3">
-            <div class="yr">1972 – 2010</div>
-            <h3>Arms Limitation Agreements</h3>
+          <div class="tr rv" style="--c: var(--pink-l); --d: 0.2s">
+            <div class="y">1972 – 2010</div>
+            <h3>Arms limitation agreements</h3>
             <p>
-              A series of bilateral agreements between Washington and Moscow
-              (SALT, START, and New START) reduced the numbers of warheads and
-              missiles. New START was scheduled to expire in February 2026,
-              leaving the future of arms control between the two countries
-              widely debated.
+              Bilateral deals between Washington and Moscow (SALT, START, New
+              START) reduced warheads and missiles. New START was scheduled to
+              expire in February 2026, leaving the future of arms control widely
+              debated.
             </p>
           </div>
-          <div class="tcard reveal d4">
-            <div class="yr">2017</div>
-            <h3>Treaty on the Prohibition of Nuclear Weapons (TPNW)</h3>
+          <div class="tr rv" style="--c: var(--sky-l); --d: 0.3s">
+            <div class="y">2017</div>
+            <h3>Treaty on the Prohibition of Nuclear Weapons</h3>
             <p>
-              The first international treaty to fully ban these weapons. It
-              entered into force in 2021, but the nuclear-armed states have not
-              joined it.
+              The first international treaty to fully ban these weapons. In
+              force since 2021, but the nuclear-armed states have not joined it.
             </p>
           </div>
         </div>
-        <div class="pillars">
-          <div class="pillar reveal d1">
-            <div style="font-size: 2rem">🛑</div>
-            <b>Non-Proliferation</b>
+        <div class="pil">
+          <div class="pl rv">
+            <span class="e">🛑</span><b>Non-proliferation</b>
             <p>Preventing new countries from acquiring nuclear weapons.</p>
           </div>
-          <div class="pillar reveal d2">
-            <div style="font-size: 2rem">📉</div>
-            <b>Disarmament</b>
+          <div class="pl rv" style="--d: 0.1s">
+            <span class="e" style="animation-delay: -1s">📉</span
+            ><b>Disarmament</b>
             <p>Gradually reducing existing arsenals.</p>
           </div>
-          <div class="pillar reveal d3">
-            <div style="font-size: 2rem">⚡</div>
-            <b>Peaceful Use</b>
-            <p>
-              Energy, medicine, and scientific research under international
-              oversight.
+          <div class="pl rv" style="--d: 0.2s">
+            <span class="e" style="animation-delay: -2s">⚡</span
+            ><b>Peaceful use</b>
+            <p>Energy, medicine and research under international oversight.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" style="padding-top: 20px">
+      <div class="wrap">
+        <div class="quiz rv">
+          <div>
+            <h2>Still have questions?<br />Test what you learned.</h2>
+            <p class="q-sub">
+              Four quick questions to check how much stuck. No sign-up, no
+              pressure.
             </p>
           </div>
+          <div class="qbox" id="qbox"></div>
         </div>
       </div>
     </section>
 
     <!-- CONCLUSION -->
-    <section id="conclusion" class="alt">
-      <div class="container">
-        <div class="sec-head reveal">
-          <span class="num">08</span>
-          <h2>An Awareness <em>Conclusion</em></h2>
-          <div class="bar"></div>
+    <section id="conclusion" style="padding-top: 70px">
+      <div class="wrap">
+        <div class="sh">
+          <span class="tag rv">Conclusion</span>
+          <h2 class="rv" style="--d: 0.1s">What we should <em>remember</em></h2>
         </div>
-        <div class="concl">
-          <div class="quote reveal">
-            "If a nuclear war could end with everyone's destruction, our goal
-            must be that it never begins."
+        <div class="tk">
+          <div class="tkc rv" style="--c: var(--yel)">
+            <div class="sp">🔬</div>
+            <h3>Knowledge</h3>
+            <p>
+              Understanding the science is the first step toward informed
+              positions.
+            </p>
           </div>
-          <p class="reveal">
-            This topic teaches us that science is a tremendous power, and that
-            the responsibility for how it is used rests with humans. While the
-            atom produces electricity and treats patients, it is also capable of
-            wiping out entire cities in moments.
-          </p>
-          <div class="takeaways">
-            <div class="take reveal d1">
-              <b>🔬 Knowledge</b>Understanding the science is the first step
-              toward informed positions.
-            </div>
-            <div class="take reveal d2">
-              <b>🤝 Diplomacy</b>Dialogue and treaties have proven they can
-              reduce risks.
-            </div>
-            <div class="take reveal d3">
-              <b>🌍 Responsibility</b>The nuclear danger concerns all of
-              humanity, not just one country.
-            </div>
-            <div class="take reveal d4">
-              <b>🕊️ Hope</b>The number of warheads has fallen from about 70,000
-              in the 1980s to where it is today.
-            </div>
+          <div class="tkc rv" style="--c: var(--pink); --d: 0.1s">
+            <div class="sp">🤝</div>
+            <h3>Diplomacy</h3>
+            <p>Dialogue and treaties have proven they can reduce risks.</p>
+          </div>
+          <div class="tkc rv" style="--c: var(--mint); --d: 0.2s">
+            <div class="sp">🌍</div>
+            <h3>Responsibility</h3>
+            <p>
+              The nuclear danger concerns all of humanity, not just one country.
+            </p>
+          </div>
+          <div class="tkc rv" style="--c: var(--sky); --d: 0.3s">
+            <div class="sp">🕊️</div>
+            <h3>Hope</h3>
+            <p>
+              The number of warheads has fallen from about 70,000 in the 1980s
+              to where it is today.
+            </p>
           </div>
         </div>
+        <p class="qt rv">
+          “If a nuclear war could end with everyone's destruction, our goal must
+          be that it <em>never begins</em>.”
+        </p>
+        <p class="qt-s rv">
+          This topic teaches us that science is a tremendous power, and that
+          responsibility for how it is used rests with humans. While the atom
+          produces electricity and treats patients, it can also wipe out entire
+          cities in moments.
+        </p>
       </div>
     </section>
 
     <footer>
-      <div class="container">
-        <h4>Suggested Sources &amp; References</h4>
-        <ul>
-          <li>Stockholm International Peace Research Institute (SIPRI)</li>
-          <li>Federation of American Scientists (FAS)</li>
-          <li>International Atomic Energy Agency (IAEA)</li>
-          <li>United Nations Office for Disarmament Affairs (UNODA)</li>
-          <li>International Committee of the Red Cross (ICRC)</li>
-        </ul>
-        <p>© 2026</p>
+      <div class="wrap">
+        <div class="fg">
+          <div>
+            <a href="#hero" class="logo">Nucleus</a>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#history">History</a></li>
+              <li><a href="#how">How it works</a></li>
+              <li><a href="#effects">Effects</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Suggested sources</h4>
+            <ul>
+              <li>Stockholm International Peace Research Institute (SIPRI)</li>
+              <li>Federation of American Scientists (FAS)</li>
+              <li>International Atomic Energy Agency (IAEA)</li>
+              <li>UN Office for Disarmament Affairs (UNODA)</li>
+              <li>International Committee of the Red Cross (ICRC)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="fb">© 2026</div>
       </div>
     </footer>
 
-    <button id="toTop" aria-label="Back to top">↑</button>
+    <button id="top" aria-label="Back to top">↑</button>
 
     <script>
-      /* ---------- NAV ---------- */
+      /* NAV */
       const nav = document.getElementById("nav"),
-        toTop = document.getElementById("toTop"),
-        links = document.getElementById("navLinks");
-      document.getElementById("menuBtn").onclick = () =>
+        links = document.getElementById("links"),
+        topBtn = document.getElementById("top");
+      document.getElementById("menu").onclick = () =>
         links.classList.toggle("open");
       links
         .querySelectorAll("a")
@@ -2086,19 +2667,16 @@
       addEventListener(
         "scroll",
         () => {
-          nav.classList.toggle("scrolled", scrollY > 30);
-          toTop.classList.toggle("show", scrollY > 600);
+          nav.classList.toggle("scrolled", scrollY > 20);
+          topBtn.classList.toggle("show", scrollY > 600);
         },
         { passive: true },
       );
-      toTop.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
-
-      /* active link */
-      const secs = [...document.querySelectorAll("section[id]")];
+      topBtn.onclick = () => scrollTo({ top: 0, behavior: "smooth" });
       const spy = new IntersectionObserver(
         (es) =>
           es.forEach((e) => {
-            if (e.isIntersecting) {
+            if (e.isIntersecting)
               links
                 .querySelectorAll("a")
                 .forEach((a) =>
@@ -2107,20 +2685,33 @@
                     a.getAttribute("href") === "#" + e.target.id,
                   ),
                 );
-            }
           }),
         { rootMargin: "-45% 0px -50% 0px" },
       );
-      secs.forEach((s) => spy.observe(s));
+      document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
 
-      /* ---------- REVEAL + COUNTERS + BARS ---------- */
-      function runCounter(el) {
-        const end = +el.dataset.count,
-          dur = 2200,
+      /* HERO PARALLAX */
+      const fls = [...document.querySelectorAll(".fl")];
+      addEventListener(
+        "mousemove",
+        (e) => {
+          const x = e.clientX / innerWidth - 0.5,
+            y = e.clientY / innerHeight - 0.5;
+          fls.forEach((f) => {
+            const m = +f.dataset.m;
+            f.style.transform = `translate(${x * m}px,${y * m}px)`;
+          });
+        },
+        { passive: true },
+      );
+
+      /* COUNTERS / REVEAL / BARS */
+      function count(el) {
+        const end = +el.dataset.c,
           t0 = performance.now(),
-          plus = el.dataset.plus;
+          plus = el.dataset.p;
         (function tick(t) {
-          const p = Math.min((t - t0) / dur, 1),
+          const p = Math.min((t - t0) / 2000, 1),
             v = Math.round(end * (1 - Math.pow(1 - p, 3)));
           el.textContent =
             end > 2000 && end !== 1945 ? v.toLocaleString("en-US") : v;
@@ -2134,146 +2725,122 @@
             if (!e.isIntersecting) return;
             const el = e.target;
             el.classList.add("in");
-            el.querySelectorAll("[data-count]").forEach(runCounter);
-            if (el.hasAttribute("data-count")) runCounter(el);
-            const f = el.querySelector(".fill");
-            if (f) f.style.width = f.dataset.w + "%";
-            if (el.classList.contains("donut"))
-              document.getElementById("donutArc").style.strokeDashoffset =
-                289 * (1 - 0.87);
+            el.querySelectorAll("[data-c]").forEach(count);
+            el.querySelectorAll(".fill").forEach((f, i) =>
+              setTimeout(() => (f.style.width = f.dataset.w + "%"), i * 90),
+            );
+            if (el.querySelector("#arc"))
+              setTimeout(
+                () =>
+                  (document.getElementById("arc").style.strokeDashoffset =
+                    289 * (1 - 0.87)),
+                400,
+              );
             io.unobserve(el);
           }),
         { threshold: 0.15 },
       );
-      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-      document.querySelectorAll(".counter").forEach((el) => io.observe(el));
+      document.querySelectorAll(".rv").forEach((el) => io.observe(el));
 
-      /* ---------- FLIP + ACCORDION ---------- */
-      document.querySelectorAll(".flip").forEach((f) => {
-        f.onclick = () => f.classList.toggle("on");
-        f.onkeydown = (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            f.classList.toggle("on");
-          }
-        };
-      });
+      /* ACCORDIONS */
       document.querySelectorAll(".eff").forEach((c) => {
-        c.querySelector(".eff-top").onclick = () => {
-          const body = c.querySelector(".eff-body"),
-            open = c.classList.toggle("open");
-          body.style.maxHeight = open ? body.scrollHeight + "px" : "0";
+        c.querySelector("button").onclick = () => {
+          const b = c.querySelector(".bd"),
+            o = c.classList.toggle("open");
+          b.style.maxHeight = o ? b.scrollHeight + "px" : "0";
+        };
+      });
+      document.querySelectorAll(".type").forEach((c) => {
+        c.querySelector(".rm").onclick = () => {
+          const m = c.querySelector(".more"),
+            o = c.classList.toggle("open");
+          m.style.maxHeight = o ? m.scrollHeight + "px" : "0";
+          c.querySelector(".rm").firstChild.textContent = o
+            ? "Show less "
+            : "Read more ";
         };
       });
 
-      /* ---------- HERO PARTICLES ---------- */
+      /* QUIZ */
       (function () {
-        const cv = document.getElementById("heroCanvas"),
-          cx = cv.getContext("2d");
-        let W,
-          H,
-          ps = [],
-          mouse = { x: null, y: null };
-        function size() {
-          W = cv.width = cv.offsetWidth;
-          H = cv.height = cv.offsetHeight;
-          const n = Math.min(130, Math.floor((W * H) / 12000));
-          ps = [];
-          for (let i = 0; i < n; i++)
-            ps.push({
-              x: Math.random() * W,
-              y: Math.random() * H,
-              r: Math.random() * 2.2 + 0.6,
-              vx: (Math.random() - 0.5) * 0.5,
-              vy: (Math.random() - 0.5) * 0.5,
-              c: Math.random() < 0.45 ? "255,107,53" : "0,212,255",
-              a: Math.random() * 0.6 + 0.25,
-              ph: Math.random() * 6,
-            });
-        }
-        size();
-        addEventListener("resize", size);
-        cv.parentElement.addEventListener("mousemove", (e) => {
-          const r = cv.getBoundingClientRect();
-          mouse.x = e.clientX - r.left;
-          mouse.y = e.clientY - r.top;
-        });
-        cv.parentElement.addEventListener("mouseleave", () => (mouse.x = null));
-        let t = 0;
-        (function loop() {
-          t += 0.016;
-          cx.clearRect(0, 0, W, H);
-          // central glow
-          const g = cx.createRadialGradient(
-            W / 2,
-            H / 2,
-            0,
-            W / 2,
-            H / 2,
-            Math.min(W, H) * 0.6,
-          );
-          g.addColorStop(
-            0,
-            "rgba(255,77,0," + (0.16 + Math.sin(t) * 0.04) + ")",
-          );
-          g.addColorStop(0.5, "rgba(0,153,255,.06)");
-          g.addColorStop(1, "transparent");
-          cx.fillStyle = g;
-          cx.fillRect(0, 0, W, H);
-          for (const p of ps) {
-            if (mouse.x !== null) {
-              const dx = p.x - mouse.x,
-                dy = p.y - mouse.y,
-                d = Math.hypot(dx, dy);
-              if (d < 110) {
-                p.vx += (dx / d) * 0.04;
-                p.vy += (dy / d) * 0.04;
-              }
-            }
-            p.vx *= 0.995;
-            p.vy *= 0.995;
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < 0) p.x = W;
-            if (p.x > W) p.x = 0;
-            if (p.y < 0) p.y = H;
-            if (p.y > H) p.y = 0;
-            const tw = p.a * (0.7 + 0.3 * Math.sin(t * 2 + p.ph));
-            cx.beginPath();
-            cx.arc(p.x, p.y, p.r, 0, 7);
-            cx.fillStyle = `rgba(${p.c},${tw})`;
-            cx.shadowColor = `rgba(${p.c},1)`;
-            cx.shadowBlur = 10;
-            cx.fill();
+        const Q = [
+          {
+            q: "Which process splits a heavy nucleus to release energy?",
+            o: ["Fusion", "Fission", "Combustion", "Evaporation"],
+            a: 1,
+            f: "Fission splits heavy nuclei such as uranium-235 or plutonium-239.",
+          },
+          {
+            q: "In what year were nuclear weapons used in combat?",
+            o: ["1938", "1945", "1952", "1962"],
+            a: 1,
+            f: "Hiroshima and Nagasaki, August 1945 — the only combat use so far.",
+          },
+          {
+            q: "Roughly what share of all warheads do Russia and the US hold together?",
+            o: ["About 30%", "About 50%", "About 70%", "About 90%"],
+            a: 3,
+            f: "Together they hold close to 90% of the world's warheads.",
+          },
+          {
+            q: "Which treaty rests on three pillars: non-proliferation, disarmament and peaceful use?",
+            o: [
+              "NPT",
+              "Kyoto Protocol",
+              "Geneva Convention",
+              "Treaty of Versailles",
+            ],
+            a: 0,
+            f: "The Non-Proliferation Treaty (1968, in force 1970).",
+          },
+        ];
+        const box = document.getElementById("qbox");
+        let i = 0,
+          score = 0;
+        function render() {
+          if (i >= Q.length) {
+            box.innerHTML = `<div class="qres"><b>${score}/${Q.length}</b><p style="color:var(--mut);margin:6px 0 18px">${score === Q.length ? "Perfect! You really know your atoms. ⚛️" : score >= 2 ? "Nice work! Scroll up to review what you missed." : "Good start — read the sections above and try again."}</p><button class="btn btn-p" id="rs">Try again</button></div>`;
+            document.getElementById("rs").onclick = () => {
+              i = 0;
+              score = 0;
+              render();
+            };
+            return;
           }
-          cx.shadowBlur = 0;
-          for (let i = 0; i < ps.length; i++)
-            for (let j = i + 1; j < ps.length; j++) {
-              const a = ps[i],
-                b = ps[j],
-                d = Math.hypot(a.x - b.x, a.y - b.y);
-              if (d < 85) {
-                cx.strokeStyle = `rgba(0,212,255,${0.13 * (1 - d / 85)})`;
-                cx.lineWidth = 0.6;
-                cx.beginPath();
-                cx.moveTo(a.x, a.y);
-                cx.lineTo(b.x, b.y);
-                cx.stroke();
-              }
-            }
-          requestAnimationFrame(loop);
-        })();
+          const q = Q[i];
+          box.innerHTML = `<div class="qprog">${Q.map((_, k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</div><div class="qq">${q.q}</div>${q.o.map((t, k) => `<button class="qo" data-k="${k}">${t}</button>`).join("")}<div class="qfb" id="fb"></div>`;
+          box.querySelectorAll(".qo").forEach(
+            (b) =>
+              (b.onclick = () => {
+                const k = +b.dataset.k;
+                box.querySelectorAll(".qo").forEach((x) => (x.disabled = true));
+                box.querySelectorAll(".qo")[q.a].classList.add("ok");
+                if (k !== q.a) b.classList.add("no");
+                else score++;
+                document.getElementById("fb").innerHTML =
+                  q.f +
+                  '<br><button class="btn btn-p btn-s qnext" id="nx">' +
+                  (i === Q.length - 1 ? "See result" : "Next →") +
+                  "</button>";
+                document.getElementById("nx").onclick = () => {
+                  i++;
+                  render();
+                };
+              }),
+          );
+        }
+        render();
       })();
 
-      /* ---------- FISSION SIM ---------- */
+      /* FISSION SIM */
       (function () {
-        const cv = document.getElementById("fissionCanvas"),
+        const cv = document.getElementById("fis"),
           c = cv.getContext("2d"),
           W = 600,
           H = 380,
-          cy = H / 2;
-        const CYC = 9; // seconds
-        function nucleus(x, y, r, col) {
+          cy = H / 2,
+          CYC = 9;
+        function nuc(x, y, r, col) {
           const g = c.createRadialGradient(
             x - r * 0.3,
             y - r * 0.3,
@@ -2293,116 +2860,99 @@
           c.fill();
           c.shadowBlur = 0;
         }
-        function neutron(x, y) {
-          c.fillStyle = "#00d4ff";
-          c.shadowColor = "#00d4ff";
+        function neu(x, y) {
+          c.fillStyle = "#4cb8ff";
+          c.shadowColor = "#4cb8ff";
           c.shadowBlur = 14;
           c.beginPath();
           c.arc(x, y, 6, 0, 7);
           c.fill();
           c.shadowBlur = 0;
         }
-        function label(t, x, y, col) {
-          c.fillStyle = col || "#a3adc2";
+        function lab(t, x, y, col) {
+          c.fillStyle = col || "#c9c8e6";
           c.font = "500 14px Poppins,sans-serif";
           c.textAlign = "center";
           c.fillText(t, x, y);
         }
-        const t0 = performance.now();
+        const t0 = performance.now(),
+          ease = (k) => k * k * (3 - 2 * k);
         (function loop(now) {
-          const t = ((now - t0) / 1000) % CYC;
+          const t = ((now - t0) / 1000) % CYC,
+            nx = 330;
           c.clearRect(0, 0, W, H);
-          const nx = 330,
-            ease = (k) => k * k * (3 - 2 * k);
           if (t < 2.2) {
-            // neutron approaches
             const p = ease(t / 2.2);
-            nucleus(nx, cy, 52, "#ff6b35");
-            neutron(40 + p * (nx - 40 - 62), cy);
-            label("Neutron", 60, cy - 24, "#00d4ff");
-            label("Uranium-235", nx, cy + 88);
+            nuc(nx, cy, 52, "#ff7a45");
+            neu(40 + p * (nx - 40 - 62), cy);
+            lab("Neutron", 60, cy - 24, "#4cb8ff");
+            lab("Uranium-235", nx, cy + 88);
           } else if (t < 3.2) {
-            // absorb, wobble
-            const p = t - 2.2;
-            const w = Math.sin(p * 30) * 5 * (1 - p * 0.4);
+            const p = t - 2.2,
+              w = Math.sin(p * 30) * 5 * (1 - p * 0.4);
             c.save();
             c.translate(nx, cy);
             c.scale(1 + Math.sin(p * 18) * 0.06, 1 - Math.sin(p * 18) * 0.06);
-            nucleus(w, 0, 56, "#ff8a50");
+            nuc(w, 0, 56, "#ff9a6b");
             c.restore();
-            label("The nucleus becomes unstable…", nx, cy + 90, "#ffb347");
+            lab("The nucleus becomes unstable…", nx, cy + 90, "#ffcf3f");
           } else if (t < 4.4) {
-            // split
-            const p = ease((t - 3.2) / 1.2);
-            const d = p * 110;
-            nucleus(nx - d, cy - d * 0.25, 38, "#ff4d00");
-            nucleus(nx + d, cy + d * 0.25, 34, "#ff6b35");
-            if (p > 0.1) {
-              // neutrons
+            const p = ease((t - 3.2) / 1.2),
+              d = p * 110;
+            nuc(nx - d, cy - d * 0.25, 38, "#ff5a1f");
+            nuc(nx + d, cy + d * 0.25, 34, "#ff7a45");
+            if (p > 0.1)
               for (let i = 0; i < 3; i++) {
-                const a = [-0.9, 0.1, 1.0][i] + (i == 1 ? Math.PI : 0);
-                const dd = p * 150;
-                neutron(
+                const a = [-0.9, 0.1, 1][i] + (i == 1 ? Math.PI : 0),
+                  dd = p * 150;
+                neu(
                   nx + Math.cos(a) * dd * (i == 1 ? -1 : 1) * 0.9,
                   cy + Math.sin(a) * dd * 0.9,
                 );
               }
-            }
-            // flash
-            c.fillStyle = `rgba(255,200,120,${Math.max(0, 0.5 - p) * 1.2})`;
+            c.fillStyle = `rgba(255,207,63,${Math.max(0, 0.5 - p) * 1.2})`;
             c.beginPath();
             c.arc(nx, cy, 40 + p * 180, 0, 7);
             c.fill();
-            label("Fission! 💥", nx, 40, "#ff6b35");
+            lab("Fission! 💥", nx, 40, "#ff9a6b");
           } else {
-            // chain reaction
-            const p = Math.min((t - 4.4) / (CYC - 4.4), 1);
-            const gens = [
-              { n: 1, r: 0 },
-              { n: 3, r: 90 },
-              { n: 6, r: 170 },
-              { n: 9, r: 240 },
-            ];
-            const prog = p * 3.6;
-            c.strokeStyle = "rgba(0,212,255,.2)";
-            c.lineWidth = 1.2;
+            const p = Math.min((t - 4.4) / (CYC - 4.4), 1),
+              gens = [1, 3, 6, 9],
+              prog = p * 3.6;
             for (let g = 1; g < gens.length; g++) {
               const k = Math.max(0, Math.min(1, prog - (g - 1)));
               if (k <= 0) continue;
-              const cnt = gens[g].n;
-              for (let i = 0; i < cnt; i++) {
+              const n = gens[g];
+              for (let i = 0; i < n; i++) {
                 const x0 = 60 + (g - 1) * 155,
-                  y0 = cy;
-                const gx = 70 + g * 125,
+                  y0 = cy,
+                  gx = 70 + g * 125,
                   gy =
                     cy +
-                    (i - (cnt - 1) / 2) *
-                      (240 / Math.max(cnt, 2)) *
-                      (g > 2 ? 0.95 : 1.2);
-                const x = x0 + (gx - x0) * k,
+                    (i - (n - 1) / 2) *
+                      (240 / Math.max(n, 2)) *
+                      (g > 2 ? 0.95 : 1.2),
+                  x = x0 + (gx - x0) * k,
                   y = y0 + (gy - y0) * k;
-                c.beginPath();
-                c.moveTo(gx - 125, cy);
-                c.stroke();
-                if (k > 0.98) nucleus(gx, gy, 14, "#ff6b35");
-                else neutron(x, y);
+                if (k > 0.98) nuc(gx, gy, 14, "#ff7a45");
+                else neu(x, y);
               }
             }
-            nucleus(70, cy, 18, "#ff4d00");
-            label(
+            nuc(70, cy, 18, "#ff5a1f");
+            lab(
               "Chain reaction: each split frees neutrons that split more nuclei",
               W / 2,
               H - 18,
-              "#ffb347",
+              "#ffcf3f",
             );
           }
           requestAnimationFrame(loop);
         })(t0);
       })();
 
-      /* ---------- FUSION SIM ---------- */
+      /* FUSION SIM */
       (function () {
-        const cv = document.getElementById("fusionCanvas"),
+        const cv = document.getElementById("fus"),
           c = cv.getContext("2d"),
           W = 600,
           H = 380,
@@ -2434,44 +2984,43 @@
             c.fillText(txt, x, y + 5);
           }
         }
-        function label(t, x, y, col) {
-          c.fillStyle = col || "#a3adc2";
+        function lab(t, x, y, col) {
+          c.fillStyle = col || "#c9c8e6";
           c.font = "500 14px Poppins,sans-serif";
           c.textAlign = "center";
           c.fillText(t, x, y);
         }
-        const t0 = performance.now();
+        const t0 = performance.now(),
+          ease = (k) => k * k * (3 - 2 * k);
         (function loop(now) {
-          const t = ((now - t0) / 1000) % CYC;
+          const t = ((now - t0) / 1000) % CYC,
+            mid = W / 2;
           c.clearRect(0, 0, W, H);
-          const mid = W / 2,
-            ease = (k) => k * k * (3 - 2 * k);
           if (t < 3) {
             const p = ease(t / 3),
-              sh = Math.sin(t * 40) * p * 3;
-            const dx = 210 - p * 180;
-            ball(mid - dx + sh, cy + sh, 26, "#0099ff", "²H");
-            ball(mid + dx - sh, cy - sh, 30, "#00d4ff", "³H");
-            label("Deuterium", mid - dx, cy + 60);
-            label("Tritium", mid + dx, cy + 62);
-            // heat glow
-            c.fillStyle = `rgba(255,77,0,${p * 0.12})`;
+              sh = Math.sin(t * 40) * p * 3,
+              dx = 210 - p * 180;
+            ball(mid - dx + sh, cy + sh, 26, "#4cb8ff", "²H");
+            ball(mid + dx - sh, cy - sh, 30, "#46d9ae", "³H");
+            lab("Deuterium", mid - dx, cy + 60);
+            lab("Tritium", mid + dx, cy + 62);
+            c.fillStyle = `rgba(255,122,69,${p * 0.14})`;
             c.fillRect(0, 0, W, H);
-            label("Extreme heat & pressure 🔥", mid, 36, "#ff6b35");
+            lab("Extreme heat & pressure 🔥", mid, 36, "#ff9a6b");
           } else if (t < 4) {
             const p = t - 3;
-            ball(mid, cy, 38 + p * 6, "#ffb347");
+            ball(mid, cy, 38 + p * 6, "#ffcf3f");
             c.fillStyle = `rgba(255,255,255,${0.9 - p * 0.9})`;
             c.beginPath();
             c.arc(mid, cy, 40 + p * 240, 0, 7);
             c.fill();
-            label("Fusion!", mid, 36, "#ffb347");
+            lab("Fusion!", mid, 36, "#ffcf3f");
           } else {
             const p = Math.min((t - 4) / (CYC - 4), 1),
               d = p * 190;
-            ball(mid - d * 0.2, cy, 38, "#ff6b35", "He");
-            c.fillStyle = "#00d4ff";
-            c.shadowColor = "#00d4ff";
+            ball(mid - d * 0.2, cy, 38, "#ff7a45", "He");
+            c.fillStyle = "#4cb8ff";
+            c.shadowColor = "#4cb8ff";
             c.shadowBlur = 14;
             c.beginPath();
             c.arc(mid + 30 + d, cy - d * 0.5, 7, 0, 7);
@@ -2480,13 +3029,13 @@
             for (let i = 0; i < 10; i++) {
               const a = (i / 10) * 6.283,
                 r = 60 + p * 160;
-              c.fillStyle = `rgba(255,200,120,${0.7 * (1 - p)})`;
+              c.fillStyle = `rgba(255,207,63,${0.7 * (1 - p)})`;
               c.beginPath();
               c.arc(mid + Math.cos(a) * r, cy + Math.sin(a) * r * 0.7, 3, 0, 7);
               c.fill();
             }
-            label("Helium + neutron + huge energy", mid, 36, "#00d4ff");
-            label("Helium", mid - d * 0.2, cy + 68);
+            lab("Helium + neutron + huge energy", mid, 36, "#46d9ae");
+            lab("Helium", mid - d * 0.2, cy + 68);
           }
           requestAnimationFrame(loop);
         })(t0);
